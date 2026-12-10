@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+
+/* Layout do topo: "wide" = texto à esquerda e E à direita (desktop e celular deitado).
+   A cena 3D usa exatamente a mesma regra (ver Hero.tsx), então os dois nunca se desencontram. */
+@custom-variant wide {
+  @media (min-width: 1024px) {
+    @slot;
+  }
+  @media (orientation: landscape) and (max-height: 560px) {
+    @slot;
+  }
+}
+/* celular em pé e baixinho (ex.: 360×640): texto mais compacto pra sobrar espaço pro E */
+@custom-variant short (@media (max-width: 1023px) and (max-height: 700px) and (orientation: portrait));
+/* tela muito baixa (celular deitado) */
+@custom-variant low (@media (max-height: 560px));
+
+/* Fontes hospedadas no próprio site (mais rápido que buscar no Google Fonts) */
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('/fonts/archivo-black.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-ink: #08080a;
+  --color-card: #121215;
+  --color-line: #26272b;
+  --color-roxo: #a63cff;
+  --color-roxo-claro: #c48bff;
+  /* roxo um tom mais fundo só para fundo de botão: garante contraste AA com texto branco */
+  --color-roxo-botao: #8f2df0;
+  --color-off: #edebe6;
+  --color-cinza: #9a9da4;
+  --color-texto: #d5d7dc;
+
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-glow: 0 0 24px rgba(166, 60, 255, 0.55), 0 0 80px rgba(166, 60, 255, 0.25);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 80px;
+    @media (max-width: 1023px) { scroll-padding-top: 124px; }
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    min-height: 100svh;
+    /* fundo explícito: sem isso, em alguns visualizadores o fundo ficava branco e o texto claro sumia */
+    background: var(--color-ink);
+    color: var(--color-texto);
+  }
+  ::selection {
+    background: var(--color-roxo);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-roxo-claro);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Títulos: Archivo Black, oblíquo -10°, caixa alta, entrelinha 0.9 */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic; /* a Archivo Black não tem itálico: o navegador inclina (~10°) */
+    font-synthesis: style;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .rotulo {
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-cinza);
+  }
+  .glow-text {
+    color: var(--color-roxo);
+    text-shadow: 0 0 24px rgba(166, 60, 255, 0.55), 0 0 80px rgba(166, 60, 255, 0.25);
+  }
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)), rgba(18, 18, 21, 0.72);
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.1;
+    transition: background-color 0.25s, box-shadow 0.3s, border-color 0.25s, color 0.25s;
+    will-change: transform;
+  }
+  .btn-primary {
+    background: var(--color-roxo-botao);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(196, 139, 255, 0.35) inset, 0 10px 40px -10px rgba(166, 60, 255, 0.7);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 0 1px rgba(196, 139, 255, 0.6) inset, var(--shadow-glow);
+  }
+  .btn-ghost {
+    color: #fff;
+    border: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-roxo);
+  }
+  .section {
+    position: relative;
+    overflow-x: clip;
+    padding-block: clamp(5rem, 12vw, 9rem);
+    padding-inline: max(1.25rem, env(safe-area-inset-left));
+  }
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Fundo: luzes roxas que se movem + grão ---------- */
+.bg-lights {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-lights i {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(166, 60, 255, 0.16), rgba(166, 60, 255, 0) 62%);
+  will-change: transform;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.bg-lights i:nth-child(1) {
+  left: -25vmax;
+  top: 10vh;
+}
+.bg-lights i:nth-child(2) {
+  right: -30vmax;
+  top: 60vh;
+  animation-duration: 32s;
+  animation-delay: -8s;
+  background: radial-gradient(circle, rgba(196, 139, 255, 0.1), rgba(196, 139, 255, 0) 60%);
+}
+@keyframes drift {
+  to {
+    transform: translate3d(12vw, -10vh, 0) scale(1.15);
+  }
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Fallback do 3D ---------- */
+.hero-fallback img {
+  /* o SVG já tem o brilho neon; sem filtro extra aqui (filtro animado trava celular) */
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- Cursor customizado (só desktop) ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  pointer-events: none;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(166, 60, 255, 0.8);
+  transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), background-color 0.3s, border-color 0.3s;
+}
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  background: rgba(166, 60, 255, 0.12);
+  border-color: var(--color-roxo-claro);
+}
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button {
+    cursor: none;
+  }
+}
+
+/* ---------- Revelações (estado inicial só com JS ativo) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.08em 0.1em 0.02em;
+  margin: -0.06em -0.08em -0.1em -0.02em;
+}
+.word > span {
+  display: inline-block;
+}
+.is-in .word {
+  overflow: visible;
+}
+.js .split .word > span {
+  transform: translateY(110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .js .split .word > span {
+    transform: none;
+  }
+}
