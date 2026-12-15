@@ -72,9 +72,9 @@ export default function App() {
         <Services />
         <Payment />
         <Packages />
-        <AppFinancas />
         <Guide />
         <Portfolio />
+        <AppFinancas />
         <HowItWorks />
         <About />
         <Faq />
