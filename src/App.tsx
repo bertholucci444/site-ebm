@@ -4,6 +4,7 @@ import { Hero } from './components/Hero'
 import { Marquee } from './components/Marquee'
 import { Services } from './components/Services'
 import { Packages } from './components/Packages'
+import { AppFinancas } from './components/AppFinancas'
 import { Payment } from './components/Payment'
 import { Guide } from './components/Guide'
 import { Portfolio } from './components/Portfolio'
@@ -71,6 +72,7 @@ export default function App() {
         <Services />
         <Payment />
         <Packages />
+        <AppFinancas />
         <Guide />
         <Portfolio />
         <HowItWorks />

@@ -68,7 +68,7 @@ export const hero = {
 export const marquee = [
   'POSTS', 'STORIES', 'REELS INFORMATIVOS', 'CARROSSEL', 'LOGO', 'PERFIL ARRUMADO', 'BANNERS', 'PANFLETOS',
   'CARDÁPIOS', 'CONVITES', 'FOTOS DE PRODUTO', 'SLIDES', 'PLACAS NFC',
-  'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT',
+  'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT', 'APP DE FINANÇAS',
 ]
 
 export type Servico = { nome: string; descricao: string; price: number | null; icon: IconName }
@@ -210,6 +210,51 @@ export const portfolio: Trabalho[] = [
   { arquivo: 'destaques', titulo: 'Capas dos destaques', filtro: 'Propostas de perfil', w: 1080, h: 720 },
 ]
 
+/* ==========================================================================
+   APP DE FINANÇAS · EBM GASTOS
+   ========================================================================== */
+
+export const appFinancas = {
+  nome: 'EBM Gastos',
+  rotulo: 'APP DE FINANÇAS',
+  titulo: 'CADA REAL ANOTADO **EM SEGUNDOS**',
+  subtitulo: 'O EBM Gastos é o app pra você saber pra onde vai o seu dinheiro. Até o sorvete de R$ 2. Digita o valor, toca na categoria e pronto.',
+  diasTeste: 14,
+  preco: 30,
+  /** mostra o preço do app mesmo com mostrarPrecos = false */
+  mostrarPreco: true,
+  recursos: [
+    { icon: 'tag', titulo: 'Anota em 2 toques', texto: 'Teclado de números e categorias coloridas: o gasto fica salvo na hora.' },
+    { icon: 'chart', titulo: 'Relatórios que ensinam', texto: 'Depois de alguns dias, o app mostra onde dá pra economizar, com os seus números.' },
+    { icon: 'flyer', titulo: 'Entradas e o que sobrou', texto: 'Salário, hora extra e bico de um lado, gastos do outro. Você vê quanto sobrou no mês.' },
+    { icon: 'menu', titulo: 'Histórico com filtros', texto: 'Filtre por período, categoria e forma de pagamento: dinheiro, Pix, débito ou crédito.' },
+    { icon: 'nfc', titulo: 'Contas com alarme', texto: 'Cadastre as contas fixas e o orçamento do mês. O app te lembra antes de vencer.' },
+    { icon: 'cube', titulo: 'Funciona sem internet', texto: 'Instala no celular como um app e os dados ficam salvos no seu aparelho.' },
+  ] as { icon: IconName; titulo: string; texto: string }[],
+  passos: ['Crie sua conta grátis', 'Use 14 dias sem pagar nada', 'Gostou? R$ 30 no Pix, uma vez só, e o app é seu pra sempre'],
+  botaoTeste: 'Testar 14 dias grátis',
+  botaoAbrir: 'Abrir o EBM Gastos',
+  botaoConta: 'Já tenho conta',
+}
+
+/**
+ * Pix para o pagamento do app. Preencha a sua chave (CPF, CNPJ, e-mail, celular com +55 ou aleatória).
+ * Enquanto `chave` estiver vazia, a página da conta manda a pessoa pedir a chave no WhatsApp.
+ * nome: até 25 letras, sem acento. cidade: até 15 letras, sem acento.
+ */
+export const pix = {
+  chave: '',
+  nome: 'EBM MARKETING',
+  cidade: 'SAO JOAO DA BOA',
+}
+
+/** Textos do login e da conta */
+export const conta = {
+  avisoPrivacidade: 'Seu e-mail é usado só pra login e avisos do app. Não envio propaganda nem passo pra ninguém.',
+  semBanco: 'O login está sendo ligado. Volte em breve ou chame no WhatsApp.',
+  mensagemPix: (email: string) => `Oi, Eduardo! Fiz o Pix de R$ 30 do EBM Gastos. Meu e-mail de login é ${email}. Segue o comprovante:`,
+}
+
 export const comoFuncionaSecao = { titulo: 'COMO **FUNCIONA**', rotulo: 'PASSO A PASSO' }
 
 export const comoFunciona = [
@@ -239,6 +284,8 @@ export const faq = [
   { p: 'A arte vem com legenda?', r: 'Sim, toda arte vai com uma sugestão de legenda pronta pra postar.' },
   { p: 'Você posta no meu Instagram?', r: 'Posso agendar e postar pra você, com um custo extra. Me chama que eu passo o valor.' },
   { p: 'E se eu desistir depois de pagar a entrada?', r: 'Os 50% não se perdem: o valor fica como crédito pra você usar em outro serviço.' },
+  { p: 'Como funciona o app EBM Gastos?', r: 'Você cria uma conta grátis e usa 14 dias sem pagar nada. Se gostar, paga R$ 30 no Pix uma vez só e o app fica liberado pra sempre, sem mensalidade.' },
+  { p: 'Onde ficam os dados do app?', r: 'No seu próprio celular. O app funciona até sem internet e ninguém vê os seus gastos, nem eu. A conta serve só pra liberar o acesso.' },
   { p: 'Precisa ser de São João?', r: 'Não. O atendimento é 100% online, pra todo o Brasil.' },
   { p: 'Eu preciso mandar as fotos?', r: 'Sim, as fotos dos seus produtos ajudam muito. Eu trato, limpo e deixo bonitas.' },
   { p: 'Vocês fazem trabalhos acadêmicos?', r: 'Sim! Slides, relatórios, artigos, TCC, revisão, resumos e formatação ABNT. Você manda o seu conteúdo e as instruções do professor, e eu organizo, formato e deixo com cara de trabalho caprichado.' },
@@ -255,6 +302,7 @@ export const menu = [
   { href: '#servicos', label: 'Serviços' },
   { href: '#pacotes', label: 'Pacotes' },
   { href: '#guia', label: 'Guia' },
+  { href: '#app', label: 'App' },
   { href: '#portfolio', label: 'Portfólio' },
   { href: '#como-funciona', label: 'Como funciona' },
   { href: '#sobre', label: 'Sobre' },

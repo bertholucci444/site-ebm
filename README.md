@@ -75,6 +75,55 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 - Coloque o link do site na bio do Instagram.
 - Domínio próprio (`.com.br`): compre no https://registro.br e conecte em **Domain management** (Netlify) ou **Settings → Domains** (Vercel).
 
+## App de finanças (EBM Gastos), login e Pix
+
+O app fica dentro do site, em `/app/`. Para usar, a pessoa precisa de conta:
+**14 dias grátis**, depois **R$ 30 no Pix, uma vez só** (acesso pra sempre).
+Você também pode dar **acesso grátis** pra conhecidos pelo painel do admin.
+
+Páginas novas: `/entrar/` (login e cadastro), `/conta/` (situação, Pix e "já paguei"),
+`/admin/` (só você: confirmar Pix, dar cortesia, dar mais dias de teste, pausar acesso).
+
+Enquanto o banco não estiver ligado, o site mostra "Quero testar: chamar no WhatsApp"
+no lugar do botão de teste e esconde o "Entrar". Nada quebra.
+
+### Ligar o banco de dados (Supabase, grátis no começo)
+1. Crie uma conta em **supabase.com** → **New project** (região: South America / São Paulo). Guarde a senha do banco.
+2. No projeto, abra **SQL Editor** → **New query**, cole o arquivo `supabase/banco.sql` inteiro e clique em **Run**.
+3. Em **Authentication → URL Configuration**:
+   - **Site URL**: o endereço do site (ex.: `https://site-ebm.vercel.app` ou o seu domínio).
+   - **Redirect URLs**: adicione `https://SEU-SITE/conta/` e `https://SEU-SITE/entrar/`.
+4. Em **Project Settings → API** copie a **Project URL** e a chave **anon public**.
+5. Na Vercel: projeto **site-ebm** → **Settings → Environment Variables**, crie:
+   - `VITE_SUPABASE_URL` = a Project URL
+   - `VITE_SUPABASE_ANON_KEY` = a chave anon public
+
+   Depois clique em **Deployments → ⋯ → Redeploy**. (A chave "anon" é pública por natureza; a segurança está nas regras do `banco.sql`.)
+6. Crie sua conta no site (`/entrar/`) e vire admin: no **SQL Editor** rode
+   `update public.perfis set admin = true where email = 'SEU-EMAIL';`
+7. Abra `/admin/` e pronto.
+
+Login com Google (opcional): ligue o Google em **Authentication → Providers** no Supabase
+e crie a variável `VITE_LOGIN_GOOGLE=1` na Vercel.
+
+### Chave Pix
+Em `src/data/site.ts`, no bloco `pix`, coloque sua chave em `chave: ''`.
+Com a chave preenchida, a página da conta mostra QR Code e "Pix copia e cola" de R$ 30.
+Sem ela, a pessoa pede a chave no WhatsApp.
+
+### Como funciona o pagamento
+1. A pessoa paga o Pix e toca em **"Já paguei: mandar comprovante"** (abre o WhatsApp com o e-mail dela).
+2. No `/admin/`, quem avisou aparece em destaque, em verde. Confira o extrato e toque em **Confirmar Pix**.
+3. Pronto: o acesso fica liberado pra sempre.
+
+### Atualizar o app
+Quando tiver uma versão nova do EBM Gastos (a pasta do build, com `index.html`, `sw.js`...):
+`python3 scripts/instalar-app.py CAMINHO/DA/PASTA` → ele copia pra `public/app/` e recoloca a trava de acesso.
+
+### Testar sem banco (no seu computador)
+`VITE_CONTA_TESTE=1 npm run dev`: login de mentira que salva tudo no navegador.
+Quem se cadastra com e-mail começando por `admin` vira admin. Isso nunca vai para o site publicado.
+
 ## Detalhes técnicos
 
 - A cena 3D (`src/three/`) só é baixada depois que a página carrega. Até lá, aparece a logo estática com brilho.

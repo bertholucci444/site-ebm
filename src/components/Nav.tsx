@@ -5,6 +5,7 @@ import { waLink } from '../lib/wa'
 import { Icon } from './Icon'
 import { prefersReducedMotion } from '../lib/device'
 import { useCart } from '../lib/cart'
+import { bancoConfigurado, pareceLogado } from '../lib/conta'
 
 export function Nav() {
   const [open, setOpen] = useState(false)
@@ -14,6 +15,9 @@ export function Nav() {
   const panel = useRef<HTMLDivElement>(null)
   const faixa = useRef<HTMLUListElement>(null)
   const [ativo, setAtivo] = useState('')
+  const [logado, setLogado] = useState(false)
+  useEffect(() => setLogado(pareceLogado()), [])
+  const linkConta = logado ? { href: '/conta/', label: 'Minha conta' } : { href: '/entrar/', label: 'Entrar' }
   const ativoRef = useRef('')
 
   // marca na faixa de atalhos a área que está na tela
@@ -101,6 +105,15 @@ export function Nav() {
             ))}
           </ul>
           <div className="flex items-center gap-2">
+            {bancoConfigurado && <a
+              href={linkConta.href}
+              className="relative z-10 flex h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-bold text-white transition-colors hover:border-roxo xl:px-4"
+              aria-label={linkConta.label}
+              title={linkConta.label}
+            >
+              <Icon name="profile" className="size-5" />
+              <span className="hidden xl:inline">{linkConta.label}</span>
+            </a>}
             <button
               type="button"
               onClick={() => {
@@ -168,6 +181,11 @@ export function Nav() {
               </a>
             </li>
           ))}
+          {bancoConfigurado && <li style={{ transitionDelay: open ? `${80 + menu.length * 45}ms` : '0ms' }} className={`transition-all duration-500 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+            <a href={linkConta.href} tabIndex={open ? 0 : -1} className="display block py-2 text-[2.6rem] text-roxo-claro hover:text-white">
+              {linkConta.label}
+            </a>
+          </li>}
           <li className="mt-8">
             <a href={waLink()} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="btn btn-primary w-full">
               <Icon name="chat" className="size-5" /> {hero.botaoPrincipal}
