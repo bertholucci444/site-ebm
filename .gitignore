@@ -3,3 +3,6 @@ dist
 .DS_Store
 tsconfig.tsbuildinfo
 assets/eduardo.webp
+.vercel
+.env
+.env.*
