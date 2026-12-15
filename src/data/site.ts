@@ -182,7 +182,7 @@ export type FiltroPortfolio = (typeof filtrosPortfolio)[number]
 /** `arquivo` = nome do arquivo em assets/portfolio, sem o .webp. Largura/altura = tamanho original. */
 export type Trabalho = { arquivo: string; titulo: string; filtro: FiltroPortfolio; w: number; h: number }
 
-export const portfolioSecao = { titulo: 'EXEMPLOS DO QUE A EBM **ENTREGA**', rotulo: 'PORTFÓLIO' }
+export const portfolioSecao = { titulo: 'EXEMPLOS DO QUE A EBM **ENTREGA**', rotulo: 'MODELOS' }
 
 /**
  * Seus trabalhos (aparecem na ordem desta lista).
@@ -299,12 +299,8 @@ export const ctaFinal = {
 }
 
 export const menu = [
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#pacotes', label: 'Pacotes' },
-  { href: '#guia', label: 'Guia' },
-  { href: '#app', label: 'App' },
-  { href: '#portfolio', label: 'Portfólio' },
-  { href: '#como-funciona', label: 'Como funciona' },
   { href: '#sobre', label: 'Sobre' },
-  { href: '#faq', label: 'Dúvidas' },
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#portfolio', label: 'Modelos' },
+  { href: '#app', label: 'App de finanças' },
 ]

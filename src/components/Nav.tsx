@@ -148,7 +148,7 @@ export function Nav() {
           </div>
         </nav>
         <nav aria-label="Atalhos das áreas do site" className="lg:hidden">
-          <ul ref={faixa} className="flex gap-1.5 overflow-x-auto px-5 pb-2.5 md:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul ref={faixa} className="flex gap-1 overflow-x-auto px-3.5 pb-2.5 min-[400px]:gap-1.5 md:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {menu.map((m) => (
               <li key={m.href} className="shrink-0">
                 <a
@@ -156,7 +156,7 @@ export function Nav() {
                   data-href={m.href}
                   onClick={go(m.href)}
                   aria-current={ativo === m.href ? 'location' : undefined}
-                  className={`block rounded-full border px-3.5 py-1.5 text-[0.8rem] font-bold transition-colors ${
+                  className={`block rounded-full border px-[0.6rem] py-1.5 text-[0.78rem] min-[400px]:px-3.5 min-[400px]:text-[0.8rem] font-bold transition-colors ${
                     ativo === m.href ? 'border-roxo bg-roxo-botao text-white' : 'border-[#4a4b52] bg-ink/70 text-white hover:border-roxo'
                   }`}
                 >
