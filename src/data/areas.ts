@@ -1,0 +1,33 @@
+/* As frentes da EBM. Pra tirar ou acrescentar uma, mexa só nesta lista. */
+import type { IconName } from '../components/Icon'
+
+export const areasSecao = { titulo: 'O QUE VOCÊ **PRECISA?**' }
+
+export const areas: { icon: IconName; titulo: string; texto: string; href: string; acao: string }[] = [
+  { icon: 'story', titulo: 'Divulgar minha loja', texto: 'Posts, logo, cardápio, banner e site pro seu negócio aparecer.', href: '#nichos', acao: 'Ver no meu ramo' },
+  { icon: 'grad', titulo: 'Entregar um trabalho', texto: 'ABNT, TCC, slides, relatório e revisão pra escola e faculdade.', href: '/estudantes/', acao: 'Sou estudante' },
+  { icon: 'chat', titulo: 'Organizar minha empresa', texto: 'Chat, tarefas e avisos da equipe num sistema com a sua marca.', href: '/connect/', acao: 'Ver o sistema' },
+  { icon: 'chart', titulo: 'Cuidar do meu dinheiro', texto: 'App pra anotar gastos e ver onde dá pra economizar.', href: '#app', acao: 'Ver o app' },
+]
+
+/* ---------- página /estudantes/ ---------- */
+export const estudantes = {
+  rotulo: 'PRA ESCOLA E FACULDADE',
+  titulo: 'SEU TRABALHO **PRONTO PRA ENTREGAR**',
+  sub: 'Você traz o conteúdo. Eu organizo, formato nas normas e deixo bonito: ABNT, TCC, slides, relatório e revisão.',
+  botao: 'Mandar meu trabalho',
+  mensagem: 'Oi, Eduardo! Sou estudante e quero um orçamento.\n\nO que eu preciso: \nCurso ou série: \nData da entrega: ',
+  garantias: ['Resposta em até 24h', 'Ajusto até você aprovar', 'Sigilo total'],
+  passos: [
+    { titulo: 'Manda o arquivo', texto: 'O que você já escreveu, as instruções do professor e a data da entrega.' },
+    { titulo: 'Recebe o orçamento', texto: 'Falo o valor e o prazo antes de começar. Sem surpresa.' },
+    { titulo: 'Faz o Pix de 50%', texto: 'O trabalho começa na hora. O resto você paga na entrega.' },
+    { titulo: 'Recebe pronto', texto: 'No Word ou PowerPoint, editável. Se o professor pedir ajuste de formatação, eu mexo.' },
+  ],
+  duvidas: [
+    { p: 'Você escreve o trabalho por mim?', r: 'Não. As ideias e o conteúdo são seus. Eu organizo, formato, reviso o texto e monto a apresentação.' },
+    { p: 'Minha faculdade tem um modelo próprio. Dá certo?', r: 'Dá. Manda o manual ou um arquivo de exemplo que eu sigo o padrão dela.' },
+    { p: 'Meu prazo está apertado. O que eu faço?', r: 'Chama agora e fala a data. Se der tempo de fazer bem feito, eu confirmo na hora. Se não der, eu falo a verdade.' },
+    { p: 'Alguém vai ficar sabendo?', r: 'Não. Seu nome, o da faculdade e o do professor não aparecem em lugar nenhum, nem no portfólio.' },
+  ],
+}

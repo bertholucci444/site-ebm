@@ -76,6 +76,8 @@ export default defineConfig({
         entrar: resolve(__dirname, 'entrar/index.html'),
         conta: resolve(__dirname, 'conta/index.html'),
         guia: resolve(__dirname, 'guia/index.html'),
+        estudantes: resolve(__dirname, 'estudantes/index.html'),
+        connect: resolve(__dirname, 'connect/index.html'),
         privacidade: resolve(__dirname, 'privacidade/index.html'),
         admin: resolve(__dirname, 'admin/index.html'),
         trava: resolve(__dirname, 'src/trava.ts'), // trava do app (/app/), sai com nome fixo

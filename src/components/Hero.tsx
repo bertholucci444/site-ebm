@@ -122,10 +122,10 @@ export function Hero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row short:mt-4 low:mt-4">
             <WaButton label={hero.botaoPrincipal} className="w-full sm:w-auto low:!min-h-11 low:!py-2 low:text-sm low:whitespace-nowrap" />
             <a
-              href="#nichos"
+              href="#areas"
               onClick={(e) => {
                 e.preventDefault()
-                scrollToHash('#nichos')
+                scrollToHash('#areas')
               }}
               className="btn btn-ghost w-full sm:w-auto short:hidden low:hidden"
             >

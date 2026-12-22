@@ -21,6 +21,9 @@ export function Footer() {
               </li>
             ))}
             <li><a href="#pacotes" className="hover:text-roxo-claro">Pacotes</a></li>
+            <li><a href="#portfolio" className="hover:text-roxo-claro">Portfólio</a></li>
+            <li><a href="#app" className="hover:text-roxo-claro">App de finanças</a></li>
+            <li><a href="/connect/" className="hover:text-roxo-claro">EBM Connect</a></li>
             <li><a href="/guia/" className="hover:text-roxo-claro">Monte sua arte</a></li>
             <li><a href="#faq" className="hover:text-roxo-claro">Dúvidas</a></li>
           </ul>

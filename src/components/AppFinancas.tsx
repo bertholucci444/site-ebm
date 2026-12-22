@@ -1,88 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { appFinancas, mostrarPrecos } from '../data/site'
 import { bancoConfigurado, pareceLogado } from '../lib/conta'
 import { brl, waLink } from '../lib/wa'
 import { Icon } from './Icon'
 import { SectionHead } from './SectionHead'
-import { prefersReducedMotion } from '../lib/device'
+import { VideoDemo } from './VideoDemo'
 
-/** Vídeo do app dentro de um celular: toca sozinho (sem som) quando aparece e pausa quando sai da tela. */
-function Celulares({ className = '' }: { className?: string }) {
-  const video = useRef<HTMLVideoElement>(null)
-  const [tocando, setTocando] = useState(false)
-  const [acabou, setAcabou] = useState(false)
-  const pausadoPelaPessoa = useRef(false)
-
-  useEffect(() => {
-    const v = video.current
-    if (!v || prefersReducedMotion()) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting && !pausadoPelaPessoa.current) v.play().catch(() => {})
-        else if (!e.isIntersecting) v.pause()
-      },
-      { threshold: 0.35 },
-    )
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-
-  const alternar = () => {
-    const v = video.current
-    if (!v) return
-    if (v.paused) {
-      pausadoPelaPessoa.current = false
-      if (acabou) v.currentTime = 0
-      v.play().catch(() => {})
-    } else {
-      pausadoPelaPessoa.current = true
-      v.pause()
-    }
-  }
-
-  return (
-    <figure className={`relative mx-auto w-full max-w-[300px] ${className}`} data-reveal>
-      <div className="relative rounded-[2.6rem] border border-[#3a3b42] bg-[#0d0d10] p-2 shadow-[0_40px_100px_-30px_rgba(166,60,255,.6)]">
-        <video
-          ref={video}
-          className="block aspect-[720/1578] w-full rounded-[2.1rem] bg-ink"
-          src="/video/ebm-gastos.mp4"
-          poster="/video/ebm-gastos-capa.webp"
-          muted
-          playsInline
-          preload="none"
-          width={720}
-          height={1578}
-          aria-label="Vídeo mostrando o EBM Gastos em uso: cadastro, registro de gastos, contas com alarme, entradas, histórico e relatórios"
-          aria-describedby="app-video-roteiro"
-          onPlay={() => {
-            setTocando(true)
-            setAcabou(false)
-          }}
-          onPause={() => setTocando(false)}
-          onEnded={() => {
-            setTocando(false)
-            setAcabou(true)
-          }}
-        />
-        <button
-          type="button"
-          onClick={alternar}
-          className="absolute bottom-5 right-5 grid size-12 place-items-center rounded-full border border-white/20 bg-ink/80 text-white backdrop-blur transition-colors hover:border-roxo"
-          aria-label={tocando ? 'Pausar vídeo' : acabou ? 'Assistir de novo' : 'Assistir vídeo'}
-        >
-          <Icon name={tocando ? 'pause' : acabou ? 'replay' : 'tocar'} className="size-5" />
-        </button>
-      </div>
-      <figcaption id="app-video-roteiro" className="sr-only">
-        O vídeo mostra: o cadastro em 1 minuto (salário, onde você gasta, contas com alarme e quanto quer guardar), o registro de um gasto
-        digitando o valor e tocando na categoria, o botão Paguei das contas, o resumo do mês, as entradas e quanto sobrou, o histórico com
-        filtros e os relatórios com dicas de economia. Valores ilustrativos.
-      </figcaption>
-      <p className="mt-3 text-center text-xs text-cinza" aria-hidden="true">Valores ilustrativos</p>
-      <div className="pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle,rgba(166,60,255,.3),transparent_65%)]" aria-hidden="true" />
-    </figure>
-  )
+const video = {
+  nome: 'ebm-gastos',
+  w: 720,
+  h: 1578,
+  rotulo: 'Vídeo mostrando o EBM Gastos em uso',
+  roteiro:
+    'O vídeo mostra: o cadastro em 1 minuto (salário, onde você gasta, contas com alarme e quanto quer guardar), o registro de um gasto digitando o valor e tocando na categoria, o botão Paguei das contas, o resumo do mês, as entradas e quanto sobrou, o histórico com filtros e os relatórios com dicas de economia. Valores ilustrativos.',
 }
 
 export function AppFinancas() {
@@ -91,11 +21,11 @@ export function AppFinancas() {
   const verPreco = appFinancas.mostrarPreco || mostrarPrecos
 
   return (
-    <section id="app" aria-labelledby="app-title" className="section bg-card/40">
+    <section id="app" aria-labelledby="app-title" className="section">
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <SectionHead rotulo={appFinancas.rotulo} titulo={appFinancas.titulo} sub={appFinancas.subtitulo} id="app-title" />
-          <Celulares className="mb-12 max-w-[260px] lg:hidden" />
+          <VideoDemo {...video} className="mb-12 max-w-[260px] lg:hidden" />
 
           <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {appFinancas.recursos.map((r) => (
@@ -146,7 +76,7 @@ export function AppFinancas() {
           </div>
         </div>
 
-        <Celulares className="hidden lg:block" />
+        <VideoDemo {...video} className="hidden max-w-[300px] lg:block" />
       </div>
     </section>
   )

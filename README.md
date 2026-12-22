@@ -75,6 +75,29 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 - Coloque o link do site na bio do Instagram.
 - Domínio próprio (`.com.br`): compre no https://registro.br e conecte em **Domain management** (Netlify) ou **Settings → Domains** (Vercel).
 
+## Onde mexer em cada coisa
+
+| O que | Arquivo |
+|---|---|
+| As 4 portas do começo (marketing, estudantes, empresa, app) e a página `/estudantes/` | `src/data/areas.ts` |
+| Serviços, pacotes, preços, dúvidas, menu | `src/data/site.ts` |
+| EBM Connect (seção e página `/connect/`) | `src/data/connect.ts` |
+| Perfis de exemplo por ramo | `src/data/nichos.ts` |
+| Artes dos perfis de exemplo | textos em `scripts/nichos/dados.cjs`, depois `node scripts/nichos/gerar.cjs` |
+| Guia de cores e fontes (`/guia/`) | `src/data/guia.ts` |
+| Página de privacidade | `src/paginas/privacidade.tsx` |
+
+**Resolveu nichar?** Apague a linha da frente que não quer mais em `src/data/areas.ts` e a seção dela em `src/App.tsx`.
+
+**Comprou o domínio?** Troque `site-ebm.vercel.app` pelo endereço novo em: `index.html`, `guia/`, `estudantes/`, `connect/`, `privacidade/`, `public/robots.txt` e `public/sitemap.xml`.
+
+## Segurança
+
+- `vercel.json` manda o navegador só rodar código do próprio site, bloqueia o site dentro de outra página e desliga câmera, microfone e localização.
+- Se usar um serviço novo de fora (chat, analytics, fonte), ele precisa ser liberado ali, senão não carrega.
+- Trocou o app de finanças? Use sempre `python3 scripts/instalar-app.py PASTA`: ele atualiza a autorização do código. O build para com um aviso se faltar.
+- No Supabase: deixe a **confirmação de e-mail ligada**, senha mínima de **8** caracteres e verificação em duas etapas na sua conta. O histórico do que o admin fez fica na tabela `registro_admin`.
+
 ## App de finanças (EBM Gastos), login e Pix
 
 O app fica dentro do site, em `/app/`. Para usar, a pessoa precisa de conta:
@@ -126,8 +149,4 @@ Quem se cadastra com e-mail começando por `admin` vira admin. Isso nunca vai pa
 
 ## Detalhes técnicos
 
-- A cena 3D (`src/three/`) só é baixada depois que a página carrega. Até lá, aparece a logo estática com brilho.
-- **Celular:** a cena carrega no primeiro toque ou rolagem (ou depois de alguns segundos), com menos partículas, sem bloom e com DPR limitado a 1.5.
-- **Aparelho fraco**, sem placa de vídeo ou no modo economia de dados: fica a imagem estática. Se a cena travar, ela simplifica sozinha.
-- **`prefers-reduced-motion`:** a cena fica parada e as animações são desligadas.
-- Para testar o 3D num aparelho onde ele foi desligado, abra o site com `?3d=1` no fim do endereço.
+Vite, React, TypeScript e Tailwind. O 3D do topo é Three.js puro (`src/three/cena.ts`), carregado depois da página. Animações com CSS e recursos do navegador, sem biblioteca. Depois do build, `scripts/montar-html.mjs` coloca a página principal já pronta no HTML, e o plugin `app-offline` (`vite.config.ts`) faz o app de finanças abrir sem internet.

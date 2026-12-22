@@ -1,16 +1,46 @@
 import { useRef, useState } from 'react'
-import { guiaChamada, mensagens, mostrarPrecos, servicos, servicosSecao } from '../data/site'
+import { guiaChamada, mensagens, mostrarPrecos, servicos, servicosSecao, type GrupoServicos } from '../data/site'
 import { brl, waLink } from '../lib/wa'
 import { Icon } from './Icon'
 import { SectionHead } from './SectionHead'
 import { AddToCart } from './AddToCart'
 
+/** Serviços de um grupo: adicionar ao pedido ou chamar direto. */
+export function ListaServicos({ grupo }: { grupo: GrupoServicos }) {
+  const verPreco = mostrarPrecos && !grupo.semPreco
+  const msg = grupo.mensagem ?? mensagens.servico
+  return (
+    <ul className="surgir grid gap-2.5 md:grid-cols-2 md:gap-3 xl:grid-cols-3">
+      {grupo.itens.map((s) => (
+        <li key={s.nome} className="glass flex items-center gap-3.5 rounded-2xl p-3.5 transition-colors hover:border-roxo/60 md:p-4">
+          <span className="grid size-11 shrink-0 self-start place-items-center rounded-xl bg-roxo/12 text-roxo-claro">
+            <Icon name={s.icon} className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-extrabold leading-snug text-white">{s.nome}</h3>
+            <p className="mt-0.5 text-sm leading-snug text-cinza">{s.descricao}</p>
+            {verPreco && <p className="mt-1 text-sm font-extrabold text-roxo-claro">{brl(s.price)}</p>}
+            <a
+              href={waLink(msg(s.nome))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="-mb-1.5 mt-0.5 inline-flex min-h-8 items-center gap-1.5 text-xs font-bold text-roxo-claro hover:underline"
+            >
+              <Icon name="chat" className="size-3.5" /> {grupo.botaoWhats ?? 'Pedir no WhatsApp'}
+              <span className="sr-only">: {s.nome} (abre em nova aba)</span>
+            </a>
+          </div>
+          <AddToCart id={`s:${s.nome}`} nome={s.nome} tipo="Serviço" price={s.price} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Services() {
   const [tab, setTab] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const grupo = servicos[tab]
-  const verPreco = mostrarPrecos && !grupo.semPreco
-  const msg = grupo.mensagem ?? mensagens.servico
 
   const onKey = (e: React.KeyboardEvent) => {
     const n = servicos.length
@@ -49,30 +79,7 @@ export function Services() {
 
         <div role="tabpanel" id="painel-servicos" aria-labelledby={`tab-${grupo.id}`}>
           {grupo.subtitulo && <p className="mb-5 max-w-xl text-texto">{grupo.subtitulo}</p>}
-          <ul key={grupo.id} className="surgir grid gap-2.5 md:grid-cols-2 md:gap-3 xl:grid-cols-3">
-            {grupo.itens.map((s) => (
-              <li key={s.nome} className="glass flex items-center gap-3.5 rounded-2xl p-3.5 transition-colors hover:border-roxo/60 md:p-4">
-                <span className="grid size-11 shrink-0 self-start place-items-center rounded-xl bg-roxo/12 text-roxo-claro">
-                  <Icon name={s.icon} className="size-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-extrabold leading-snug text-white">{s.nome}</h3>
-                  <p className="mt-0.5 text-sm leading-snug text-cinza">{s.descricao}</p>
-                  {verPreco && <p className="mt-1 text-sm font-extrabold text-roxo-claro">{brl(s.price)}</p>}
-                  <a
-                    href={waLink(msg(s.nome))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="-mb-1.5 mt-0.5 inline-flex min-h-8 items-center gap-1.5 text-xs font-bold text-roxo-claro hover:underline"
-                  >
-                    <Icon name="chat" className="size-3.5" /> {grupo.botaoWhats ?? 'Pedir no WhatsApp'}
-                    <span className="sr-only">: {s.nome} (abre em nova aba)</span>
-                  </a>
-                </div>
-                <AddToCart id={`s:${s.nome}`} nome={s.nome} tipo="Serviço" price={s.price} />
-              </li>
-            ))}
-          </ul>
+          <ListaServicos key={grupo.id} grupo={grupo} />
           {grupo.aviso && <p className="mt-5 max-w-xl text-sm text-cinza">{grupo.aviso}</p>}
         </div>
 

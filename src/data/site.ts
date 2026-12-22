@@ -61,14 +61,14 @@ export const hero = {
   subtitulo:
     'Posts, logo, cardápio e site com qualidade de agência e preço de quem tá começando junto com você. Manda a ideia no WhatsApp e recebe pronto pra postar.',
   botaoPrincipal: 'Pedir orçamento no WhatsApp',
-  botaoSecundario: 'Ver no meu negócio',
+  botaoSecundario: 'Ver o que eu faço',
   garantias: ['Resposta em até 24h', 'Posts em até 3 dias úteis', 'Ajusto até você aprovar'],
 }
 
 export const marquee = [
   'POSTS', 'STORIES', 'REELS INFORMATIVOS', 'CARROSSEL', 'LOGO', 'PERFIL ARRUMADO', 'BANNERS', 'PANFLETOS',
   'CARDÁPIOS', 'CONVITES', 'FOTOS DE PRODUTO', 'SLIDES', 'PLACAS NFC',
-  'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT', 'APP DE FINANÇAS',
+  'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT', 'APP DE FINANÇAS', 'SISTEMA PRA EMPRESAS',
 ]
 
 export type Servico = { nome: string; descricao: string; price: number | null; icon: IconName }
@@ -304,9 +304,10 @@ export const ctaFinal = {
   botao: 'Chamar no WhatsApp',
 }
 
+/** #algo = seção da página principal · /algo/ = outra página */
 export const menu = [
-  { href: '#portfolio', label: 'Portfólio' },
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#app', label: 'App de finanças' },
+  { href: '#servicos', label: 'Marketing' },
+  { href: '/estudantes/', label: 'Estudantes' },
+  { href: '#sistemas', label: 'Sistemas' },
   { href: '#sobre', label: 'Sobre' },
 ]

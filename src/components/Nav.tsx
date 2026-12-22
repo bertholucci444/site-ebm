@@ -22,7 +22,7 @@ export function Nav() {
 
   // marca na faixa de atalhos a área que está na tela
   useEffect(() => {
-    const secoes = menu.map((m) => document.querySelector<HTMLElement>(m.href)).filter((el): el is HTMLElement => !!el)
+    const secoes = menu.filter((m) => m.href.startsWith('#')).map((m) => document.querySelector<HTMLElement>(m.href)).filter((el): el is HTMLElement => !!el)
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -75,6 +75,7 @@ export function Nav() {
   }, [open])
 
   const go = (href: string) => (e: React.MouseEvent) => {
+    if (!href.startsWith('#')) return // outra página: segue o link normal
     e.preventDefault()
     setOpen(false)
     requestAnimationFrame(() => scrollToHash(href))

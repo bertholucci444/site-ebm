@@ -8,7 +8,7 @@ const NO_COMECO = 6
 export function Faq() {
   const [tudo, setTudo] = useState(false)
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section bg-card/40">
+    <section id="faq" aria-labelledby="faq-title" className="section">
       <div className="container-x grid gap-2 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <SectionHead rotulo={faqSecao.rotulo} titulo={faqSecao.titulo} id="faq-title" className="mb-6" />
         <div>

@@ -2,11 +2,13 @@ import { useEffect } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { Marquee } from './components/Marquee'
+import { Areas } from './components/Areas'
 import { Niches } from './components/Niches'
 import { Portfolio } from './components/Portfolio'
 import { Services } from './components/Services'
 import { Packages } from './components/Packages'
 import { HowItWorks } from './components/HowItWorks'
+import { Connect } from './components/Connect'
 import { AppFinancas } from './components/AppFinancas'
 import { About } from './components/About'
 import { Faq } from './components/Faq'
@@ -26,11 +28,13 @@ export default function App() {
       <main id="conteudo">
         <Hero />
         <Marquee />
+        <Areas />
         <Niches />
         <Portfolio />
         <Services />
         <Packages />
         <HowItWorks />
+        <Connect />
         <AppFinancas />
         <About />
         <Faq />
