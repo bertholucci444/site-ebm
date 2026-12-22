@@ -9,6 +9,9 @@ O script copia tudo para public/app/ e coloca a trava de acesso no index.html:
 só entra no app quem fez login e está no teste grátis, pagou ou ganhou cortesia.
 """
 
+import base64
+import hashlib
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -22,6 +25,16 @@ TRAVA = (
     + "<script>document.documentElement.classList.add('trava-espera')</script>"
     + '<script type="module" src="../app-trava.js"></script>'
 )
+
+
+def autorizar_codigos(html: str) -> None:
+    """Atualiza no vercel.json a lista de códigos que o navegador pode rodar em /app/."""
+    codigos = re.findall(r'<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)</script>', html)
+    hashes = ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(c.encode()).digest()).decode() for c in codigos)
+    arq = RAIZ / 'vercel.json'
+    txt = arq.read_text(encoding='utf-8')
+    novo = re.sub(r"script-src 'self'(?: 'sha256-[^']+')+", lambda _: f"script-src 'self' {hashes}", txt)
+    arq.write_text(novo, encoding='utf-8')
 
 
 def main() -> None:
@@ -43,6 +56,7 @@ def main() -> None:
             sys.exit('index.html sem <head>: não sei onde colocar a trava')
         html = html.replace('<head>', '<head>' + TRAVA, 1)
         html_path.write_text(html, encoding='utf-8')
+    autorizar_codigos(html)
     print(f'App instalado em {DESTINO} com a trava de acesso.')
 
 

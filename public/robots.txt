@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /conta/
+
+Sitemap: https://site-ebm.vercel.app/sitemap.xml

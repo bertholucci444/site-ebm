@@ -59,10 +59,10 @@ export const hero = {
   tituloLinha2Antes: 'EM',
   tituloDestaque: 'ÓRBITA.',
   subtitulo:
-    'Marketing e design com qualidade de agência e preço de quem tá começando junto com você. Posts, logo, banners e tudo que sua loja precisa pra ser vista.',
+    'Posts, logo, cardápio e site com qualidade de agência e preço de quem tá começando junto com você. Manda a ideia no WhatsApp e recebe pronto pra postar.',
   botaoPrincipal: 'Pedir orçamento no WhatsApp',
-  botaoSecundario: 'Ver serviços',
-  selo: 'Resposta em até 24h · A produção começa após o Pix de 50%',
+  botaoSecundario: 'Ver no meu negócio',
+  garantias: ['Resposta em até 24h', 'Posts em até 3 dias úteis', 'Ajusto até você aprovar'],
 }
 
 export const marquee = [
@@ -90,7 +90,7 @@ export type GrupoServicos = {
 
 export const servicosSecao = {
   titulo: 'TUDO QUE SUA LOJA PRECISA PRA **APARECER**',
-  subtitulo: 'Monte seu pedido no carrinho e mande pelo WhatsApp. A produção só começa depois do Pix de 50% do valor. O restante, na entrega.',
+  subtitulo: 'Toque no + pra montar seu pedido e mande tudo pronto pelo WhatsApp.',
   /** usado só quando mostrarPrecos = true */
   subtituloComPrecos: 'Preços de lançamento. A produção só começa depois do Pix de 50% do valor. O restante, na entrega.',
 }
@@ -160,18 +160,19 @@ export const servicos: GrupoServicos[] = [
 ]
 
 /** price/avulso: use null quando o valor ainda não foi definido (aparece "Sob consulta" se os preços estiverem visíveis). */
+/** Ordem importa: os 3 primeiros aparecem direto, os outros no botão "Ver os pacotes". Separe o que inclui com " + ". */
 export type Pacote = { nome: string; categoria: string; inclui: string; price: number | null; avulso: number | null; destaque?: boolean }
 
-export const pacotesSecao = { titulo: 'PACOTES QUE **SAEM MAIS BARATO**', rotulo: 'PACOTES' }
+export const pacotesSecao = { titulo: 'PACOTES QUE **SAEM MAIS BARATO**', rotulo: 'PACOTES', sub: 'Tudo junto sai por menos do que pedir separado.' }
 
 export const pacotes: Pacote[] = [
-  { nome: '8 posts + 8 stories', categoria: 'Instagram', inclui: 'Seu perfil ativo o mês todo', price: 160, avulso: 280, destaque: true },
+  { nome: '8 posts + 8 stories', categoria: 'Instagram', inclui: '8 posts no feed + 8 stories + seu perfil ativo o mês todo', price: 160, avulso: 280, destaque: true },
+  { nome: 'Kit loja nova', categoria: 'Marca', inclui: 'Logo + perfil arrumado + 6 posts', price: 120, avulso: 210 },
+  { nome: 'Loja na internet', categoria: 'Site', inclui: 'Site de uma página + logo + banner de divulgação', price: null, avulso: null },
   { nome: 'Pacote 8 posts', categoria: 'Instagram', inclui: '8 posts no mês, somando até 12 imagens', price: 100, avulso: 160 },
   { nome: 'Instagram turbinado', categoria: 'Instagram', inclui: '12 posts + 12 stories + 2 reels informativos no mês', price: null, avulso: null },
-  { nome: 'Kit loja nova', categoria: 'Marca', inclui: 'Logo + perfil arrumado + 6 posts', price: 120, avulso: 210 },
   { nome: 'Identidade completa', categoria: 'Marca', inclui: 'Logo + cores e fontes da marca + cartão de visita + capinhas dos destaques', price: null, avulso: null },
   { nome: 'Promoção que vende', categoria: 'Divulgação', inclui: '3 posts + 5 stories + 1 banner pro WhatsApp, tudo da mesma campanha', price: null, avulso: null },
-  { nome: 'Loja na internet', categoria: 'Site', inclui: 'Site de uma página + logo + banner de divulgação', price: null, avulso: null },
   { nome: 'Apresentação profissional', categoria: 'Slides', inclui: 'Slides de até 15 telas + capa + 1 fluxograma do seu processo', price: null, avulso: null },
   { nome: 'Raio-X do mercado', categoria: 'Estratégia', inclui: 'Análise de mercado + plano com 10 ideias de post pra sua loja', price: null, avulso: null },
 ]
@@ -182,7 +183,7 @@ export type FiltroPortfolio = (typeof filtrosPortfolio)[number]
 /** `arquivo` = nome do arquivo em assets/portfolio, sem o .webp. Largura/altura = tamanho original. */
 export type Trabalho = { arquivo: string; titulo: string; filtro: FiltroPortfolio; w: number; h: number }
 
-export const portfolioSecao = { titulo: 'EXEMPLOS DO QUE A EBM **ENTREGA**', rotulo: 'PORTFÓLIO' }
+export const portfolioSecao = { titulo: 'EXEMPLOS DO QUE A EBM **ENTREGA**', rotulo: 'PORTFÓLIO', sub: 'Toque em uma arte pra ver de perto.' }
 
 /**
  * Seus trabalhos (aparecem na ordem desta lista).
@@ -231,7 +232,6 @@ export const appFinancas = {
     { icon: 'nfc', titulo: 'Contas com alarme', texto: 'Cadastre as contas fixas e o orçamento do mês. O app te lembra antes de vencer.' },
     { icon: 'cube', titulo: 'Funciona sem internet', texto: 'Instala no celular como um app e os dados ficam salvos no seu aparelho.' },
   ] as { icon: IconName; titulo: string; texto: string }[],
-  passos: ['Crie sua conta grátis', 'Use 14 dias sem pagar nada', 'Gostou? R$ 30 no Pix, uma vez só, e o app é seu pra sempre'],
   botaoTeste: 'Testar 14 dias grátis',
   botaoAbrir: 'Abrir o EBM Gastos',
   botaoConta: 'Já tenho conta',
@@ -253,6 +253,12 @@ export const conta = {
   avisoPrivacidade: 'Seu e-mail é usado só pra login e avisos do app. Não envio propaganda nem passo pra ninguém.',
   semBanco: 'O login está sendo ligado. Volte em breve ou chame no WhatsApp.',
   mensagemPix: (email: string) => `Oi, Eduardo! Fiz o Pix de R$ 30 do EBM Gastos. Meu e-mail de login é ${email}. Segue o comprovante:`,
+}
+
+/** Chamada pro guia (/guia/) que fica embaixo dos serviços */
+export const guiaChamada = {
+  titulo: 'Não sabe o que pedir? Monte sua arte',
+  texto: 'Escolha a peça e o estilo e veja uma prévia com cores e fontes que combinam.',
 }
 
 export const comoFuncionaSecao = { titulo: 'COMO **FUNCIONA**', rotulo: 'PASSO A PASSO' }
@@ -280,14 +286,14 @@ export const faq = [
   { p: 'Como funciona o pagamento?', r: 'Só via Pix. A produção só começa depois do Pix de 50% do valor. Os outros 50% você paga na entrega.' },
   { p: 'Quanto tempo demora?', r: 'Posts e stories ficam prontos em até 3 dias úteis. Site, análise de mercado e peças maiores têm o prazo combinado no orçamento.' },
   { p: 'E se eu não gostar?', r: 'Eu ajusto até você aprovar, sem custo, dentro da mesma ideia da peça.' },
-  { p: 'Recebo o arquivo editável?', r: 'Sim. Você recebe a arte final em alta qualidade e também o arquivo editável, sem custo extra.' },
-  { p: 'A arte vem com legenda?', r: 'Sim, toda arte vai com uma sugestão de legenda pronta pra postar.' },
+  { p: 'Eu preciso mandar as fotos?', r: 'Sim, as fotos dos seus produtos ajudam muito. Eu trato, limpo e deixo bonitas.' },
   { p: 'Você posta no meu Instagram?', r: 'Posso agendar e postar pra você, com um custo extra. Me chama que eu passo o valor.' },
   { p: 'E se eu desistir depois de pagar a entrada?', r: 'Os 50% não se perdem: o valor fica como crédito pra você usar em outro serviço.' },
+  { p: 'Recebo o arquivo editável?', r: 'Sim. Você recebe a arte final em alta qualidade e também o arquivo editável, sem custo extra.' },
+  { p: 'A arte vem com legenda?', r: 'Sim, toda arte vai com uma sugestão de legenda pronta pra postar.' },
   { p: 'Como funciona o app EBM Gastos?', r: 'Você cria uma conta grátis e usa 14 dias sem pagar nada. Se gostar, paga R$ 30 no Pix uma vez só e o app fica liberado pra sempre, sem mensalidade.' },
   { p: 'Onde ficam os dados do app?', r: 'No seu próprio celular. O app funciona até sem internet e ninguém vê os seus gastos, nem eu. A conta serve só pra liberar o acesso.' },
   { p: 'Precisa ser de São João?', r: 'Não. O atendimento é 100% online, pra todo o Brasil.' },
-  { p: 'Eu preciso mandar as fotos?', r: 'Sim, as fotos dos seus produtos ajudam muito. Eu trato, limpo e deixo bonitas.' },
   { p: 'Vocês fazem trabalhos acadêmicos?', r: 'Sim! Slides, relatórios, artigos, TCC, revisão, resumos e formatação ABNT. Você manda o seu conteúdo e as instruções do professor, e eu organizo, formato e deixo com cara de trabalho caprichado.' },
   { p: 'Meus dados ficam em sigilo?', r: 'Sempre. Nunca mostro seu nome, o da sua faculdade ou o do professor em nenhum lugar, nem no portfólio.' },
 ]
@@ -299,8 +305,8 @@ export const ctaFinal = {
 }
 
 export const menu = [
-  { href: '#servicos', label: 'Serviços' },
   { href: '#portfolio', label: 'Portfólio' },
+  { href: '#servicos', label: 'Serviços' },
   { href: '#app', label: 'App de finanças' },
   { href: '#sobre', label: 'Sobre' },
 ]

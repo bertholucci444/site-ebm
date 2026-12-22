@@ -1,20 +1,13 @@
-import { Sparkle } from './Icon'
 import { Title } from './Title'
 
-export function SectionHead({ rotulo, titulo, sub, id, center }: { rotulo?: string; titulo: string; sub?: string; id: string; center?: boolean }) {
+type Props = { rotulo?: string; titulo: string; sub?: string; id: string; className?: string; h1?: boolean }
+
+export function SectionHead({ rotulo, titulo, sub, id, className = 'mb-8 md:mb-12', h1 }: Props) {
   return (
-    <header className={`mb-10 md:mb-14 ${center ? 'text-center mx-auto' : ''} max-w-3xl`}>
-      {rotulo && (
-        <p className={`rotulo mb-4 flex items-center gap-2 ${center ? 'justify-center' : ''}`} data-reveal>
-          <Sparkle className="size-2.5 text-roxo" /> {rotulo}
-        </p>
-      )}
-      <Title text={titulo} id={id} className="text-[clamp(2.25rem,8vw,4.75rem)]" />
-      {sub && (
-        <p className="mt-5 text-base md:text-lg text-cinza max-w-xl" data-reveal style={center ? { marginInline: 'auto' } : undefined}>
-          {sub}
-        </p>
-      )}
+    <header className={`max-w-3xl ${className}`}>
+      {rotulo && <p className="rotulo mb-3" data-reveal>{rotulo}</p>}
+      <Title as={h1 ? 'h1' : 'h2'} text={titulo} id={id} className="text-[clamp(2rem,7.2vw,3.75rem)]" />
+      {sub && <p className="mt-4 max-w-xl text-base text-cinza md:text-lg" data-reveal>{sub}</p>}
     </header>
   )
 }

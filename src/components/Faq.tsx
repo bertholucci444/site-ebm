@@ -3,45 +3,31 @@ import { faq, faqSecao } from '../data/site'
 import { Icon } from './Icon'
 import { SectionHead } from './SectionHead'
 
+const NO_COMECO = 6
+
 export function Faq() {
-  const [open, setOpen] = useState<number | null>(0)
+  const [tudo, setTudo] = useState(false)
   return (
     <section id="faq" aria-labelledby="faq-title" className="section bg-card/40">
-      <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHead rotulo={faqSecao.rotulo} titulo={faqSecao.titulo} id="faq-title" />
-        <div className="divide-y divide-line border-y border-line" data-reveal>
-          {faq.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <div key={f.p}>
-                <h3>
-                  <button
-                    type="button"
-                    id={`faq-q-${i}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-a-${i}`}
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-extrabold text-white md:text-xl"
-                  >
-                    <span className="transition-colors group-hover:text-roxo-claro">{f.p}</span>
-                    <span className={`grid size-10 shrink-0 place-items-center rounded-full border transition-all duration-300 ${isOpen ? 'rotate-45 border-roxo bg-roxo-botao' : 'border-line'}`}>
-                      <Icon name="plus" className="size-5" />
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={`faq-a-${i}`}
-                  role="region"
-                  aria-labelledby={`faq-q-${i}`}
-                  className={`grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-                >
-                  <div className="overflow-hidden" inert={!isOpen}>
-                    <p className="pb-6 pr-14 text-base leading-relaxed text-cinza md:text-lg">{f.r}</p>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+      <div className="container-x grid gap-2 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <SectionHead rotulo={faqSecao.rotulo} titulo={faqSecao.titulo} id="faq-title" className="mb-6" />
+        <div>
+          <div className="divide-y divide-line border-y border-line">
+            {faq.map((f, i) => (
+              <details key={f.p} name="duvidas" className="group" open={i === 0} hidden={!tudo && i >= NO_COMECO}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-4 text-base font-extrabold text-white hover:text-roxo-claro md:py-5 md:text-lg [&::-webkit-details-marker]:hidden">
+                  {f.p}
+                  <Icon name="plus" className="size-5 shrink-0 text-roxo-claro transition-transform duration-200 group-open:rotate-45" />
+                </summary>
+                <p className="pb-5 pr-8 leading-relaxed text-cinza">{f.r}</p>
+              </details>
+            ))}
+          </div>
+          {!tudo && faq.length > NO_COMECO && (
+            <button type="button" onClick={() => setTudo(true)} className="mt-4 min-h-11 font-bold text-roxo-claro hover:underline">
+              Ver mais {faq.length - NO_COMECO} dúvidas
+            </button>
+          )}
         </div>
       </div>
     </section>

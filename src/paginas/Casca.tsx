@@ -9,11 +9,6 @@ import '../index.css'
 export function Casca({ children, largura = 'max-w-md' }: { children: ReactNode; largura?: string }) {
   return (
     <>
-      <div className="bg-lights" aria-hidden="true">
-        <i />
-        <i />
-      </div>
-      <div className="grain" aria-hidden="true" />
       <header className="border-b border-line/70 bg-ink/75 backdrop-blur-xl">
         <div className="container-x flex h-16 items-center justify-between px-5 md:px-8">
           <a href="/" className="flex items-center" aria-label="EBM Marketing, voltar ao site">
@@ -32,6 +27,7 @@ export function Casca({ children, largura = 'max-w-md' }: { children: ReactNode;
         <a href={waLink('Oi, Eduardo! Preciso de ajuda com a minha conta do site.')} target="_blank" rel="noopener noreferrer" className="font-bold text-roxo-claro hover:underline">
           Chama no WhatsApp {contato.whatsappVisivel}
         </a>
+        <a href="/privacidade/" className="mt-3 block hover:text-white">Privacidade</a>
       </footer>
     </>
   )
@@ -88,7 +84,14 @@ export function Carregando({ texto = 'Carregando…' }: { texto?: string }) {
 /** Lê ?volta= com segurança (só caminhos do próprio site). */
 export function destinoSeguro(padrao: string): string {
   const v = new URLSearchParams(location.search).get('volta') || ''
-  return v.startsWith('/') && !v.startsWith('//') && !v.includes('\\') ? v : padrao
+  try {
+    const u = new URL(v, location.origin)
+    // confere o endereço já resolvido: nada de mandar a pessoa pra outro site
+    if (v.startsWith('/') && u.origin === location.origin && ['/conta/', '/app/', '/admin/'].includes(u.pathname)) return u.pathname
+  } catch {
+    /* endereço inválido */
+  }
+  return padrao
 }
 
 export const dataBR = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })

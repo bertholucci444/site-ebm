@@ -234,6 +234,22 @@ function Conta() {
         >
           Sair da conta
         </button>
+        <button
+          type="button"
+          className="min-h-11 text-sm font-bold text-cinza hover:text-[#ffc2cc] hover:underline"
+          onClick={async () => {
+            if (!confirm(`Apagar sua conta de vez? Você perde o acesso ao ${appFinancas.nome}${a.plano === 'pago' ? ', inclusive o que já pagou' : ''}. Não dá pra desfazer.`)) return
+            try {
+              await b.apagarConta()
+              location.replace('/')
+            } catch (e) {
+              setErro(erroAmigavel(e))
+            }
+          }}
+        >
+          Apagar minha conta
+        </button>
+        {erro && <Aviso>{erro}</Aviso>}
       </div>
     </Casca>
   )

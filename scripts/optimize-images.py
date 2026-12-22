@@ -10,10 +10,10 @@ SRC = ROOT / "assets"
 OUT = ROOT / "public" / "img"
 (OUT / "portfolio").mkdir(parents=True, exist_ok=True)
 
-# Portfólio: 480 e 960 px de largura (grade) + 1600 px (lightbox)
+# Portfólio: 320, 480 e 960 px de largura (grade) + 1600 px (lightbox)
 for f in sorted((SRC / "portfolio").glob("*.webp")):
     im = Image.open(f).convert("RGB")
-    for label, w in (("480", 480), ("960", 960), ("full", min(1600, im.width))):
+    for label, w in (("320", 320), ("480", 480), ("960", 960), ("full", min(1600, im.width))):
         h = round(im.height * w / im.width)
         im.resize((w, h), Image.LANCZOS).save(OUT / "portfolio" / f"{f.stem}-{label}.webp", quality=80, method=6)
     print("ok", f.name, im.size)
@@ -53,6 +53,5 @@ for w in (600, 1000):
 
 # Ícones e Open Graph
 shutil.copy(SRC / "logo" / "favicon.svg", ROOT / "public" / "favicon.svg")
-shutil.copy(SRC / "logo" / "ebm-banner-1584x396.png", ROOT / "public" / "og-image.png")
 Image.open(SRC / "logo" / "ebm-logo-fundo-preto.png").convert("RGB").resize((180, 180), Image.LANCZOS).save(ROOT / "public" / "apple-touch-icon.png")
 print("pronto")

@@ -153,9 +153,9 @@ function Entrar() {
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
                   autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'}
-                  minLength={6}
+                  minLength={modo === 'entrar' ? undefined : 8}
                   required
-                  dica={modo === 'entrar' ? undefined : 'Pelo menos 6 caracteres.'}
+                  dica={modo === 'entrar' ? undefined : 'Pelo menos 8 caracteres. Misture letras e números.'}
                 />
                 <button type="button" onClick={() => setVerSenha((v) => !v)} className="mt-2 text-sm font-bold text-roxo-claro hover:underline" aria-pressed={verSenha}>
                   {verSenha ? 'Esconder senha' : 'Mostrar senha'}

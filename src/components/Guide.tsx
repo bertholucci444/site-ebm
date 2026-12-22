@@ -206,7 +206,7 @@ export function Guide() {
   return (
     <section ref={root} id="guia" aria-labelledby="guia-title" className="section">
       <div className="container-x">
-        <SectionHead
+        <SectionHead h1
           rotulo="GUIA"
           titulo="MONTE SUA ARTE ANTES DE **PEDIR**"
           sub="Escolha a peça, o objetivo e a cara da sua marca. O site mostra o formato certo, as fontes e as cores que combinam."

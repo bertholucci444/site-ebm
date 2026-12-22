@@ -4,7 +4,6 @@ import { bancoConfigurado, pareceLogado } from '../lib/conta'
 import { brl, waLink } from '../lib/wa'
 import { Icon } from './Icon'
 import { SectionHead } from './SectionHead'
-import { OrbitLine } from './OrbitLine'
 import { prefersReducedMotion } from '../lib/device'
 
 /** Vídeo do app dentro de um celular: toca sozinho (sem som) quando aparece e pausa quando sai da tela. */
@@ -47,8 +46,8 @@ function Celulares({ className = '' }: { className?: string }) {
         <video
           ref={video}
           className="block aspect-[720/1578] w-full rounded-[2.1rem] bg-ink"
-          src="video/ebm-gastos.mp4"
-          poster="video/ebm-gastos-capa.webp"
+          src="/video/ebm-gastos.mp4"
+          poster="/video/ebm-gastos-capa.webp"
           muted
           playsInline
           preload="none"
@@ -92,30 +91,27 @@ export function AppFinancas() {
   const verPreco = appFinancas.mostrarPreco || mostrarPrecos
 
   return (
-    <section id="app" aria-labelledby="app-title" className="section">
-      <OrbitLine className="top-40 opacity-60" />
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <section id="app" aria-labelledby="app-title" className="section bg-card/40">
+      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <SectionHead rotulo={appFinancas.rotulo} titulo={appFinancas.titulo} sub={appFinancas.subtitulo} id="app-title" />
           <Celulares className="mb-12 max-w-[260px] lg:hidden" />
 
-          <ul className="grid gap-3 sm:grid-cols-2" data-reveal>
+          <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {appFinancas.recursos.map((r) => (
-              <li key={r.titulo} className="glass flex gap-4 rounded-2xl p-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-ink/60 text-roxo-claro">
-                  <Icon name={r.icon} className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-extrabold text-white">{r.titulo}</span>
-                  <span className="mt-0.5 block text-sm leading-relaxed text-cinza">{r.texto}</span>
-                </span>
+              <li key={r.titulo} className="flex gap-3.5">
+                <Icon name={r.icon} className="mt-0.5 size-5 shrink-0 text-roxo-claro" />
+                <div>
+                  <h3 className="font-extrabold text-white">{r.titulo}</h3>
+                  <p className="mt-0.5 text-sm leading-relaxed text-cinza">{r.texto}</p>
+                </div>
               </li>
             ))}
           </ul>
 
           <div className="mt-8 rounded-3xl border border-roxo/50 bg-[linear-gradient(135deg,rgba(166,60,255,.22),rgba(18,18,21,.9)_60%)] p-6 md:p-7" data-reveal>
             <p className="display text-[clamp(2rem,6vw,2.8rem)] leading-[0.95]">
-              {appFinancas.diasTeste} DIAS <span className="glow-text text-roxo-claro">GRÁTIS</span>
+              {appFinancas.diasTeste} DIAS <span className="destaque">GRÁTIS</span>
             </p>
             <p className="mt-2 text-texto">
               {verPreco ? (
@@ -126,18 +122,10 @@ export function AppFinancas() {
                 'Depois, um Pix único e o app fica seu pra sempre. Sem mensalidade.'
               )}
             </p>
-            <ol className="mt-4 grid gap-2 text-sm text-cinza sm:grid-cols-3">
-              {appFinancas.passos.map((p, i) => (
-                <li key={p} className="flex gap-2">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-roxo-botao text-xs font-extrabold text-white">{i + 1}</span>
-                  {p}
-                </li>
-              ))}
-            </ol>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               {!bancoConfigurado ? (
                 <a href={waLink(`Oi, Eduardo! Quero testar o ${appFinancas.nome}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  <Icon name="chat" className="size-5" /> Quero testar: chamar no WhatsApp
+                  <Icon name="chat" className="size-5" /> Quero testar o app
                 </a>
               ) : logado ? (
                 <>

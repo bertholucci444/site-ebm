@@ -53,7 +53,7 @@ export function criarBackendTeste(): Backend {
     },
     async cadastrar(nome, email, senha) {
       await espera()
-      if (senha.length < 6) throw new Error('Password should be at least 6 characters')
+      if (senha.length < 8) throw new Error('Password should be at least 8 characters')
       const b = ler()
       const e = email.trim().toLowerCase()
       if (b.usuarios.some((x) => x.email === e)) throw new Error('User already registered')
@@ -91,6 +91,12 @@ export function criarBackendTeste(): Backend {
     async sair() {
       localStorage.removeItem(K_SESSAO)
       avisar('SIGNED_OUT')
+    },
+    async apagarConta() {
+      const u = atual()
+      const b = ler()
+      gravar({ ...b, usuarios: b.usuarios.filter((x) => x.id !== u?.id) })
+      localStorage.removeItem(K_SESSAO)
     },
     async meuAcesso() {
       await espera()

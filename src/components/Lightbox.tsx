@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import type { Trabalho } from '../data/site'
 import { lockScroll } from '../lib/motion'
 import { Icon } from './Icon'
 
-type Props = { items: Trabalho[]; index: number; onIndex: (i: number) => void; onClose: () => void }
+type Item = { arquivo: string; titulo: string; filtro: string; w: number; h: number; pasta?: string }
+type Props = { items: Item[]; index: number; onIndex: (i: number) => void; onClose: () => void }
 
 export function Lightbox({ items, index, onIndex, onClose }: Props) {
   const dialog = useRef<HTMLDivElement>(null)
@@ -76,7 +76,7 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
       <div ref={scroller} className="relative flex-1 overflow-y-auto overscroll-contain px-4 pb-24 md:px-24" data-lenis-prevent onClick={(e) => e.target === e.currentTarget && onClose()}>
         <img
           key={item.arquivo}
-          src={`img/portfolio/${item.arquivo}-full.webp`}
+          src={`/img/${item.pasta ?? 'portfolio'}/${item.arquivo}-full.webp`}
           width={item.w}
           height={item.h}
           alt={item.titulo}

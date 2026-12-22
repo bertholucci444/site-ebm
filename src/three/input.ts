@@ -15,35 +15,29 @@ export const input = {
 /** Mesma regra do @custom-variant wide do CSS */
 export const WIDE_QUERY = '(min-width: 1024px), (orientation: landscape) and (max-height: 560px)'
 
-let started = false
-export function startInputListeners() {
-  if (started) return
-  started = true
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      // só o mouse inclina o E: no celular, arrastar o dedo pra rolar fazia o E "pular"
-      if (e.pointerType !== 'mouse') return
-      input.x = (e.clientX / window.innerWidth) * 2 - 1
-      input.y = (e.clientY / window.innerHeight) * 2 - 1
-    },
-    { passive: true },
-  )
-  // Giroscópio: funciona direto no Android. No iPhone, só se o navegador já tiver liberado.
-  // O "ponto neutro" é o jeito que a pessoa está segurando o celular, e ele acompanha devagar
-  // (antes era fixo em 45°: quem segurava de outro jeito via o E sempre torto).
+/** Liga mouse e giroscópio. Devolve a função que desliga. */
+export function startInputListeners(): () => void {
+  const mouse = (e: PointerEvent) => {
+    // só o mouse inclina o E: no celular, arrastar o dedo pra rolar fazia o E "pular"
+    if (e.pointerType !== 'mouse') return
+    input.x = (e.clientX / window.innerWidth) * 2 - 1
+    input.y = (e.clientY / window.innerHeight) * 2 - 1
+  }
+  // Giroscópio: o "ponto neutro" é o jeito que a pessoa segura o celular, e acompanha devagar.
   let base: { b: number; g: number } | null = null
-  window.addEventListener(
-    'deviceorientation',
-    (e) => {
-      if (e.gamma == null || e.beta == null) return
-      if (!base) base = { b: e.beta, g: e.gamma }
-      base.b += (e.beta - base.b) * 0.02
-      base.g += (e.gamma - base.g) * 0.02
-      const clamp = (v: number) => Math.max(-1, Math.min(1, v))
-      input.x = clamp((e.gamma - base.g) / 25)
-      input.y = clamp((e.beta - base.b) / 25)
-    },
-    { passive: true },
-  )
+  const giro = (e: DeviceOrientationEvent) => {
+    if (e.gamma == null || e.beta == null) return
+    if (!base) base = { b: e.beta, g: e.gamma }
+    base.b += (e.beta - base.b) * 0.02
+    base.g += (e.gamma - base.g) * 0.02
+    const limite = (v: number) => Math.max(-1, Math.min(1, v))
+    input.x = limite((e.gamma - base.g) / 25)
+    input.y = limite((e.beta - base.b) / 25)
+  }
+  window.addEventListener('pointermove', mouse, { passive: true })
+  window.addEventListener('deviceorientation', giro, { passive: true })
+  return () => {
+    window.removeEventListener('pointermove', mouse)
+    window.removeEventListener('deviceorientation', giro)
+  }
 }

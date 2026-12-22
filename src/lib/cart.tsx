@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { carrinho, mostrarPrecos } from '../data/site'
 import { brl, waLink } from './wa'
 
@@ -26,19 +26,43 @@ function load(): CartItem[] {
   try {
     const raw = localStorage.getItem(KEY)
     const v = raw ? JSON.parse(raw) : []
-    return Array.isArray(v) ? v.filter((i) => i && typeof i.id === 'string' && i.qtd > 0) : []
+    if (!Array.isArray(v)) return []
+    // não confia no que está salvo: confere tipo e tamanho de cada campo
+    return v
+      .filter((i) => i && typeof i.id === 'string' && typeof i.nome === 'string' && Number.isFinite(i.qtd) && i.qtd > 0)
+      .slice(0, 60)
+      .map((i) => ({
+        id: i.id.slice(0, 200),
+        nome: i.nome.slice(0, 200),
+        tipo: i.tipo === 'Pacote' ? 'Pacote' : 'Serviço',
+        price: Number.isFinite(i.price) ? i.price : null,
+        qtd: Math.min(99, Math.floor(i.qtd) || 1),
+      }))
   } catch {
     return []
   }
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(load)
+  const [items, setItems] = useState<CartItem[]>([])
+  const carregado = useRef(false)
   const [open, setOpen] = useState(false)
   const [lastAdded, setLastAdded] = useState<Cart['lastAdded']>(null)
 
+  // lê o carrinho salvo (e de novo quando a pessoa volta do guia pelo botão "voltar")
+  useEffect(() => {
+    setItems(load())
+    const voltou = (e: PageTransitionEvent) => e.persisted && setItems(load())
+    window.addEventListener('pageshow', voltou)
+    return () => window.removeEventListener('pageshow', voltou)
+  }, [])
+
   // guarda o carrinho neste navegador (se a pessoa voltar depois, ele continua lá)
   useEffect(() => {
+    if (!carregado.current) {
+      carregado.current = true // primeira volta: ainda não leu o que estava salvo
+      return
+    }
     try {
       localStorage.setItem(KEY, JSON.stringify(items))
     } catch {

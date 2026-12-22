@@ -35,6 +35,7 @@ export type Backend = {
   recuperarSenha(email: string): Promise<void>
   novaSenha(senha: string): Promise<void>
   sair(): Promise<void>
+  apagarConta(): Promise<void>
   meuAcesso(): Promise<Acesso | null>
   avisarPix(): Promise<void>
   mudarNome(nome: string): Promise<void>
@@ -92,7 +93,7 @@ export function erroAmigavel(e: unknown): string {
   if (m.includes('invalid login credentials')) return 'E-mail ou senha errados.'
   if (m.includes('email not confirmed')) return 'Falta confirmar o e-mail. Abra o link que enviamos pra você (olhe o spam também).'
   if (m.includes('already registered') || m.includes('already been registered')) return 'Esse e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".'
-  if (m.includes('password should be at least') || m.includes('weak')) return 'A senha precisa ter pelo menos 6 caracteres.'
+  if (m.includes('password should be at least') || m.includes('weak')) return 'A senha precisa ter pelo menos 8 caracteres.'
   if (m.includes('rate limit') || m.includes('too many')) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.'
   if (m.includes('invalid email') || m.includes('unable to validate email')) return 'Esse e-mail não parece válido.'
   if (m.includes('failed to fetch') || m.includes('network')) return 'Sem conexão. Confira a internet e tente de novo.'
@@ -113,6 +114,7 @@ const semBanco: Backend = {
   recuperarSenha: naoConfigurado,
   novaSenha: naoConfigurado,
   sair: async () => {},
+  apagarConta: naoConfigurado,
   meuAcesso: async () => null,
   avisarPix: naoConfigurado,
   mudarNome: naoConfigurado,
@@ -198,6 +200,10 @@ async function criarSupabase(url: string, chave: string): Promise<Backend> {
     },
     async sair() {
       await sb.auth.signOut()
+    },
+    async apagarConta() {
+      ok(await sb.rpc('apagar_minha_conta'))
+      await sb.auth.signOut({ scope: 'local' })
     },
     async meuAcesso() {
       const { data: s } = await sb.auth.getSession()

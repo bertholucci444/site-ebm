@@ -1,0 +1,90 @@
+{
+ "hamburgueria": [
+  "Seu jantar tá pegando fogo.",
+  "Dieta começa segunda.",
+  "Hoje à noite",
+  "Pergunta difícil:",
+  "Aguenta mais um pouco.",
+  "3 jeitos de pedir.",
+  "Fome não espera.",
+  "18H: A chapa acende.",
+  "Pede no zap."
+ ],
+ "pizzaria": [
+  "A última fatia é de quem pagou.",
+  "48 horas de massa. 8 minutos de forno.",
+  "Meia a meia. Briga inteira.",
+  "8: Pedaços. Ninguém divide.",
+  "Conversa de sexta:",
+  "Nem a sua fome.",
+  "Sexta à noite",
+  "As mais pedidas.",
+  "Escolhe a sua."
+ ],
+ "salao": [
+  "Seu cabelo fala antes de você.",
+  "Não é vaidade. É cuidado.",
+  "Toda segunda:",
+  "Tesoura de cozinha é pra cozinha.",
+  "Durar o mês todo.",
+  "1H: Só pra você.",
+  "3 coisas que acabam com a cor.",
+  "Franja em casa",
+  "Marca seu horário."
+ ],
+ "roupas": [
+  "Guarda-roupa cheio e nada pra vestir.",
+  "Tecido bom não grita.",
+  "1 camisa, 3 looks.",
+  "E aparece na foto.",
+  "P-GG: Todo corpo veste bem.",
+  "Básico não é sem graça.",
+  "Sinal de compra boa:",
+  "Compra",
+  "Vê o que chegou."
+ ],
+ "confeitaria": [
+  "Olha. Mas olha com calma.",
+  "Ninguém lembra da festa. Lembra do bolo.",
+  "5: Dias antes.",
+  "Cliente sincero:",
+  "Mas ajuda muito.",
+  "Só um pedaço. Aham.",
+  "Escolha sem culpa.",
+  "Bolo da festa",
+  "Encomenda o seu."
+ ],
+ "petshop": [
+  "Ele rolou na grama de novo.",
+  "Banho que ele quase gosta.",
+  "Se ele falasse:",
+  "Sinais de calor.",
+  "O sofá é dele. Você só senta.",
+  "Só até aqui.",
+  "Banho",
+  "8H: Portas abertas.",
+  "Agenda o banho."
+ ],
+ "eletricista": [
+  "Disjuntor caindo é aviso.",
+  "Gambiarra funciona. Até pegar fogo.",
+  "Chame hoje se:",
+  "Mensagem de domingo:",
+  "Fio não avisa duas vezes.",
+  "220V: Não é brincadeira.",
+  "Tomada quente",
+  "Do quadro ao chuveiro.",
+  "Chama o Volt."
+ ],
+ "jardinagem": [
+  "Regar todo dia também mata.",
+  "O verde do vizinho tem dono.",
+  "Mato alto",
+  "1X: Por mês já resolve.",
+  "Planta morta não é decoração.",
+  "Culpa de quem?",
+  "Não na mangueira.",
+  "Poda na hora certa.",
+  "Pede uma visita."
+ ]
+}
