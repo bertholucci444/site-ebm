@@ -19,6 +19,11 @@ export function ListaServicos({ grupo }: { grupo: GrupoServicos }) {
           <div className="min-w-0 flex-1">
             <h3 className="font-extrabold leading-snug text-white">{s.nome}</h3>
             <p className="mt-0.5 text-sm leading-snug text-cinza">{s.descricao}</p>
+            {s.aPartir && (
+              <p className="mt-1.5 text-sm text-texto">
+                A partir de <strong className="text-lg font-extrabold text-white">{s.aPartir}</strong> <span className="inline-block text-cinza">{s.medida}</span>
+              </p>
+            )}
             {verPreco && <p className="mt-1 text-sm font-extrabold text-roxo-claro">{brl(s.price)}</p>}
             <a
               href={waLink(msg(s.nome))}

@@ -71,7 +71,7 @@ export const marquee = [
   'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT', 'APP DE FINANÇAS', 'SISTEMA PRA EMPRESAS',
 ]
 
-export type Servico = { nome: string; descricao: string; price: number | null; icon: IconName }
+export type Servico = { nome: string; descricao: string; /** 'A partir de', mostrado sempre (mesmo com mostrarPrecos = false) */ aPartir?: string; medida?: string; price: number | null; icon: IconName }
 /**
  * subtitulo / aviso: textos opcionais que aparecem só na aba do grupo.
  * semPreco: o grupo nunca mostra preço, mesmo com mostrarPrecos = true.
@@ -141,20 +141,20 @@ export const servicos: GrupoServicos[] = [
     id: 'academico',
     titulo: 'Trabalhos acadêmicos',
     subtitulo: 'Você traz o conteúdo, eu deixo organizado, bonito e dentro das normas.',
-    aviso: 'Trabalho feito a partir do seu conteúdo e das suas ideias. Seus dados e o nome do professor ficam em sigilo.',
+    aviso: 'O valor final depende do tamanho e do prazo, e eu confirmo antes de começar. Trabalho feito a partir do seu conteúdo e das suas ideias. Seus dados e o nome do professor ficam em sigilo.',
     semPreco: true,
     botaoWhats: 'Pedir orçamento',
     mensagem: mensagens.academico,
     itens: [
-      { nome: 'Slides de apresentação', descricao: 'Até 10 telas com pouco texto e letra grande, prontas pra apresentar', price: null, icon: 'slides' },
-      { nome: 'Formatação ABNT', descricao: 'Seu trabalho nas normas: capa, sumário, citações e referências', price: null, icon: 'doc' },
-      { nome: 'Formatação de TCC', descricao: 'TCC completo nas normas ABNT, do jeito que a banca pede', price: null, icon: 'grad' },
-      { nome: 'Relatório', descricao: 'Seu relatório (de estágio, de aula prática ou técnico) organizado, formatado e com gráficos e tabelas bonitos', price: null, icon: 'chart' },
-      { nome: 'Artigo científico', descricao: 'Estrutura e formatação do seu artigo no modelo da revista ou da faculdade', price: null, icon: 'flyer' },
-      { nome: 'Revisão de texto', descricao: 'Ortografia, gramática e clareza, sem mudar as suas ideias', price: null, icon: 'pen' },
-      { nome: 'Resumo e mapa mental', descricao: 'Seu material transformado em resumo visual ou mapa mental pra estudar', price: null, icon: 'book' },
-      { nome: 'Fluxograma ou organograma', descricao: 'Seu processo desenhado de forma clara', price: null, icon: 'flow' },
-      { nome: 'Banner ou pôster acadêmico', descricao: 'Pôster de apresentação em evento ou feira, pronto pra imprimir', price: null, icon: 'banner' },
+      { nome: 'Slides de apresentação', aPartir: 'R$ 40', medida: 'até 10 slides', descricao: 'Até 10 telas com pouco texto e letra grande, prontas pra apresentar', price: null, icon: 'slides' },
+      { nome: 'Formatação ABNT', aPartir: 'R$ 24', medida: 'até 10 páginas', descricao: 'Seu trabalho nas normas: capa, sumário, citações e referências', price: null, icon: 'doc' },
+      { nome: 'Formatação de TCC', aPartir: 'R$ 96', medida: 'até 40 páginas', descricao: 'TCC completo nas normas ABNT, do jeito que a banca pede', price: null, icon: 'grad' },
+      { nome: 'Relatório', aPartir: 'R$ 24', medida: 'até 10 páginas', descricao: 'Seu relatório (de estágio, de aula prática ou técnico) organizado, formatado e com gráficos e tabelas bonitos', price: null, icon: 'chart' },
+      { nome: 'Artigo científico', aPartir: 'R$ 36', medida: 'até 15 páginas', descricao: 'Estrutura e formatação do seu artigo no modelo da revista ou da faculdade', price: null, icon: 'flyer' },
+      { nome: 'Revisão de texto', aPartir: 'R$ 8', medida: 'por lauda (1.800 caracteres)', descricao: 'Ortografia, gramática e clareza, sem mudar as suas ideias', price: null, icon: 'pen' },
+      { nome: 'Resumo e mapa mental', aPartir: 'R$ 20', medida: '1 página', descricao: 'Seu material transformado em resumo visual ou mapa mental pra estudar', price: null, icon: 'book' },
+      { nome: 'Fluxograma ou organograma', aPartir: 'R$ 20', medida: '1 página', descricao: 'Seu processo desenhado de forma clara', price: null, icon: 'flow' },
+      { nome: 'Banner ou pôster acadêmico', aPartir: 'R$ 48', medida: 'só a arte, sem impressão', descricao: 'Pôster de apresentação em evento ou feira, pronto pra imprimir', price: null, icon: 'banner' },
     ],
   },
 ]
@@ -294,7 +294,7 @@ export const faq = [
   { p: 'Como funciona o app EBM Gastos?', r: 'Você cria uma conta grátis e usa 14 dias sem pagar nada. Se gostar, paga R$ 30 no Pix uma vez só e o app fica liberado pra sempre, sem mensalidade.' },
   { p: 'Onde ficam os dados do app?', r: 'No seu próprio celular. O app funciona até sem internet e ninguém vê os seus gastos, nem eu. A conta serve só pra liberar o acesso.' },
   { p: 'Precisa ser de São João?', r: 'Não. O atendimento é 100% online, pra todo o Brasil.' },
-  { p: 'Vocês fazem trabalhos acadêmicos?', r: 'Sim! Slides, relatórios, artigos, TCC, revisão, resumos e formatação ABNT. Você manda o seu conteúdo e as instruções do professor, e eu organizo, formato e deixo com cara de trabalho caprichado.' },
+  { p: 'Vocês fazem trabalhos acadêmicos?', r: 'Sim, a partir de R$ 24! Slides, relatórios, artigos, TCC, revisão, resumos e formatação ABNT. Você manda o seu conteúdo e as instruções do professor, e eu organizo, formato e deixo com cara de trabalho caprichado.' },
   { p: 'Meus dados ficam em sigilo?', r: 'Sempre. Nunca mostro seu nome, o da sua faculdade ou o do professor em nenhum lugar, nem no portfólio.' },
 ]
 

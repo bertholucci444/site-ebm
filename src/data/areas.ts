@@ -14,7 +14,7 @@ export const areas: { icon: IconName; titulo: string; texto: string; href: strin
 export const estudantes = {
   rotulo: 'PRA ESCOLA E FACULDADE',
   titulo: 'SEU TRABALHO **PRONTO PRA ENTREGAR**',
-  sub: 'Você traz o conteúdo. Eu organizo, formato nas normas e deixo bonito: ABNT, TCC, slides, relatório e revisão.',
+  sub: 'Você traz o conteúdo. Eu organizo, formato nas normas e deixo bonito: ABNT, TCC, slides, relatório e revisão. Formatação a partir de R$ 24.',
   botao: 'Mandar meu trabalho',
   mensagem: 'Oi, Eduardo! Sou estudante e quero um orçamento.\n\nO que eu preciso: \nCurso ou série: \nData da entrega: ',
   garantias: ['Resposta em até 24h', 'Ajusto até você aprovar', 'Sigilo total'],
@@ -25,6 +25,7 @@ export const estudantes = {
     { titulo: 'Recebe pronto', texto: 'No Word ou PowerPoint, editável. Se o professor pedir ajuste de formatação, eu mexo.' },
   ],
   duvidas: [
+    { p: 'Quanto custa?', r: 'Formatação ABNT e relatório começam em R$ 24, e slides em R$ 40. O valor final depende do tamanho e do prazo. Você manda o arquivo e eu falo o preço antes de começar.' },
     { p: 'Você escreve o trabalho por mim?', r: 'Não. As ideias e o conteúdo são seus. Eu organizo, formato, reviso o texto e monto a apresentação.' },
     { p: 'Por que os slides têm pouco texto?', r: 'Porque muito professor desconta nota de quem lê o slide. Deixo só o essencial, em letra grande, pra você explicar com a sua fala. Se o seu professor pedir mais texto, eu faço com mais.' },
     { p: 'Minha faculdade tem um modelo próprio. Dá certo?', r: 'Dá. Manda o manual ou um arquivo de exemplo que eu sigo o padrão dela.' },
