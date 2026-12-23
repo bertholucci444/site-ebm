@@ -12,10 +12,22 @@ export function ListaServicos({ grupo }: { grupo: GrupoServicos }) {
   return (
     <ul className="surgir grid gap-2.5 md:grid-cols-2 md:gap-3 xl:grid-cols-3">
       {grupo.itens.map((s) => (
-        <li key={s.nome} className="glass flex items-center gap-3.5 rounded-2xl p-3.5 transition-colors hover:border-roxo/60 md:p-4">
-          <span className="grid size-11 shrink-0 self-start place-items-center rounded-xl bg-roxo/12 text-roxo-claro">
-            <Icon name={s.icon} className="size-5" />
-          </span>
+        <li key={s.nome} className={`glass relative isolate flex gap-3.5 overflow-hidden rounded-2xl p-3.5 transition-colors hover:border-roxo/60 md:p-4 ${s.arte ? 'group items-end pt-44 md:pt-48' : 'items-center'}`}>
+          {s.arte ? (
+            <img
+              src={`/img/cards/${s.arte}.webp`}
+              width={800}
+              height={460}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-x-0 top-0 -z-10 h-48 w-full object-cover transition-transform duration-500 [mask-image:linear-gradient(#000_50%,transparent_92%)] group-hover:scale-105 md:h-52"
+            />
+          ) : (
+            <span className="grid size-11 shrink-0 self-start place-items-center rounded-xl bg-roxo/12 text-roxo-claro">
+              <Icon name={s.icon} className="size-5" />
+            </span>
+          )}
           <div className="min-w-0 flex-1">
             <h3 className="font-extrabold leading-snug text-white">{s.nome}</h3>
             <p className="mt-0.5 text-sm leading-snug text-cinza">{s.descricao}</p>
