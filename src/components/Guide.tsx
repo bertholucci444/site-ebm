@@ -42,7 +42,7 @@ function Choice<T extends { id: string; nome: string }>({ label, items, value, o
               aria-pressed={on}
               onClick={() => onChange(it)}
               className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-                on ? 'border-roxo bg-roxo-botao text-white shadow-[0_0_24px_-6px_rgba(166,60,255,.8)]' : 'border-[#4a4b52] bg-card text-white hover:border-roxo'
+                on ? 'border-roxo bg-roxo-botao text-white shadow-[0_0_24px_-6px_color-mix(in_srgb,var(--color-roxo)_80%,transparent)]' : 'border-[#4a4b52] bg-card text-white hover:border-roxo'
               }`}
             >
               {it.nome}

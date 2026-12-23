@@ -39,7 +39,7 @@ export function AppFinancas() {
             ))}
           </ul>
 
-          <div className="mt-8 rounded-3xl border border-roxo/50 bg-[linear-gradient(135deg,rgba(166,60,255,.22),rgba(18,18,21,.9)_60%)] p-6 md:p-7" data-reveal>
+          <div className="mt-8 rounded-3xl border border-roxo/50 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-roxo)_22%,transparent),rgba(18,18,21,.9)_60%)] p-6 md:p-7" data-reveal>
             <p className="display text-[clamp(2rem,6vw,2.8rem)] leading-[0.95]">
               {appFinancas.diasTeste} DIAS <span className="destaque">GRÁTIS</span>
             </p>

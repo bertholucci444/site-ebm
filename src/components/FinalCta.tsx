@@ -4,7 +4,7 @@ import { WaButton } from './WaButton'
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-[linear-gradient(140deg,#9a3df5,#5b16a8)] px-5 py-20 text-center md:py-28">
+    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-[linear-gradient(140deg,var(--color-roxo-topo),var(--color-roxo-fundo))] px-5 py-20 text-center md:py-28">
       <svg aria-hidden="true" viewBox="0 0 1200 500" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         <ellipse cx="600" cy="250" rx="640" ry="150" transform="rotate(-20 600 250)" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       </svg>

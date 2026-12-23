@@ -3,6 +3,7 @@ import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { Marquee } from './components/Marquee'
 import { Areas } from './components/Areas'
+import { Provador } from './components/Provador'
 import { Niches } from './components/Niches'
 import { Portfolio } from './components/Portfolio'
 import { Services } from './components/Services'
@@ -29,6 +30,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <Areas />
+        <Provador />
         <Niches />
         <Portfolio />
         <Services />

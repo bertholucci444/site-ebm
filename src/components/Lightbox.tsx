@@ -80,7 +80,7 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
           width={item.w}
           height={item.h}
           alt={item.titulo}
-          className={`mx-auto rounded-xl shadow-[0_30px_120px_-30px_rgba(166,60,255,.5)] ${item.h / item.w > 2 ? 'w-full max-w-xl' : 'max-h-[78svh] w-auto object-contain'}`}
+          className={`mx-auto rounded-xl shadow-[0_30px_120px_-30px_color-mix(in_srgb,var(--color-roxo)_50%,transparent)] ${item.h / item.w > 2 ? 'w-full max-w-xl' : 'max-h-[78svh] w-auto object-contain'}`}
         />
       </div>
       <div className="pointer-events-none fixed inset-x-0 bottom-5 flex justify-center gap-3 md:inset-y-0 md:bottom-auto md:items-center md:justify-between md:px-6">

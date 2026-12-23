@@ -9,10 +9,10 @@ function Card({ p }: { p: Pacote }) {
   const hl = !!p.destaque
   const economia = p.price !== null && p.avulso !== null ? p.avulso - p.price : 0
   return (
-    <article className={`flex h-full flex-col rounded-3xl p-6 md:p-7 ${hl ? 'bg-[linear-gradient(160deg,#9a3df5,#6a1cc0)] text-white shadow-[0_24px_70px_-30px_rgba(166,60,255,.9)]' : 'glass'}`}>
+    <article className={`flex h-full flex-col rounded-3xl p-6 md:p-7 ${hl ? 'bg-[linear-gradient(160deg,var(--color-roxo-topo),var(--color-roxo-meio))] text-white shadow-[0_24px_70px_-30px_color-mix(in_srgb,var(--color-roxo)_90%,transparent)]' : 'glass'}`}>
       <p className={`text-xs font-extrabold uppercase tracking-[0.14em] ${hl ? 'text-white' : 'text-roxo-claro'}`}>
         {p.categoria}
-        {hl && <span className="ml-2 rounded-full bg-white px-2.5 py-1 text-[0.65rem] text-[#5b16a8]">MAIS ESCOLHIDO</span>}
+        {hl && <span className="ml-2 rounded-full bg-white px-2.5 py-1 text-[0.65rem] text-roxo-fundo">MAIS ESCOLHIDO</span>}
       </p>
       <h3 className="mt-3 text-2xl font-extrabold leading-tight text-white">{p.nome}</h3>
       {mostrarPrecos && (

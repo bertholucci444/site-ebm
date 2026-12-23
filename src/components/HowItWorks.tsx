@@ -22,7 +22,7 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <div id="pagamento" className="mt-12 grid gap-7 rounded-3xl border border-roxo/50 bg-[linear-gradient(120deg,rgba(166,60,255,.24),rgba(166,60,255,.05)_65%)] p-6 md:mt-16 md:p-9 lg:grid-cols-[1fr_1.1fr] lg:items-center" data-reveal>
+        <div id="pagamento" className="mt-12 grid gap-7 rounded-3xl border border-roxo/50 bg-[linear-gradient(120deg,color-mix(in_srgb,var(--color-roxo)_24%,transparent),color-mix(in_srgb,var(--color-roxo)_5%,transparent)_65%)] p-6 md:mt-16 md:p-9 lg:grid-cols-[1fr_1.1fr] lg:items-center" data-reveal>
           <div>
             <p className="rotulo mb-3">{pagamento.rotulo}</p>
             <Title as="h3" text={pagamento.titulo} className="text-[clamp(1.7rem,5.6vw,2.6rem)]" />

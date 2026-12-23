@@ -180,7 +180,7 @@ export function CartFloat() {
     <>
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+5.5rem)] z-50 flex justify-center px-5">
         {toast && (
-          <p className="rounded-full border border-roxo/60 bg-card/95 px-4 py-2.5 text-sm font-bold text-white shadow-[0_0_30px_-6px_rgba(166,60,255,.8)] backdrop-blur">
+          <p className="rounded-full border border-roxo/60 bg-card/95 px-4 py-2.5 text-sm font-bold text-white shadow-[0_0_30px_-6px_color-mix(in_srgb,var(--color-roxo)_80%,transparent)] backdrop-blur">
             <Icon name="check" className="mr-1.5 inline size-4 text-roxo-claro" />
             {toast} no carrinho
           </p>
@@ -192,7 +192,7 @@ export function CartFloat() {
         tabIndex={show ? 0 : -1}
         aria-hidden={!show}
         aria-label={`Abrir carrinho, ${count} ${count === 1 ? 'item' : 'itens'}`}
-        className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-50 inline-flex h-16 items-center gap-3 rounded-full border border-roxo-claro/50 bg-card/95 pl-5 pr-6 font-extrabold text-white shadow-[0_0_24px_rgba(166,60,255,.45)] backdrop-blur transition-all duration-500 ease-out hover:border-roxo-claro ${
+        className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-50 inline-flex h-16 items-center gap-3 rounded-full border border-roxo-claro/50 bg-card/95 pl-5 pr-6 font-extrabold text-white shadow-[0_0_24px_color-mix(in_srgb,var(--color-roxo)_45%,transparent)] backdrop-blur transition-all duration-500 ease-out hover:border-roxo-claro ${
           show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
         } ${bump ? 'scale-110' : 'scale-100'}`}
       >

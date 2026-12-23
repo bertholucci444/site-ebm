@@ -146,7 +146,7 @@ export const servicos: GrupoServicos[] = [
     botaoWhats: 'Pedir orçamento',
     mensagem: mensagens.academico,
     itens: [
-      { nome: 'Slides de apresentação', descricao: 'Até 10 telas, com o seu conteúdo, prontos pra apresentar', price: null, icon: 'slides' },
+      { nome: 'Slides de apresentação', descricao: 'Até 10 telas com pouco texto e letra grande, prontas pra apresentar', price: null, icon: 'slides' },
       { nome: 'Formatação ABNT', descricao: 'Seu trabalho nas normas: capa, sumário, citações e referências', price: null, icon: 'doc' },
       { nome: 'Formatação de TCC', descricao: 'TCC completo nas normas ABNT, do jeito que a banca pede', price: null, icon: 'grad' },
       { nome: 'Relatório', descricao: 'Seu relatório (de estágio, de aula prática ou técnico) organizado, formatado e com gráficos e tabelas bonitos', price: null, icon: 'chart' },

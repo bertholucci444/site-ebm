@@ -26,6 +26,7 @@ export const estudantes = {
   ],
   duvidas: [
     { p: 'Você escreve o trabalho por mim?', r: 'Não. As ideias e o conteúdo são seus. Eu organizo, formato, reviso o texto e monto a apresentação.' },
+    { p: 'Por que os slides têm pouco texto?', r: 'Porque muito professor desconta nota de quem lê o slide. Deixo só o essencial, em letra grande, pra você explicar com a sua fala. Se o seu professor pedir mais texto, eu faço com mais.' },
     { p: 'Minha faculdade tem um modelo próprio. Dá certo?', r: 'Dá. Manda o manual ou um arquivo de exemplo que eu sigo o padrão dela.' },
     { p: 'Meu prazo está apertado. O que eu faço?', r: 'Chama agora e fala a data. Se der tempo de fazer bem feito, eu confirmo na hora. Se não der, eu falo a verdade.' },
     { p: 'Alguém vai ficar sabendo?', r: 'Não. Seu nome, o da faculdade e o do professor não aparecem em lugar nenhum, nem no portfólio.' },

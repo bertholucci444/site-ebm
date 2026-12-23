@@ -28,7 +28,7 @@ export function Niches() {
         </div>
 
         <div className="mx-auto mt-8 w-full max-w-[350px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0" aria-live="polite">
-          <div className="rounded-[2.6rem] border border-[#3a3b42] bg-[#0d0d10] p-2.5 shadow-[0_40px_100px_-40px_rgba(166,60,255,.7)]">
+          <div className="rounded-[2.6rem] border border-[#3a3b42] bg-[#0d0d10] p-2.5 shadow-[0_40px_100px_-40px_color-mix(in_srgb,var(--color-roxo)_70%,transparent)]">
             <div key={n.id} className="surgir overflow-hidden rounded-[2.1rem] bg-[#0c0c0e] text-white">
               <p className="px-4 pb-2 pt-4 text-center text-sm font-extrabold">{n.usuario}</p>
               <div className="flex items-center gap-4 px-4">

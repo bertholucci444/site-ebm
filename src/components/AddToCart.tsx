@@ -12,7 +12,7 @@ export function AddToCart({ variant = 'icone', ...item }: Props) {
 
   if (qtd === 0) {
     return grande ? (
-      <button type="button" onClick={() => add(item)} className={`btn w-full ${branco ? 'bg-white text-[#3d0d75] hover:bg-off' : 'btn-primary'}`}>
+      <button type="button" onClick={() => add(item)} className={`btn w-full ${branco ? 'bg-white text-roxo-sombra hover:bg-off' : 'btn-primary'}`}>
         <Icon name="cart" className="size-5" /> Adicionar ao pedido
         <span className="sr-only">: {item.nome}</span>
       </button>
@@ -28,7 +28,7 @@ export function AddToCart({ variant = 'icone', ...item }: Props) {
     )
   }
 
-  const botao = `grid size-10 place-items-center rounded-full text-white transition-colors ${branco ? 'bg-[#3d0d75]/40 hover:bg-[#3d0d75]/70' : 'bg-ink/60 hover:bg-roxo-botao'}`
+  const botao = `grid size-10 place-items-center rounded-full text-white transition-colors ${branco ? 'bg-roxo-sombra/40 hover:bg-roxo-sombra/70' : 'bg-ink/60 hover:bg-roxo-botao'}`
   return (
     <div
       role="group"

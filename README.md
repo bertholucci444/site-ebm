@@ -84,6 +84,8 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 | EBM Connect (seção e página `/connect/`) | `src/data/connect.ts` |
 | Perfis de exemplo por ramo | `src/data/nichos.ts` |
 | Artes dos perfis de exemplo | textos em `scripts/nichos/dados.cjs`, depois `node scripts/nichos/gerar.cjs` |
+| Provador da página inicial, vitrine do artigo e falas dos slides | `src/data/provador.ts` |
+| Slides, folder, mapa mental e páginas ABNT do artigo | textos em `scripts/artigo/`, depois `node scripts/artigo/gerar.cjs PASTA_DAS_FONTES` |
 | Guia de cores e fontes (`/guia/`) | `src/data/guia.ts` |
 | Página de privacidade | `src/paginas/privacidade.tsx` |
 

@@ -61,7 +61,7 @@ function geometriaEstrela(): Geo {
 }
 
 /** Estúdio escuro com faixas de luz: é o que o cromo reflete. */
-function salaDeLuz(): Scene {
+function salaDeLuz(cor: string): Scene {
   const sala = new Scene()
   sala.background = new Color('#030304')
   const P = Math.PI
@@ -69,8 +69,8 @@ function salaDeLuz(): Scene {
     ['#ffffff', 4, [0, 5, -1], [P / 2, 0, 0], [12, 1.4]],
     ['#ffffff', 2.2, [-5, 1, 0], [0, P / 2, 0], [9, 0.6]],
     ['#ffffff', 1.6, [5, -0.5, 0], [0, -P / 2, 0], [9, 0.45]],
-    [ROXO, 3, [0, -5, 1], [-P / 2, 0, 0], [12, 3]],
-    [ROXO, 3.5, [0, 0, -6], [0, 0, 0], [8, 5]],
+    [cor, 3, [0, -5, 1], [-P / 2, 0, 0], [12, 3]],
+    [cor, 3.5, [0, 0, -6], [0, 0, 0], [8, 5]],
     [LILAS, 2, [4, 3, 4], [0, -P / 4, 0], [3, 3]],
   ]
   // painel atrás da câmera com o degradê da logo (claro → faixa escura → claro): é ele que aparece na frente do E
@@ -90,10 +90,10 @@ function salaDeLuz(): Scene {
   const painel = new Mesh(new PlaneGeometry(16, 16), new MeshBasicMaterial({ map: degrade, side: DoubleSide, toneMapped: false }))
   painel.position.set(0, 0.4, 7)
   sala.add(painel)
-  for (const [cor, forca, p, r, t] of faixas) {
+  for (const [luz, forca, p, r, t] of faixas) {
     const m = new Mesh(
       new PlaneGeometry(t[0], t[1]),
-      new MeshBasicMaterial({ color: new Color(cor).multiplyScalar(forca), side: DoubleSide, toneMapped: false }),
+      new MeshBasicMaterial({ color: new Color(luz).multiplyScalar(forca), side: DoubleSide, toneMapped: false }),
     )
     m.position.set(p[0], p[1], p[2])
     m.rotation.set(r[0], r[1], r[2])
@@ -128,11 +128,14 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
   camera.position.z = Z0
 
   const pmrem = new PMREMGenerator(renderer)
-  const sala = salaDeLuz()
-  const ambiente = pmrem.fromScene(sala, 0.02)
-  cena.environment = ambiente.texture
-  limpar(sala)
-  pmrem.dispose()
+  const refletir = (cor: string) => {
+    const sala = salaDeLuz(cor)
+    const alvo = pmrem.fromScene(sala, 0.02)
+    cena.environment = alvo.texture
+    limpar(sala)
+    return alvo
+  }
+  let ambiente = refletir(ROXO)
 
   const brilho = texturaBrilho(128, 0.35)
   const ponto = texturaBrilho(64, 0.6)
@@ -238,6 +241,23 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
   }
   cena.add(orbitas)
 
+  // ---- cor do site (o provador da página troca)
+  const pintar = () => {
+    const cor = getComputedStyle(document.documentElement).getPropertyValue('--color-roxo').trim() || ROXO
+    ambiente.dispose()
+    ambiente = refletir(cor)
+    cena.traverse((o) => {
+      const mat = (o as Mesh).material as (MeshBasicMaterial & { uniforms?: { cor?: { value: Color } } }) | undefined
+      if (!mat) return
+      const alvo = mat.uniforms?.cor?.value ?? mat.color
+      if (!alvo) return
+      o.userData.roxo ??= alvo.getHexString() === new Color(ROXO).getHexString()
+      if (o.userData.roxo) alvo.set(cor)
+    })
+    if (op.parada) desenhar(0, 0)
+  }
+  window.addEventListener('ebm:cor', pintar)
+
   // ---- tamanho
   const ajustar = () => {
     const w = palco.clientWidth || 1
@@ -318,6 +338,7 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
     }
   }
 
+  if (document.documentElement.style.getPropertyValue('--color-roxo')) pintar()
   ajustar()
   const ro = new ResizeObserver(ajustar)
   ro.observe(palco)
@@ -338,8 +359,10 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
       cancelAnimationFrame(quadro)
       ro.disconnect()
       soltarEntrada()
+      window.removeEventListener('ebm:cor', pintar)
       limpar(cena)
       ambiente.dispose()
+      pmrem.dispose()
       brilho.dispose()
       ponto.dispose()
       renderer.dispose()

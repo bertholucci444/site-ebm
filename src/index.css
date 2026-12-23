@@ -31,6 +31,12 @@
   font-display: swap;
 }
 
+/* Letras do provador e das capas: só baixam quando aparecem na tela */
+@font-face { font-family: 'Playfair'; src: url('/fonts/playfair-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Playfair'; src: url('/fonts/playfair-700i.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/fonts/poppins-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Pacifico'; src: url('/fonts/pacifico.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
 @theme {
   --color-ink: #08080a;
   --color-card: #121215;
@@ -39,6 +45,12 @@
   --color-roxo-claro: #c48bff;
   /* roxo um tom mais fundo só para fundo de botão: garante contraste AA com texto branco */
   --color-roxo-botao: #8f2df0;
+  --color-roxo-hover: #7f1fe0;
+  --color-roxo-titulo: #b45cff;
+  --color-roxo-topo: #9a3df5;
+  --color-roxo-meio: #6a1cc0;
+  --color-roxo-fundo: #5b16a8;
+  --color-roxo-sombra: #3d0d75;
   --color-off: #edebe6;
   --color-cinza: #9a9da4;
   --color-texto: #d5d7dc;
@@ -46,7 +58,7 @@
   --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --shadow-glow: 0 0 24px rgba(166, 60, 255, 0.55), 0 0 80px rgba(166, 60, 255, 0.25);
+  --shadow-glow: 0 0 24px color-mix(in srgb, var(--color-roxo) 55%, transparent), 0 0 80px color-mix(in srgb, var(--color-roxo) 25%, transparent);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -112,11 +124,11 @@
   }
   /* roxo claro nos títulos comuns; o neon com brilho fica só no topo */
   .destaque {
-    color: #b45cff;
+    color: var(--color-roxo-titulo);
   }
   .glow-text {
     color: var(--color-roxo);
-    text-shadow: 0 0 24px rgba(166, 60, 255, 0.55), 0 0 80px rgba(166, 60, 255, 0.25);
+    text-shadow: 0 0 24px color-mix(in srgb, var(--color-roxo) 55%, transparent), 0 0 80px color-mix(in srgb, var(--color-roxo) 25%, transparent);
   }
   .glass {
     background: linear-gradient(160deg, #18181c, #121215);
@@ -166,10 +178,10 @@
   .btn-primary {
     background: var(--color-roxo-botao);
     color: #fff;
-    box-shadow: 0 10px 34px -14px rgba(166, 60, 255, 0.9);
+    box-shadow: 0 10px 34px -14px color-mix(in srgb, var(--color-roxo) 90%, transparent);
   }
   .btn-primary:hover {
-    background: #7f1fe0;
+    background: var(--color-roxo-hover);
   }
   .btn-ghost {
     color: #fff;
@@ -196,6 +208,7 @@
 .hero-fallback img {
   /* o SVG já tem o brilho neon; sem filtro extra aqui (filtro animado trava celular) */
   animation: float 6s ease-in-out infinite;
+  filter: hue-rotate(var(--giro, 0deg));
 }
 @keyframes float {
   50% {

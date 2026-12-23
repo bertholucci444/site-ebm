@@ -3,6 +3,7 @@ import { CartDrawer, CartFloat } from '../components/CartDrawer'
 import { Icon } from '../components/Icon'
 import { SectionHead } from '../components/SectionHead'
 import { ListaServicos } from '../components/Services'
+import { CapasAoVivo, VitrineArtigo } from '../components/VitrineArtigo'
 import { Title } from '../components/Title'
 import { estudantes as e } from '../data/areas'
 import { servicos } from '../data/site'
@@ -34,7 +35,7 @@ function AntesDepois() {
         </div>
         <b className="mt-4 inline-block rounded bg-[#4a4844] px-2 py-0.5 text-[0.65rem] text-white">ANTES</b>
       </div>
-      <div className="relative -ml-[10%] mt-10 w-[58%] rotate-3 rounded-md bg-white p-6 pb-8 text-[#16161a] shadow-[0_30px_80px_-20px_rgba(166,60,255,.8)]">
+      <div className="relative -ml-[10%] mt-10 w-[58%] rotate-3 rounded-md bg-white p-6 pb-8 text-[#16161a] shadow-[0_30px_80px_-20px_color-mix(in_srgb,var(--color-roxo)_80%,transparent)]">
         <p className="text-center text-[0.72rem] font-extrabold tracking-wide">1 INTRODUÇÃO</p>
         <div className="mt-4 space-y-2.5">
           {linhas.map((l, i) => (
@@ -69,6 +70,9 @@ function PaginaEstudantes() {
           </div>
           <AntesDepois />
         </div>
+
+        <VitrineArtigo />
+        <CapasAoVivo />
 
         <section aria-labelledby="lista-title" className="pt-16 md:pt-24">
           <SectionHead titulo="ESCOLHA O QUE **VOCÊ PRECISA**" sub="Toque no + pra juntar mais de um, ou peça direto no WhatsApp." id="lista-title" />
