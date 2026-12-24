@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { appFinancas, mostrarPrecos } from '../data/site'
+import { telasGastos } from '../data/telas'
 import { bancoConfigurado, pareceLogado } from '../lib/conta'
 import { brl, waLink } from '../lib/wa'
 import { Icon } from './Icon'
 import { SectionHead } from './SectionHead'
+import { Telas } from './Telas'
 import { VideoDemo } from './VideoDemo'
 
 const video = {
@@ -77,6 +79,9 @@ export function AppFinancas() {
         </div>
 
         <VideoDemo {...video} className="hidden max-w-[300px] lg:block" />
+      </div>
+      <div className="container-x">
+        <Telas fotos={telasGastos} className="mt-14 lg:mt-20" />
       </div>
     </section>
   )

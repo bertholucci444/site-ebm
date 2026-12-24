@@ -175,3 +175,7 @@ O passo a passo de cada filme fica em `scripts/video/roteiro-*.cjs`.
 ## Atualizar o app de finanças
 
 O código do app fica no repositório `ebm-gastos`. Rode `npm run build` lá e depois, aqui: `python3 scripts/instalar-app.py CAMINHO/ebm-gastos/dist`.
+
+## Fotos dos aplicativos
+
+`node scripts/telas.cjs` refaz as fotos de "Veja por dentro" (o topo do arquivo explica as variáveis). As legendas ficam em `src/data/telas.ts`; ao trocar uma foto, aumente o `?v=` em `src/components/Telas.tsx`.

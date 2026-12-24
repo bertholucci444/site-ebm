@@ -68,8 +68,8 @@ export function VideoDemo({ nome, w, h, rotulo, roteiro, className = '' }: Props
           ref={video}
           className={`block h-auto w-full bg-ink ${deitado ? 'rounded-xl' : 'rounded-[2.1rem]'}`}
           style={{ aspectRatio: `${w}/${h}` }}
-          src={`/video/${nome}.mp4?v=4`}
-          poster={`/video/${nome}-capa.webp?v=4`}
+          src={`/video/${nome}.mp4?v=5`}
+          poster={`/video/${nome}-capa.webp?v=5`}
           muted={!som}
           playsInline
           preload="none"

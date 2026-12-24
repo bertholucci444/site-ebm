@@ -10,13 +10,6 @@ export const connect = {
   mensagem: 'Oi, Eduardo! Vi o EBM Connect no site e quero uma demonstração pra minha empresa.',
   roteiro:
     'O vídeo explica que o EBM Connect é um sistema só da sua empresa, no computador e no celular. Depois mostra: conversa em grupo com figurinhas, a arte de aniversário pronta, a lista de tarefas e o quadro por etapas, a reserva de sala, o comunicado do RH com confirmação de leitura, o organograma, a edição da página Sobre e o tema escuro. Pessoas e dados são fictícios.',
-  /** os 4 que aparecem na página principal */
-  resumo: [
-    { icon: 'chat', titulo: 'Conversa fora do WhatsApp', texto: 'O trabalho separado da vida pessoal, com grupos por setor.' },
-    { icon: 'check', titulo: 'Tarefa com dono e prazo', texto: 'Em lista ou em quadro. Todo mundo vê onde está parado.' },
-    { icon: 'flyer', titulo: 'Aviso com confirmação', texto: 'O RH sabe quem leu o comunicado e quem ainda falta.' },
-    { icon: 'palette', titulo: 'Com a cara da empresa', texto: 'Sua logo, suas cores e a sua história, editada por você.' },
-  ] as { icon: IconName; titulo: string; texto: string }[],
   /** lista completa, na página /connect/ */
   recursos: [
     { icon: 'chat', titulo: 'Chat', texto: 'Conversas e grupos, áudio, foto e arquivo. Dá pra ver quem leu e a que horas.' },

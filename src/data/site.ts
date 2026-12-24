@@ -220,9 +220,6 @@ export const appFinancas = {
   mostrarPreco: true,
   recursos: [
     { icon: 'tag', titulo: 'Anota em segundos', texto: 'Digita o valor e toca na categoria. O gasto de sempre vira um toque só.' },
-    { icon: 'card', titulo: 'Divide as parcelas', texto: 'Comprou em 10×? Cada parcela já fica marcada no mês certo.' },
-    { icon: 'heart', titulo: 'Metas', texto: 'Viagem, celular, reserva. Você vai guardando e vê quanto falta.' },
-    { icon: 'chart', titulo: 'Relatórios que ensinam', texto: 'Mostra pra onde foi o dinheiro e onde dá pra economizar, com os seus números.' },
     { icon: 'nfc', titulo: 'Contas com alarme', texto: 'Cadastre as contas fixas. O app te lembra antes de vencer.' },
     { icon: 'cube', titulo: 'Funciona sem internet', texto: 'Instala no celular como um app e os dados ficam salvos no seu aparelho.' },
   ] as { icon: IconName; titulo: string; texto: string }[],
