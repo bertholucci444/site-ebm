@@ -9,13 +9,15 @@ from PIL import Image, ImageDraw, ImageChops
 
 P, OUT = sys.argv[1], sys.argv[2]
 D = json.load(open(P + '/tudo.json'))
-L, vw, vh, FPS = D['largo'], D['vp']['width'], D['vp']['height'], 30
-W, H = (1600, 900) if L else (720, 1578)
-X, Y, TW = (40, 36, 1520) if L else (42, 234, 636)
+R, L, vw, vh, FPS = D.get('reels'), D['largo'], D['vp']['width'], D['vp']['height'], 30
+W, H = (1600, 900) if L else (1080, 1920) if R else (720, 1578)
+X, Y, TW = (40, 36, 1520) if L else (180, 320, 720) if R else (42, 234, 636)
 TH, ES = round(TW * vh / vw), TW / vw
 FUNDO, RAIO = (11, 11, 13), 20 if L else 46
 EXP = json.load(open(P + '/explica.json')) if os.path.exists(P + '/explica.json') else []
-ABRE, FECHA, FUSAO = sum(EXP) or 1.6, 2.6, .35
+# cenas animadas (cenas-*.cjs) entram no lugar das telas paradas
+AB, FE = [len(os.listdir(P + d)) if os.path.isdir(P + d) else 0 for d in ('/ab', '/fe')]
+ABRE, FECHA, FUSAO = AB / FPS or sum(EXP) or 1.6, FE / FPS or 2.6, .35
 
 # tempo da gravação sem os trechos cortados
 ev = D['ev']; cortes = []; ini = None
@@ -77,11 +79,12 @@ def cena(f):
     for i, e in enumerate(LEG):
         fim = LEG[i + 1]['t'] if i + 1 < len(LEG) else 9e9
         if e['t'] <= s < fim + .01:
-            en = suave((s - e['t'] - (.12 if i else 0)) / .3); sa = suave((fim - s) / .15); cola(b, fixo(f"leg{e['i']}.png"), 0, (748 if L else 4) + 14 * (1 - en), en * sa)
+            en = suave((s - e['t'] - (.12 if i else 0)) / .3); sa = suave((fim - s) / .15); cola(b, fixo(f"leg{e['i']}.png"), 0, (748 if L else 104 if R else 4) + 14 * (1 - en), en * sa)
     if L: cola(b, fixo('logo.png'), 1420, 776)
     return b
-A, Z_ = int(ABRE * FPS), int(FECHA * FPS); X_ = int(FUSAO * FPS)
+A, Z_ = round(ABRE * FPS), round(FECHA * FPS); X_ = int(FUSAO * FPS)
 def abertura(s):
+    if AB: return Image.open(f'{P}/ab/{min(AB - 1, round(s * FPS)):04d}.jpg').convert('RGB')
     if not EXP: return png('abre.png').convert('RGB')
     n = 0
     while n < len(EXP) - 1 and s >= EXP[n]: s -= EXP[n]; n += 1
@@ -90,6 +93,7 @@ def abertura(s):
 def total(i):
     if i < A: b = abertura(i / FPS)
     elif i < A + N: b = cena(i - A)
+    elif FE: b = Image.open(f'{P}/fe/{min(FE - 1, i - A - N):04d}.jpg').convert('RGB')
     else: b = png('fecha.png').convert('RGB')
     if A - X_ < i < A: b = Image.blend(b, cena(0), suave((i - A + X_) / X_))
     if A + N <= i < A + N + X_: b = Image.blend(cena(N - 1), b, suave((i - A - N + 1) / X_))
@@ -99,7 +103,7 @@ def bytes_(i): return total(i).tobytes()
 if __name__ == '__main__':
     T = A + N + Z_
     if len(sys.argv) > 4: total(A + int(float(sys.argv[4]) * FPS)).save(sys.argv[3], quality=82, method=6)
-    som = tempfile.mktemp('.wav'); subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/musica.py', str(T / FPS), som], check=True)
+    som = tempfile.mktemp('.wav'); subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/musica.py', str(T / FPS), som, *(['100'] if R else [])], check=True)
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', som, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '112k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for d in pool.imap(bytes_, range(T), 8): ff.stdin.write(d)

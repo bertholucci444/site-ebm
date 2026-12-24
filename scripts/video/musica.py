@@ -1,9 +1,9 @@
 """Música de fundo dos vídeos: composição própria, feita aqui em código (sem direito autoral de ninguém).
-Uso: python3 scripts/video/musica.py SEGUNDOS SAIDA.wav"""
+Uso: python3 scripts/video/musica.py SEGUNDOS SAIDA.wav [BATIDAS_POR_MINUTO]"""
 import sys, wave
 import numpy as np
 
-SR, BPM = 44100, 88
+SR, BPM = 44100, float(sys.argv[3]) if len(sys.argv) > 3 else 88
 B = 60 / BPM
 hz = lambda n: 440 * 2 ** ((n - 69) / 12)
 rng = np.random.default_rng(7)

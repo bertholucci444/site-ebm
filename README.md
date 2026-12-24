@@ -166,6 +166,12 @@ Vite, React, TypeScript e Tailwind. O 3D do topo é Three.js puro (`src/three/ce
 
 O passo a passo de cada filme fica em `scripts/video/roteiro-*.cjs`.
 
+### Reels do site e narração
+
+- Reels "Tenho uma loja" (1080×1920): grave com `gravar.cjs loja PASTA`, rode `cenas-loja.cjs PASTA` (abertura e fecho animados) e monte com `montar.py`.
+- Narração: `python3 scripts/video/narrar.py scripts/video/falas/loja.json VIDEO.mp4 SAIDA.mp4`. As falas e os tempos ficam em `scripts/video/falas/`, a voz em `scripts/video/voz.json`. A chave do ElevenLabs fica nos segredos de rede do ambiente (host `api.elevenlabs.io`, cabeçalho `xi-api-key`, sem prefixo), nunca no código.
+- O agente `narrador` faz essa parte sozinho.
+
 ## Atualizar o app de finanças
 
 O código do app fica no repositório `ebm-gastos`. Rode `npm run build` lá e depois, aqui: `python3 scripts/instalar-app.py CAMINHO/ebm-gastos/dist`.
