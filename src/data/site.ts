@@ -66,8 +66,8 @@ export const hero = {
 }
 
 export const marquee = [
-  'POSTS', 'STORIES', 'VÍDEOS', 'REELS', 'CARROSSEL', 'LOGO', 'PERFIL ARRUMADO', 'BANNERS', 'PANFLETOS',
-  'CARDÁPIOS', 'CONVITES', 'FOTOS DE PRODUTO', 'SLIDES', 'PLACAS NFC',
+  'POSTS', 'STORIES', 'VÍDEOS', 'REELS', 'CARROSSEL', 'LOGO', 'VETORIZAÇÃO', 'PERFIL ARRUMADO', 'BANNERS', 'PANFLETOS',
+  'CARDÁPIOS', 'CONVITES', 'FOTOS DE PRODUTO', 'SLIDES', 'PLACAS NFC', 'CURRÍCULO', 'LINKEDIN',
   'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT', 'APP DE FINANÇAS', 'SISTEMA PRA EMPRESAS',
 ]
 
@@ -115,6 +115,7 @@ export const servicos: GrupoServicos[] = [
     titulo: 'Sua marca e sua loja',
     itens: [
       { nome: 'Logo e cores da marca', arte: 'logo', descricao: 'Logo simples + as cores que vão te representar', price: 40, icon: 'pen' },
+      { nome: 'Vetorização', arte: 'vetor', descricao: 'Sua logo ou desenho borrado redesenhado, nítido em qualquer tamanho', price: null, icon: 'flow' },
       { nome: 'Banner pra site ou WhatsApp', arte: 'faixa', descricao: '1 imagem de divulgação', price: 20, icon: 'banner' },
       { nome: 'Panfleto', arte: 'panfleto', descricao: 'Pra imprimir ou mandar no WhatsApp', price: 30, icon: 'flyer' },
       { nome: 'Cardápio', arte: 'cardapio', descricao: 'Até 2 páginas', price: 40, icon: 'menu' },
@@ -127,6 +128,17 @@ export const servicos: GrupoServicos[] = [
     ],
   },
   {
+    id: 'carreira',
+    titulo: 'Currículo e LinkedIn',
+    subtitulo: 'Pra você ser encontrado e causar boa impressão.',
+    aviso: 'Uso só o que você fez de verdade. Não invento experiência nem curso, e não prometo vaga.',
+    itens: [
+      { nome: 'Currículo profissional', arte: 'curriculo', descricao: 'Bonito, direto e fácil de ler, em PDF e Word', price: null, icon: 'doc' },
+      { nome: 'LinkedIn avaliado e arrumado', arte: 'perfil-linkedin', descricao: 'Avalio seu perfil e arrumo pra ele subir nas buscas dos recrutadores', price: null, icon: 'chart' },
+      { nome: 'Capa de LinkedIn', arte: 'linkedin', descricao: 'Personalizada pra sua profissão', price: 15, icon: 'briefcase' },
+    ],
+  },
+  {
     id: 'outros',
     titulo: 'Convites e outros',
     itens: [
@@ -134,7 +146,6 @@ export const servicos: GrupoServicos[] = [
       { nome: 'Convite de chá ou casamento', arte: 'casamento', descricao: 'Digital, com mais detalhes', price: 40, icon: 'heart' },
       { nome: 'Capa de vídeo do YouTube', arte: 'youtube', descricao: 'A imagem que aparece antes do play', price: 20, icon: 'play' },
       { nome: 'Banner de canal', arte: 'canal', descricao: 'Topo do YouTube ou da Twitch', price: 30, icon: 'channel' },
-      { nome: 'Capa de LinkedIn', arte: 'linkedin', descricao: 'Personalizada', price: 15, icon: 'briefcase' },
       { nome: 'Escudo de time', arte: 'escudo', descricao: 'Logo pro seu time ou clã', price: 35, icon: 'shield' },
     ],
   },
