@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { hero } from '../data/site'
 import { canRun3D, force3D, isSmallScreen, prefersReducedMotion } from '../lib/device'
-import { scrollToHash } from '../lib/motion'
+import { areas } from '../data/areas'
+import { waLink } from '../lib/wa'
 import { input, WIDE_QUERY } from '../three/input'
 import type { Cena } from '../three/cena'
 import { Icon } from './Icon'
-import { WaButton } from './WaButton'
+import { irPraArea } from './Areas'
+
+const porta = 'flex h-full min-h-14 items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-colors md:gap-3 md:px-4 short:min-h-11 short:py-2 low:min-h-10 low:py-1.5'
 
 /** Chama `cb` quando a página terminou de carregar e o navegador está livre. */
 function quandoLivre(cb: () => void) {
@@ -110,30 +113,38 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/70 to-transparent wide:h-1/4 wide:via-ink/30" />
       </div>
 
-      <div className="container-x relative flex h-full flex-col justify-end px-5 pb-8 md:px-8 short:pb-5 wide:justify-center wide:pb-0 wide:pt-16">
-        <div ref={texto} className="relative max-w-xl wide:max-w-[46%] low:max-w-[44%]">
+      <div className="container-x relative flex h-full flex-col justify-end px-5 pb-8 md:px-8 short:pb-5 wide:justify-center wide:pb-0 wide:pt-16 low:!pt-24">
+        <div ref={texto} className="relative max-w-xl wide:max-w-[45%] low:max-w-[44%]">
           <p className="rotulo mb-4 text-[0.68rem] md:text-xs short:mb-2.5 low:hidden">{hero.rotulo}</p>
-          <h1 id="hero-title" className="display text-[clamp(3rem,14.5vw,7rem)] short:text-[min(13vw,7.2svh)] wide:text-[clamp(2.2rem,min(6.6vw,13svh),6.75rem)] low:text-[min(6.2vw,11svh)]">
+          <h1 id="hero-title" className="display whitespace-nowrap text-[clamp(2.1rem,11.4vw,5.6rem)] short:text-[min(11.4vw,6.2svh)] wide:text-[clamp(2rem,min(5.2vw,11svh),4.5rem)] low:text-[min(5.2vw,10.5svh)]">
             {hero.tituloLinha1}
             <br />
-            {hero.tituloLinha2Antes} <span className="glow-text">{hero.tituloDestaque}</span>
+            <span className="glow-text">{hero.tituloDestaque}</span>
           </h1>
-          <p className="mt-4 max-w-md text-[0.98rem] leading-relaxed text-texto md:mt-6 md:max-w-lg md:text-lg short:mt-3 short:text-[0.9rem] low:mt-3 low:text-[0.82rem] low:leading-snug">{hero.subtitulo}</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row short:mt-4 low:mt-4">
-            <WaButton label={hero.botaoPrincipal} className="w-full sm:w-auto wide:!px-5 wide:whitespace-nowrap low:!min-h-11 low:!py-2 low:text-sm" />
-            <a
-              href="#areas"
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToHash('#areas')
-              }}
-              className="btn btn-ghost whitespace-nowrap max-sm:hidden wide:!px-5 low:hidden"
-            >
-              {hero.botaoSecundario}
-              <Icon name="arrow" className="size-5 rotate-90" />
-            </a>
-          </div>
-          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8rem] font-semibold text-texto short:hidden low:hidden">
+          <p className="mt-3 max-w-md text-[0.98rem] leading-relaxed text-texto md:mt-5 md:text-lg short:mt-2 short:text-[0.9rem] low:hidden">{hero.subtitulo}</p>
+          <ul className="mt-4 grid grid-cols-2 gap-2 md:gap-2.5 short:mt-3 low:mt-3">
+            {areas.map((a) => (
+              <li key={a.quem}>
+                <a href={a.href} onClick={(e) => irPraArea(e, a)} className={`${porta} border-white/15 bg-[#17181c]/90 text-white hover:border-white/50`}>
+                  <Icon name={a.icon} className="size-5 shrink-0 md:size-6 low:hidden" />
+                  <span className="min-w-0">
+                    <span className="block text-[0.9rem] font-extrabold leading-tight md:text-base low:whitespace-nowrap low:!text-[0.82rem]">{a.quem}</span>
+                    <span className="mt-0.5 block text-[0.75rem] leading-tight text-cinza md:text-[0.82rem] short:hidden low:hidden">{a.dica}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={waLink(hero.outro.mensagem)} target="_blank" rel="noopener noreferrer" className={`${porta} border-transparent bg-[#edebe6] text-[#0b0b0d] hover:bg-white`}>
+                <Icon name="whats" className="size-5 shrink-0 md:size-6 low:hidden" />
+                <span className="min-w-0">
+                  <span className="block text-[0.9rem] font-extrabold leading-tight md:text-base low:whitespace-nowrap low:!text-[0.82rem]">{hero.outro.titulo}</span>
+                  <span className="mt-0.5 block text-[0.75rem] font-semibold leading-tight text-[#4a4b52] md:text-[0.82rem] short:hidden low:hidden">{hero.outro.dica}</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8rem] font-semibold text-texto short:hidden low:hidden">
             {hero.garantias.map((g) => (
               <li key={g} className="flex items-center gap-1.5">
                 <Icon name="check" className="size-3.5 text-cinza" /> {g}

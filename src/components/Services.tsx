@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { guiaChamada, mensagens, mostrarPrecos, servicos, servicosSecao, type GrupoServicos } from '../data/site'
 import { brl, waLink } from '../lib/wa'
 import { Icon } from './Icon'
@@ -73,6 +73,19 @@ export function Services() {
   const [tab, setTab] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const grupo = servicos[tab]
+
+  // os botões da capa abrem direto a aba certa
+  useEffect(() => {
+    const abrir = (e: Event) => {
+      const i = servicos.findIndex((g) => g.id === (e as CustomEvent<string>).detail)
+      if (i < 0) return
+      setTab(i)
+      const aba = tabs.current[i]
+      if (aba?.parentElement) aba.parentElement.scrollLeft = aba.offsetLeft - 20
+    }
+    window.addEventListener('ebm:aba', abrir)
+    return () => window.removeEventListener('ebm:aba', abrir)
+  }, [])
 
   const onKey = (e: React.KeyboardEvent) => {
     const n = servicos.length

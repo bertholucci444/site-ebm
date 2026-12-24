@@ -1,4 +1,4 @@
-/* Placas com os serviços da EBM girando em volta do "E": posts, logo, cardápio, site, slides e TCC.
+/* Placas com os serviços da EBM girando em volta do "E": posts, logo, currículo, site, slides e TCC.
    A órbita é mais aberta que o anel: na frente elas passam por baixo do E e no fundo por cima, sem tapar a marca. */
 import {
   Color, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, Euler, Shape, ShapeGeometry, SRGBColorSpace, TextureLoader,
@@ -48,7 +48,7 @@ export function criarSatelites(aoCarregar: () => void) {
     return { peca, arte, lateral, fase: (i / PECAS.length) * Math.PI * 2 }
   })
 
-  new TextureLoader().load('/img/orbita.webp?v=2', (t) => {
+  new TextureLoader().load('/img/orbita.webp?v=3', (t) => {
     t.colorSpace = SRGBColorSpace
     t.anisotropy = 4
     mapa = t

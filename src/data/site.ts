@@ -53,16 +53,15 @@ export const carrinho = {
   fechamentoMensagem: 'Estou ciente de que a produção começa após o Pix de 50% do valor.',
 }
 
+/** A capa serve pra todo mundo: os botões de quem é a pessoa ficam em src/data/areas.ts */
 export const hero = {
   rotulo: 'EBM STUDIO · SÃO JOÃO DA BOA VISTA',
-  tituloLinha1: 'SUA LOJA',
-  tituloLinha2Antes: 'EM',
-  tituloDestaque: 'ÓRBITA.',
-  subtitulo:
-    'Posts, vídeos, logo e site com qualidade de agência e preço de quem tá começando junto com você. Manda a ideia no WhatsApp e recebe pronto pra postar.',
+  tituloLinha1: 'DO QUE VOCÊ',
+  tituloDestaque: 'PRECISA?',
+  subtitulo: 'Você explica no WhatsApp e recebe pronto. Toque no que combina com você:',
+  outro: { titulo: 'Outra coisa', dica: 'Me chama no WhatsApp', mensagem: 'Oi, Eduardo! Vi seu site e preciso de: ' },
   botaoPrincipal: 'Pedir orçamento no WhatsApp',
-  botaoSecundario: 'Ver o que eu faço',
-  garantias: ['Posts em até 3 dias úteis', 'Ajusto até você aprovar', 'Resposta em até 1h, das 6h às 22h'],
+  garantias: ['Ajusto até você aprovar', 'Resposta em até 1h, das 6h às 22h'],
 }
 
 export const marquee = [
@@ -89,8 +88,8 @@ export type GrupoServicos = {
 }
 
 export const servicosSecao = {
-  titulo: 'TUDO QUE SUA LOJA PRECISA PRA **APARECER**',
-  subtitulo: 'Toque no + pra montar seu pedido e mande tudo pronto pelo WhatsApp.',
+  titulo: 'ESCOLHA E **MONTE SEU PEDIDO**',
+  subtitulo: 'Toque no + em tudo que você quer e mande a lista pelo WhatsApp.',
   /** usado só quando mostrarPrecos = true */
   subtituloComPrecos: 'Preços de lançamento. A produção só começa depois do Pix de 50% do valor. O restante, na entrega.',
 }
@@ -294,7 +293,7 @@ export const faq = [
 ]
 
 export const ctaFinal = {
-  titulo: 'BORA COLOCAR SUA LOJA **EM ÓRBITA?**',
+  titulo: 'ME CONTA DO QUE **VOCÊ PRECISA**',
   texto: 'Chama no WhatsApp e recebe seu orçamento hoje.',
   botao: 'Chamar no WhatsApp',
 }

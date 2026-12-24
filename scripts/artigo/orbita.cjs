@@ -6,7 +6,7 @@ const RAIZ = path.resolve(__dirname, '../..')
 const SERVICOS = [
   ['POSTS', '#ffd21a', '#111', '<rect x="26" y="4" width="68" height="72" rx="10"/><path d="M60 58 42 40a11 11 0 0 1 18-12 11 11 0 0 1 18 12Z" fill="currentColor"/>'],
   ['LOGO', '#ff4f93', '#fff', '<ellipse cx="60" cy="40" rx="50" ry="24" transform="rotate(-16 60 40)"/><path d="M60 16 66 34 84 40 66 46 60 64 54 46 36 40 54 34Z" fill="currentColor"/>'],
-  ['CARDÁPIO', '#ff5c1f', '#fff', '<path d="M34 4v22a10 10 0 0 0 20 0V4M44 4v72M80 76V4c-14 6-16 26-14 42h14"/>'],
+  ['CURRÍCULO', '#ff5c1f', '#fff', '<rect x="30" y="2" width="60" height="76" rx="8"/><circle cx="60" cy="24" r="9" fill="currentColor"/><path d="M44 48h32M44 62h20"/>'],
   ['SITE', '#2f7bff', '#fff', '<rect x="12" y="6" width="96" height="68" rx="10"/><path d="M12 26h96"/><path d="M26 42h34M26 56h22"/><rect x="72" y="40" width="22" height="20" rx="3" fill="currentColor"/>'],
   ['SLIDES', '#17171b', '#fff', '<rect x="14" y="4" width="92" height="56" rx="8"/><path d="M60 60v16M42 76h36M36 46V34M60 46V20M84 46V28"/>'],
   ['TCC', '#f3f1ec', '#111', '<path d="M60 8 8 32l52 24 52-24Z" fill="currentColor"/><path d="M30 46v20c16 12 44 12 60 0V46M104 36v26"/>'],
