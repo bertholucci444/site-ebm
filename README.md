@@ -155,3 +155,16 @@ Quem se cadastra com e-mail começando por `admin` vira admin. Isso nunca vai pa
 ## Detalhes técnicos
 
 Vite, React, TypeScript e Tailwind. O 3D do topo é Three.js puro (`src/three/cena.ts`), carregado depois da página. Animações com CSS e recursos do navegador, sem biblioteca. Depois do build, `scripts/montar-html.mjs` coloca a página principal já pronta no HTML, e o plugin `app-offline` (`vite.config.ts`) faz o app de finanças abrir sem internet.
+
+## Regravar os vídeos de demonstração
+
+1. Abra o sistema ou o app num endereço local, sem a trava, com dados fictícios.
+2. `SISTEMA=http://localhost:4303/ ESTADO=dados.json node scripts/video/gravar.cjs gastos PASTA` (ou `connect`; com `LARGO=1` grava a versão de computador).
+3. `python3 scripts/video/montar.py PASTA saida.mp4 capa.webp 4` (4 = segundo usado como capa).
+4. Copie pra `public/video/` e aumente o `?v=` em `src/components/VideoDemo.tsx`.
+
+O passo a passo de cada filme fica em `scripts/video/roteiro-*.cjs`.
+
+## Atualizar o app de finanças
+
+O código do app fica no repositório `ebm-gastos`. Rode `npm run build` lá e depois, aqui: `python3 scripts/instalar-app.py CAMINHO/ebm-gastos/dist`.

@@ -59,14 +59,14 @@ export const hero = {
   tituloLinha2Antes: 'EM',
   tituloDestaque: 'ÓRBITA.',
   subtitulo:
-    'Posts, logo, cardápio e site com qualidade de agência e preço de quem tá começando junto com você. Manda a ideia no WhatsApp e recebe pronto pra postar.',
+    'Posts, vídeos, logo e site com qualidade de agência e preço de quem tá começando junto com você. Manda a ideia no WhatsApp e recebe pronto pra postar.',
   botaoPrincipal: 'Pedir orçamento no WhatsApp',
   botaoSecundario: 'Ver o que eu faço',
   garantias: ['Posts em até 3 dias úteis', 'Ajusto até você aprovar', 'Resposta em até 1h, das 6h às 22h'],
 }
 
 export const marquee = [
-  'POSTS', 'STORIES', 'REELS INFORMATIVOS', 'CARROSSEL', 'LOGO', 'PERFIL ARRUMADO', 'BANNERS', 'PANFLETOS',
+  'POSTS', 'STORIES', 'VÍDEOS', 'REELS', 'CARROSSEL', 'LOGO', 'PERFIL ARRUMADO', 'BANNERS', 'PANFLETOS',
   'CARDÁPIOS', 'CONVITES', 'FOTOS DE PRODUTO', 'SLIDES', 'PLACAS NFC',
   'TCC', 'RELATÓRIOS', 'ARTIGOS', 'ABNT', 'APP DE FINANÇAS', 'SISTEMA PRA EMPRESAS',
 ]
@@ -103,7 +103,8 @@ export const servicos: GrupoServicos[] = [
       { nome: 'Story', arte: 'story', descricao: '1 arte vertical pra aparecer pros seus seguidores', price: 15, icon: 'story' },
       { nome: 'Post no feed', arte: 'post', descricao: '1 imagem que fica fixa no seu perfil', price: 20, icon: 'post' },
       { nome: 'Post de arrastar pro lado', arte: 'carrossel', descricao: 'Até 3 imagens no mesmo post', price: 30, icon: 'carousel' },
-      { nome: 'Reels informativo', arte: 'reel', descricao: 'Vídeo curto que explica, ensina ou mostra seu produto e serviço', price: null, icon: 'reel' },
+      { nome: 'Vídeo de divulgação', arte: 'divulga', descricao: 'Vídeo pro Instagram que mostra sua loja, produto ou serviço', price: null, icon: 'play' },
+      { nome: 'Reels informativo', arte: 'reel', descricao: 'Vídeo curto que explica ou ensina alguma coisa do seu ramo', price: null, icon: 'reel' },
       { nome: 'Arte de promoção', arte: 'promo', descricao: 'Post ou story pra divulgar uma oferta', price: 15, icon: 'tag' },
       { nome: 'Foto de produto melhorada', arte: 'foto', descricao: 'Fundo limpo, mais luz e cor (por foto)', price: 15, icon: 'camera' },
       { nome: 'Perfil arrumado', arte: 'perfil', descricao: 'Foto de perfil, bio e capinhas dos destaques', price: 50, icon: 'profile' },
@@ -201,18 +202,18 @@ export const portfolio: Trabalho[] = []
 export const appFinancas = {
   nome: 'EBM Gastos',
   rotulo: 'APP DE FINANÇAS',
-  titulo: 'CADA REAL ANOTADO **EM SEGUNDOS**',
-  subtitulo: 'O EBM Gastos é o app pra você saber pra onde vai o seu dinheiro. Até o sorvete de R$ 2. Digita o valor, toca na categoria e pronto.',
+  titulo: 'SAIBA QUANTO DÁ PRA **GASTAR HOJE**',
+  subtitulo: 'O EBM Gastos desconta o que você já gastou e as contas que faltam, e mostra um número só: o que dá pra gastar hoje.',
   diasTeste: 14,
   preco: 30,
   /** mostra o preço do app mesmo com mostrarPrecos = false */
   mostrarPreco: true,
   recursos: [
-    { icon: 'tag', titulo: 'Anota em 2 toques', texto: 'Teclado de números e categorias coloridas: o gasto fica salvo na hora.' },
-    { icon: 'chart', titulo: 'Relatórios que ensinam', texto: 'Depois de alguns dias, o app mostra onde dá pra economizar, com os seus números.' },
-    { icon: 'flyer', titulo: 'Entradas e o que sobrou', texto: 'Salário, hora extra e bico de um lado, gastos do outro. Você vê quanto sobrou no mês.' },
-    { icon: 'menu', titulo: 'Histórico com filtros', texto: 'Filtre por período, categoria e forma de pagamento: dinheiro, Pix, débito ou crédito.' },
-    { icon: 'nfc', titulo: 'Contas com alarme', texto: 'Cadastre as contas fixas e o orçamento do mês. O app te lembra antes de vencer.' },
+    { icon: 'tag', titulo: 'Anota em segundos', texto: 'Digita o valor e toca na categoria. O gasto de sempre vira um toque só.' },
+    { icon: 'card', titulo: 'Divide as parcelas', texto: 'Comprou em 10×? Cada parcela já fica marcada no mês certo.' },
+    { icon: 'heart', titulo: 'Metas', texto: 'Viagem, celular, reserva. Você vai guardando e vê quanto falta.' },
+    { icon: 'chart', titulo: 'Relatórios que ensinam', texto: 'Mostra pra onde foi o dinheiro e onde dá pra economizar, com os seus números.' },
+    { icon: 'nfc', titulo: 'Contas com alarme', texto: 'Cadastre as contas fixas. O app te lembra antes de vencer.' },
     { icon: 'cube', titulo: 'Funciona sem internet', texto: 'Instala no celular como um app e os dados ficam salvos no seu aparelho.' },
   ] as { icon: IconName; titulo: string; texto: string }[],
   botaoTeste: 'Testar 14 dias grátis',

@@ -12,7 +12,7 @@ const video = {
   h: 1578,
   rotulo: 'Vídeo mostrando o EBM Gastos em uso',
   roteiro:
-    'O vídeo mostra: o cadastro em 1 minuto (salário, onde você gasta, contas com alarme e quanto quer guardar), o registro de um gasto digitando o valor e tocando na categoria, o botão Paguei das contas, o resumo do mês, as entradas e quanto sobrou, o histórico com filtros e os relatórios com dicas de economia. Valores ilustrativos.',
+    'O vídeo mostra: quanto dá pra gastar hoje e a conta por trás desse número, um gasto anotado digitando o valor e tocando na categoria, um gasto repetido com um toque, uma compra de R$ 300 dividida em 3 parcelas, o botão Paguei da conta que vence hoje, R$ 100 guardados numa meta, o resumo do mês e as dicas de economia. Valores ilustrativos.',
 }
 
 export function AppFinancas() {

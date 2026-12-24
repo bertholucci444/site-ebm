@@ -4,7 +4,7 @@ import type { IconName } from '../components/Icon'
 export const areasSecao = { titulo: 'O QUE VOCÊ **PRECISA?**' }
 
 export const areas: { icon: IconName; arte: string; titulo: string; texto: string; href: string; acao: string }[] = [
-  { icon: 'story', arte: 'loja', titulo: 'Divulgar minha loja', texto: 'Posts, logo, cardápio, banner e site pro seu negócio aparecer.', href: '#nichos', acao: 'Ver no meu ramo' },
+  { icon: 'story', arte: 'loja', titulo: 'Divulgar minha loja', texto: 'Posts, vídeos, logo, cardápio e site pro seu negócio aparecer.', href: '#nichos', acao: 'Ver no meu ramo' },
   { icon: 'grad', arte: 'abnt', titulo: 'Entregar um trabalho', texto: 'ABNT, TCC, slides, relatório e revisão pra escola e faculdade.', href: '/estudantes/', acao: 'Sou estudante' },
   { icon: 'chat', arte: 'sistema', titulo: 'Organizar minha empresa', texto: 'Chat, tarefas e avisos da equipe num sistema com a sua marca.', href: '/connect/', acao: 'Ver o sistema' },
   { icon: 'chart', arte: 'app', titulo: 'Cuidar do meu dinheiro', texto: 'App pra anotar gastos e ver onde dá pra economizar.', href: '#app', acao: 'Ver o app' },
