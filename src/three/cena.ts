@@ -8,6 +8,7 @@ import {
   type BufferGeometry as Geo, type Material, type Object3D, type Texture,
 } from 'three'
 import { input, startInputListeners } from './input'
+import { criarSatelites } from './satelites'
 
 const ROXO = '#A63CFF'
 const LILAS = '#C48BFF'
@@ -45,7 +46,25 @@ function geometriaE(): Geo {
   geo.applyMatrix4(new Matrix4().set(1, Math.tan(rad(12)), 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))
   const s = 2.4 / 688
   geo.scale(s, s, s)
+  // a cor acompanha a altura: é o degradê da logo, somado ao reflexo do cromo
+  const pos = geo.attributes.position
+  const uv = geo.attributes.uv
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5, pos.getY(i) / 2.5 + 0.5)
   return geo
+}
+
+function texturaCromo(): Texture {
+  const c = document.createElement('canvas')
+  c.width = 4
+  c.height = 512
+  const ctx = c.getContext('2d')!
+  const g = ctx.createLinearGradient(0, 0, 0, 512)
+  ;[[0, '#ffffff'], [0.26, '#e9ebf0'], [0.42, '#8f929c'], [0.495, '#3a3b43'], [0.53, '#24252b'], [0.56, '#c9ccd4'], [0.7, '#ffffff'], [0.88, '#b4b7c0'], [1, '#f2f3f6']].forEach(([p, cor]) => g.addColorStop(p as number, cor as string))
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 4, 512)
+  const t = new CanvasTexture(c)
+  t.colorSpace = SRGBColorSpace
+  return t
 }
 
 function geometriaEstrela(): Geo {
@@ -151,7 +170,8 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
   const inclina = new Group()
   raiz.add(inclina)
   cena.add(raiz)
-  inclina.add(new Mesh(geometriaE(), new MeshStandardMaterial({ color: '#f3f4f7', metalness: 1, roughness: 0.14, envMapIntensity: 1.35 })))
+  const cromo = texturaCromo()
+  inclina.add(new Mesh(geometriaE(), new MeshStandardMaterial({ map: cromo, color: '#ffffff', metalness: 1, roughness: 0.14, envMapIntensity: 1.35 })))
 
   const giroAnel = new Group()
   giroAnel.rotation.z = rad(20)
@@ -201,6 +221,9 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
   const brilhoEstrela = sprite('#d9b8ff', 0.7, 1.3)
   estrela.add(corpoEstrela, brilhoEstrela)
   anel.add(estrela)
+
+  const satelites = criarSatelites(() => op.parada && desenhar(0, 0))
+  inclina.add(satelites.grupo)
 
   const aura = sprite(ROXO, 0.28, 1)
   aura.position.z = -2.5
@@ -274,10 +297,10 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
     const vh = 2 * Z0 * Math.tan(rad(FOV / 2))
     const vw = vh * camera.aspect
     const { wide, freeTop, freeBottom } = input
-    const x = wide ? vw * 0.25 : 0
+    const x = wide ? vw * 0.222 : 0
     const y = wide ? 0.05 : (0.5 - (freeTop + freeBottom) / 2) * vh
     raiz.position.set(x, y, 0)
-    raiz.scale.setScalar(wide ? Math.min(1.1, (vw * 0.46) / 6, vh / 3.6) : Math.min(1, (vw * 1.02) / 5.5, ((freeBottom - freeTop) * vh) / 3))
+    raiz.scale.setScalar(wide ? Math.min(1.1, (vw * 0.5) / 6.9, vh / 5) : Math.min(1, (vw * 1.02) / 6.9, ((freeBottom - freeTop) * vh) / 4.7))
 
     const k = op.parada ? 1 : 1 - Math.pow(0.001, dt) // suavização que não depende do FPS
     suave.x += (input.x - suave.x) * k * 0.6
@@ -301,6 +324,7 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
     // a estrela fica sempre de frente para a câmera
     anel.getWorldQuaternion(q).invert()
     estrela.quaternion.copy(q.multiply(camera.quaternion))
+    satelites.mover(t, dt, camera, wide, op.parada)
     renderer.render(cena, camera)
   }
 
@@ -361,9 +385,11 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
       soltarEntrada()
       window.removeEventListener('ebm:cor', pintar)
       limpar(cena)
+      satelites.destruir()
       ambiente.dispose()
       pmrem.dispose()
       brilho.dispose()
+      cromo.dispose()
       ponto.dispose()
       renderer.dispose()
       renderer.forceContextLoss()

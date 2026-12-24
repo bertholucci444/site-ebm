@@ -111,7 +111,7 @@ export function Hero() {
       </div>
 
       <div className="container-x relative flex h-full flex-col justify-end px-5 pb-8 md:px-8 short:pb-5 wide:justify-center wide:pb-0 wide:pt-16">
-        <div ref={texto} className="relative max-w-xl wide:max-w-[46%] low:max-w-[52%]">
+        <div ref={texto} className="relative max-w-xl wide:max-w-[46%] low:max-w-[44%]">
           <p className="rotulo mb-4 text-[0.68rem] md:text-xs short:mb-2.5 low:hidden">{hero.rotulo}</p>
           <h1 id="hero-title" className="display text-[clamp(3rem,14.5vw,7rem)] short:text-[min(13vw,7.2svh)] wide:text-[clamp(2.2rem,min(6.6vw,13svh),6.75rem)] low:text-[min(6.2vw,11svh)]">
             {hero.tituloLinha1}
@@ -120,20 +120,20 @@ export function Hero() {
           </h1>
           <p className="mt-4 max-w-md text-[0.98rem] leading-relaxed text-texto md:mt-6 md:max-w-lg md:text-lg short:mt-3 short:text-[0.9rem] low:mt-3 low:text-[0.82rem] low:leading-snug">{hero.subtitulo}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row short:mt-4 low:mt-4">
-            <WaButton label={hero.botaoPrincipal} className="w-full sm:w-auto low:!min-h-11 low:!py-2 low:text-sm low:whitespace-nowrap" />
+            <WaButton label={hero.botaoPrincipal} className="w-full sm:w-auto wide:!px-5 wide:whitespace-nowrap low:!min-h-11 low:!py-2 low:text-sm" />
             <a
               href="#areas"
               onClick={(e) => {
                 e.preventDefault()
                 scrollToHash('#areas')
               }}
-              className="btn btn-ghost w-full sm:w-auto short:hidden low:hidden"
+              className="btn btn-ghost whitespace-nowrap max-sm:hidden wide:!px-5 low:hidden"
             >
               {hero.botaoSecundario}
               <Icon name="arrow" className="size-5 rotate-90" />
             </a>
           </div>
-          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8rem] font-semibold text-texto short:mt-4 low:hidden">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8rem] font-semibold text-texto short:hidden low:hidden">
             {hero.garantias.map((g) => (
               <li key={g} className="flex items-center gap-1.5">
                 <Icon name="check" className="size-3.5 text-cinza" /> {g}
