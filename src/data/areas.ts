@@ -17,7 +17,7 @@ export const estudantes = {
   sub: 'Você traz o conteúdo. Eu organizo, formato nas normas e deixo bonito: ABNT, TCC, slides, relatório e revisão. Formatação a partir de R$ 24.',
   botao: 'Mandar meu trabalho',
   mensagem: 'Oi, Eduardo! Sou estudante e quero um orçamento.\n\nO que eu preciso: \nCurso ou série: \nData da entrega: ',
-  garantias: ['Resposta em 30 min', 'Ajusto até você aprovar', 'Sigilo total'],
+  garantias: ['Resposta em até 1h, das 6h às 22h', 'Ajusto até você aprovar', 'Sigilo total'],
   passos: [
     { titulo: 'Manda o arquivo', texto: 'O que você já escreveu, as instruções do professor e a data da entrega.' },
     { titulo: 'Recebe o orçamento', texto: 'Falo o valor e o prazo antes de começar. Sem surpresa.' },
