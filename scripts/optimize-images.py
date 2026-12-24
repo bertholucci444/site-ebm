@@ -4,14 +4,17 @@ Rode de novo sempre que trocar ou adicionar uma imagem:  python3 scripts/optimiz
 from pathlib import Path
 from PIL import Image
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets"
 OUT = ROOT / "public" / "img"
-(OUT / "portfolio").mkdir(parents=True, exist_ok=True)
+if "--portfolio" in sys.argv:
+    (OUT / "portfolio").mkdir(parents=True, exist_ok=True)
 
 # Portfólio: 320, 480 e 960 px de largura (grade) + 1600 px (lightbox)
-for f in sorted((SRC / "portfolio").glob("*.webp")):
+# o portfólio está fora do site: pra voltar, rode com --portfolio
+for f in sorted((SRC / "portfolio").glob("*.webp")) if "--portfolio" in sys.argv else []:
     im = Image.open(f).convert("RGB")
     for label, w in (("320", 320), ("480", 480), ("960", 960), ("full", min(1600, im.width))):
         h = round(im.height * w / im.width)

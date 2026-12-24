@@ -1,4 +1,4 @@
-# Site EBM Marketing
+# Site EBM Studio
 
 Site da EBM com a cena 3D "Órbita" no topo. Feito com Vite + React + TypeScript + Tailwind + Three.js.
 
@@ -42,7 +42,7 @@ Salve o arquivo e confira no `npm run dev`.
 ## Adicionar ou trocar trabalhos do portfólio
 
 1. Coloque a imagem em `assets/portfolio/` (em .webp, .png ou .jpg).
-2. Rode `python3 scripts/optimize-images.py`. Ele gera as versões leves em `public/img/portfolio/` (precisa ter Python com o pacote Pillow: `pip install pillow`).
+2. Rode `python3 scripts/optimize-images.py --portfolio`. Ele gera as versões leves em `public/img/portfolio/` (precisa ter Python com o pacote Pillow: `pip install pillow`).
 3. Adicione uma linha em `portfolio` no `src/data/site.ts`, com o nome do arquivo (sem extensão), o título, o filtro e a largura e altura originais.
 
 ## Depoimentos
@@ -57,7 +57,7 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 2. Entre em https://app.netlify.com/drop e crie uma conta grátis (pode entrar com o Google).
 3. **Arraste a pasta `dist`** para a área indicada na página.
 4. Em alguns segundos o site fica no ar, num endereço como `nome-aleatorio.netlify.app`.
-5. Para mudar o nome: **Site configuration → Change site name** (por exemplo, `ebmmarketing.netlify.app`).
+5. Para mudar o nome: **Site configuration → Change site name** (por exemplo, `ebmstudio.netlify.app`).
 6. Para atualizar depois: rode `npm run build` de novo e, no painel do site, vá em **Deploys** e arraste a nova pasta `dist`.
 
 ### Opção B: Vercel (atualiza sozinho a cada mudança)
@@ -71,7 +71,7 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 
 ### Depois de publicar
 
-- Abra o `index.html` e troque `SEU-SITE` pelo endereço real nas linhas comentadas de `canonical`. Nas imagens `og:image` e `twitter:image`, coloque o endereço completo, por exemplo `https://ebmmarketing.netlify.app/og-image.png`. Assim a prévia do link aparece certinha no WhatsApp e no Instagram.
+- Abra o `index.html` e troque `SEU-SITE` pelo endereço real nas linhas comentadas de `canonical`. Nas imagens `og:image` e `twitter:image`, coloque o endereço completo, por exemplo `https://ebmstudio.netlify.app/og-image.png`. Assim a prévia do link aparece certinha no WhatsApp e no Instagram.
 - Coloque o link do site na bio do Instagram.
 - Domínio próprio (`.com.br`): compre no https://registro.br e conecte em **Domain management** (Netlify) ou **Settings → Domains** (Vercel).
 
@@ -87,6 +87,7 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 | Provador da página inicial, vitrine do artigo e falas dos slides | `src/data/provador.ts` |
 | Slides, folder, mapa mental e páginas ABNT do artigo | textos em `scripts/artigo/`, depois `node scripts/artigo/gerar.cjs PASTA_DAS_FONTES` |
 | Peças que giram em volta do E | `scripts/artigo/orbita.cjs` (imagem) e `src/three/satelites.ts` (movimento) |
+| Nome nas logos e prévia do link | `node scripts/marca.cjs`, depois `python3 scripts/optimize-images.py` |
 | Artes de fundo dos cards | `scripts/artigo/cards.cjs` (estudante) e `cards-loja.cjs` (loja, convites e home), depois `node scripts/artigo/cards.cjs` |
 | Guia de cores e fontes (`/guia/`) | `src/data/guia.ts` |
 | Página de privacidade | `src/paginas/privacidade.tsx` |

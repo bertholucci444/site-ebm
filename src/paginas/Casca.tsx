@@ -11,8 +11,8 @@ export function Casca({ children, largura = 'max-w-md' }: { children: ReactNode;
     <>
       <header className="border-b border-line/70 bg-ink/75 backdrop-blur-xl">
         <div className="container-x flex h-16 items-center justify-between px-5 md:px-8">
-          <a href="/" className="flex items-center" aria-label="EBM Marketing, voltar ao site">
-            <img src="/img/ebm-assinatura-220.webp" srcSet="/img/ebm-assinatura-220.webp 1x, /img/ebm-assinatura-440.webp 2x" width={150} height={46} alt="EBM Marketing" className="h-9 w-auto" />
+          <a href="/" className="flex items-center" aria-label="EBM Studio, voltar ao site">
+            <img src="/img/ebm-assinatura-220.webp?v=2" srcSet="/img/ebm-assinatura-220.webp?v=2 1x, /img/ebm-assinatura-440.webp?v=2 2x" width={150} height={50} alt="EBM Studio" className="h-9 w-auto" />
           </a>
           <a href="/" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-white/40">
             <Icon name="left" className="size-4" /> Voltar ao site

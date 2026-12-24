@@ -93,8 +93,8 @@ export function Nav() {
         }`}
       >
         <nav aria-label="Principal" className="container-x flex h-16 md:h-[72px] items-center justify-between px-5 md:px-8">
-          <a href="#topo" onClick={go('#topo')} className="relative z-10 flex items-center" aria-label="EBM Marketing, voltar ao início">
-            <img src="/img/ebm-assinatura-220.webp" srcSet="/img/ebm-assinatura-220.webp 1x, /img/ebm-assinatura-440.webp 2x" width={150} height={46} alt="EBM Marketing" className="h-9 md:h-10 w-auto" />
+          <a href="#topo" onClick={go('#topo')} className="relative z-10 flex items-center" aria-label="EBM Studio, voltar ao início">
+            <img src="/img/ebm-assinatura-220.webp?v=2" srcSet="/img/ebm-assinatura-220.webp?v=2 1x, /img/ebm-assinatura-440.webp?v=2 2x" width={150} height={50} alt="EBM Studio" className="h-9 md:h-10 w-auto" />
           </a>
           <ul className="hidden lg:flex items-center gap-1">
             {menu.map((m) => (

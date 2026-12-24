@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CONTEÚDO DO SITE · EBM MARKETING
+   CONTEÚDO DO SITE · EBM STUDIO
    --------------------------------------------------------------------------
    Este é o ÚNICO arquivo que você precisa mexer para trocar textos e preços.
    - Preços: estão ESCONDIDOS no site (mostrarPrecos = false, logo abaixo).
@@ -17,8 +17,8 @@ export const mostrarPrecos = false
 export const contato = {
   whatsapp: '5519998733599', // só números, com 55 + DDD
   whatsappVisivel: '(19) 99873-3599',
-  instagram: '@ebm.marketing_',
-  instagramUrl: 'https://instagram.com/ebm.marketing_',
+  instagram: '@ebm.studio',
+  instagramUrl: 'https://instagram.com/ebm.studio',
   email: 'ebm.service44@gmail.com',
   cidade: 'São João da Boa Vista (SP)',
   atendimento: 'Atendimento 100% online para todo o Brasil.',
@@ -54,7 +54,7 @@ export const carrinho = {
 }
 
 export const hero = {
-  rotulo: 'EBM MARKETING · SÃO JOÃO DA BOA VISTA',
+  rotulo: 'EBM STUDIO · SÃO JOÃO DA BOA VISTA',
   tituloLinha1: 'SUA LOJA',
   tituloLinha2Antes: 'EM',
   tituloDestaque: 'ÓRBITA.',
@@ -227,7 +227,7 @@ export const appFinancas = {
  */
 export const pix = {
   chave: '',
-  nome: 'EBM MARKETING',
+  nome: 'EBM STUDIO',
   cidade: 'SAO JOAO DA BOA',
 }
 
@@ -289,7 +289,7 @@ export const ctaFinal = {
 
 /** #algo = seção da página principal · /algo/ = outra página */
 export const menu = [
-  { href: '#servicos', label: 'Marketing' },
+  { href: '#servicos', label: 'Serviços' },
   { href: '/estudantes/', label: 'Estudantes' },
   { href: '#sistemas', label: 'Sistemas' },
   { href: '#sobre', label: 'Sobre' },

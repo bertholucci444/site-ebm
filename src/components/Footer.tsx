@@ -7,8 +7,8 @@ export function Footer() {
     <footer className="border-t border-line px-5 pb-28 pt-12 md:pb-14">
       <div className="container-x grid gap-12 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <img src="/img/ebm-assinatura-440.webp" width={220} height={68} alt="EBM Marketing" loading="lazy" className="h-14 w-auto" />
-          <p className="mt-5 max-w-xs text-cinza">Marketing pra quem quer ser visto. {contato.atendimento}</p>
+          <img src="/img/ebm-assinatura-440.webp?v=2" width={220} height={73} alt="EBM Studio" loading="lazy" className="h-14 w-auto" />
+          <p className="mt-5 max-w-xs text-cinza">Arte, site e trabalho acadêmico. {contato.atendimento}</p>
         </div>
         <nav aria-label="Rodapé">
           <h2 className="rotulo mb-4">Navegue</h2>
@@ -53,7 +53,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container-x mt-14 flex flex-col gap-2 border-t border-line pt-6 text-sm text-cinza md:flex-row md:justify-between">
-        <p>© 2026 EBM Marketing</p>
+        <p>© 2026 EBM Studio</p>
         <a href="/privacidade/" className="hover:text-white">Privacidade</a>
         <p>Feito com ✦ em São João da Boa Vista</p>
       </div>
