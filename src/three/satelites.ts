@@ -48,7 +48,7 @@ export function criarSatelites(aoCarregar: () => void) {
     return { peca, arte, lateral, fase: (i / PECAS.length) * Math.PI * 2 }
   })
 
-  new TextureLoader().load('/img/orbita.webp', (t) => {
+  new TextureLoader().load('/img/orbita.webp?v=2', (t) => {
     t.colorSpace = SRGBColorSpace
     t.anisotropy = 4
     mapa = t

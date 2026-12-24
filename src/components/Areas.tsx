@@ -22,7 +22,7 @@ export function Areas() {
                 className="glass group relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-2xl p-5 transition-colors hover:border-white/40 lg:min-h-96"
               >
                 <img
-                  src={`/img/cards/${a.arte}.webp`}
+                  src={`/img/cards/${a.arte}.webp?v=2`}
                   width={800}
                   height={460}
                   alt=""

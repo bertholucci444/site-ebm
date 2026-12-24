@@ -18,7 +18,7 @@ export function ListaServicos({ grupo, guia }: { grupo: GrupoServicos; guia?: bo
         <li key={s.nome} className={`glass relative isolate flex gap-3.5 overflow-hidden rounded-2xl p-3.5 transition-colors hover:border-white/40 md:p-4 ${s.arte ? 'group items-end pt-44 md:pt-48' : 'items-center'}`}>
           {s.arte ? (
             <img
-              src={`/img/cards/${s.arte}.webp`}
+              src={`/img/cards/${s.arte}.webp?v=2`}
               width={800}
               height={460}
               alt=""
