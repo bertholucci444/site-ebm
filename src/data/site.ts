@@ -17,8 +17,8 @@ export const mostrarPrecos = false
 export const contato = {
   whatsapp: '5519998733599', // só números, com 55 + DDD
   whatsappVisivel: '(19) 99873-3599',
-  instagram: '@ebm.studio',
-  instagramUrl: 'https://instagram.com/ebm.studio',
+  instagram: '@ebm.studioo',
+  instagramUrl: 'https://instagram.com/ebm.studioo',
   email: 'ebm.service44@gmail.com',
   cidade: 'São João da Boa Vista (SP)',
   atendimento: 'Atendimento 100% online para todo o Brasil.',
