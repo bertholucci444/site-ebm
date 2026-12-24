@@ -62,7 +62,7 @@ export const hero = {
     'Posts, logo, cardápio e site com qualidade de agência e preço de quem tá começando junto com você. Manda a ideia no WhatsApp e recebe pronto pra postar.',
   botaoPrincipal: 'Pedir orçamento no WhatsApp',
   botaoSecundario: 'Ver o que eu faço',
-  garantias: ['Resposta em até 24h', 'Posts em até 3 dias úteis', 'Ajusto até você aprovar'],
+  garantias: ['Resposta em 30 min', 'Posts em até 3 dias úteis', 'Ajusto até você aprovar'],
 }
 
 export const marquee = [
@@ -247,7 +247,7 @@ export const guiaChamada = {
 export const comoFuncionaSecao = { titulo: 'COMO **FUNCIONA**', rotulo: 'PASSO A PASSO' }
 
 export const comoFunciona = [
-  { titulo: 'Chama no WhatsApp.', texto: 'Me conta o que você precisa. Respondo em até 24h.' },
+  { titulo: 'Chama no WhatsApp.', texto: 'Me conta o que você precisa. Respondo em até 30 min.' },
   { titulo: 'Manda as fotos e a ideia.', texto: 'Fotos dos produtos, logo (se tiver) e o que quer divulgar.' },
   { titulo: 'Recebe a arte.', texto: 'Posts e stories em até 3 dias úteis, com legenda pronta.' },
   { titulo: 'Ajusta até aprovar.', texto: 'Mexo quantas vezes precisar, sem custo, dentro da mesma ideia.' },
