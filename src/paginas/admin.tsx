@@ -227,7 +227,7 @@ function Admin() {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por nome ou e-mail"
-          className="w-full rounded-full border border-line bg-card px-5 py-3 text-base text-white placeholder:text-cinza/70 focus:border-roxo focus:outline-none"
+          className="w-full rounded-full border border-line bg-card px-5 py-3 text-base text-white placeholder:text-cinza/70 focus:border-white focus:outline-none"
         />
       </div>
       {erro && <div className="mt-4"><Aviso>{erro}</Aviso></div>}

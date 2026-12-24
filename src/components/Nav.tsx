@@ -108,7 +108,7 @@ export function Nav() {
           <div className="flex items-center gap-2">
             {bancoConfigurado && <a
               href={linkConta.href}
-              className="relative z-10 flex h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-bold text-white transition-colors hover:border-roxo xl:px-4"
+              className="relative z-10 flex h-11 items-center gap-2 px-2 text-sm font-bold text-white transition-opacity hover:opacity-70"
               aria-label={linkConta.label}
               title={linkConta.label}
             >
@@ -121,24 +121,24 @@ export function Nav() {
                 setOpen(false)
                 cart.setOpen(true)
               }}
-              className="relative z-10 grid size-11 place-items-center rounded-full border border-line text-white transition-colors hover:border-roxo"
+              className="relative z-10 grid size-11 place-items-center text-white transition-opacity hover:opacity-70"
               aria-label={`Carrinho, ${cart.count} ${cart.count === 1 ? 'item' : 'itens'}`}
             >
               <Icon name="cart" className="size-5" />
               {cart.count > 0 && (
-                <span aria-hidden="true" className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-roxo-botao px-1 text-[0.68rem] font-extrabold leading-5 text-white">
+                <span aria-hidden="true" className="absolute right-0 top-0 grid min-w-5 place-items-center rounded-full bg-roxo-botao px-1 text-[0.68rem] font-extrabold leading-5 text-white">
                   {cart.count}
                 </span>
               )}
             </button>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex btn btn-primary !min-h-11 !py-2 !px-5 text-sm">
-              <Icon name="chat" className="size-4" /> Orçamento
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 px-2 text-[0.95rem] font-extrabold text-white transition-opacity hover:opacity-70">
+              <Icon name="whats" className="size-6 text-[#25d366]" /> <span className="max-sm:sr-only">Orçamento</span>
               <span className="sr-only"> no WhatsApp (abre em nova aba)</span>
             </a>
             <button
               ref={btn}
               type="button"
-              className="lg:hidden relative z-10 grid size-11 place-items-center rounded-full border border-line text-white"
+              className="lg:hidden relative z-10 grid size-11 place-items-center text-white"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -157,8 +157,8 @@ export function Nav() {
                   data-href={m.href}
                   onClick={go(m.href)}
                   aria-current={ativo === m.href ? 'location' : undefined}
-                  className={`block rounded-full border px-[0.55rem] py-1.5 text-[0.78rem] min-[400px]:px-3.5 min-[400px]:text-[0.8rem] font-bold transition-colors ${
-                    ativo === m.href ? 'border-roxo bg-roxo-botao text-white' : 'border-[#4a4b52] bg-ink/70 text-white hover:border-roxo'
+                  className={`block border-b-2 px-[0.55rem] py-1.5 text-[0.82rem] min-[400px]:px-3 min-[400px]:text-[0.88rem] font-bold transition-colors ${
+                    ativo === m.href ? 'border-roxo text-white' : 'border-transparent text-texto hover:text-white'
                   }`}
                 >
                   {m.label}
@@ -177,19 +177,19 @@ export function Nav() {
         <ul className="flex h-full flex-col justify-center gap-1 px-7">
           {menu.map((m, i) => (
             <li key={m.href} style={{ transitionDelay: open ? `${80 + i * 45}ms` : '0ms' }} className={`transition-all duration-500 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
-              <a href={m.href} onClick={go(m.href)} tabIndex={open ? 0 : -1} className="display block py-2 text-[2.6rem] hover:text-roxo-claro">
+              <a href={m.href} onClick={go(m.href)} tabIndex={open ? 0 : -1} className="display block py-2 text-[2.6rem] hover:text-white">
                 {m.label}
               </a>
             </li>
           ))}
           {bancoConfigurado && <li style={{ transitionDelay: open ? `${80 + menu.length * 45}ms` : '0ms' }} className={`transition-all duration-500 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
-            <a href={linkConta.href} tabIndex={open ? 0 : -1} className="display block py-2 text-[2.6rem] text-roxo-claro hover:text-white">
+            <a href={linkConta.href} tabIndex={open ? 0 : -1} className="display block py-2 text-[2.6rem] text-white hover:text-white">
               {linkConta.label}
             </a>
           </li>}
           <li className="mt-8">
             <a href={waLink()} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="btn btn-primary w-full">
-              <Icon name="chat" className="size-5" /> {hero.botaoPrincipal}
+              <Icon name="whats" className="size-5" /> {hero.botaoPrincipal}
             </a>
           </li>
         </ul>

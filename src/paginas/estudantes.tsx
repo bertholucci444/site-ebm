@@ -16,7 +16,7 @@ const grupo = servicos.find((g) => g.id === 'academico')!
 
 const Botao = ({ className = '' }: { className?: string }) => (
   <a href={waLink(e.mensagem)} target="_blank" rel="noopener noreferrer" className={`btn btn-primary ${className}`}>
-    <Icon name="chat" className="size-5" /> {e.botao}
+    <Icon name="whats" className="size-5" /> {e.botao}
     <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
   </a>
 )
@@ -35,7 +35,7 @@ function AntesDepois() {
         </div>
         <b className="mt-4 inline-block rounded bg-[#4a4844] px-2 py-0.5 text-[0.65rem] text-white">ANTES</b>
       </div>
-      <div className="relative -ml-[10%] mt-10 w-[58%] rotate-3 rounded-md bg-white p-6 pb-8 text-[#16161a] shadow-[0_30px_80px_-20px_color-mix(in_srgb,var(--color-roxo)_80%,transparent)]">
+      <div className="relative -ml-[10%] mt-10 w-[58%] rotate-3 rounded-md bg-white p-6 pb-8 text-[#16161a] shadow-[0_30px_80px_-20px_rgb(0_0_0/.9)]">
         <p className="text-center text-[0.72rem] font-extrabold tracking-wide">1 INTRODUÇÃO</p>
         <div className="mt-4 space-y-2.5">
           {linhas.map((l, i) => (
@@ -63,7 +63,7 @@ function PaginaEstudantes() {
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-texto">
               {e.garantias.map((g) => (
                 <li key={g} className="flex items-center gap-1.5">
-                  <Icon name="check" className="size-4 text-roxo-claro" /> {g}
+                  <Icon name="check" className="size-4 text-cinza" /> {g}
                 </li>
               ))}
             </ul>
@@ -85,7 +85,7 @@ function PaginaEstudantes() {
           <ol className="grid gap-6 md:grid-cols-4">
             {e.passos.map((s, i) => (
               <li key={s.titulo} className="flex gap-4 md:block">
-                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-roxo-botao font-extrabold text-white">{i + 1}</span>
+                <span aria-hidden="true" className="display w-11 shrink-0 text-5xl">{i + 1}</span>
                 <div className="md:mt-4">
                   <h3 className="text-lg font-extrabold text-white">{s.titulo}</h3>
                   <p className="mt-1 leading-relaxed text-cinza">{s.texto}</p>

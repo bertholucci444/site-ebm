@@ -10,7 +10,7 @@ import { Casca, montar } from './Casca'
 
 const Botao = ({ className = '' }: { className?: string }) => (
   <a href={waLink(connect.mensagem)} target="_blank" rel="noopener noreferrer" className={`btn btn-primary ${className}`}>
-    <Icon name="chat" className="size-5" /> {connect.botao}
+    <Icon name="whats" className="size-5" /> {connect.botao}
     <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
   </a>
 )
@@ -37,7 +37,7 @@ function PaginaConnect() {
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {connect.recursos.map((r) => (
             <li key={r.titulo} className="flex gap-4 border-t border-line pt-5">
-              <Icon name={r.icon} className="mt-0.5 size-6 shrink-0 text-roxo-claro" />
+              <Icon name={r.icon} className="mt-0.5 size-6 shrink-0 text-white" />
               <div>
                 <h3 className="text-lg font-extrabold text-white">{r.titulo}</h3>
                 <p className="mt-1 leading-relaxed text-cinza">{r.texto}</p>
@@ -64,7 +64,7 @@ function PaginaConnect() {
         <ol className="grid gap-6 md:grid-cols-4">
           {connect.passos.map((s, i) => (
             <li key={s.titulo}>
-              <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-roxo-botao font-extrabold text-white">{i + 1}</span>
+              <span aria-hidden="true" className="display w-11 shrink-0 text-5xl">{i + 1}</span>
               <h3 className="mt-4 text-lg font-extrabold text-white">{s.titulo}</h3>
               <p className="mt-1 leading-relaxed text-cinza">{s.texto}</p>
             </li>

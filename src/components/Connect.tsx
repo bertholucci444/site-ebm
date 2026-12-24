@@ -24,7 +24,7 @@ export function Connect() {
         <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {connect.resumo.map((r) => (
             <li key={r.titulo} className="flex gap-3.5 lg:block">
-              <Icon name={r.icon} className="mt-0.5 size-6 shrink-0 text-roxo-claro" />
+              <Icon name={r.icon} className="mt-0.5 size-6 shrink-0 text-white" />
               <div className="lg:mt-3">
                 <h3 className="font-extrabold text-white">{r.titulo}</h3>
                 <p className="mt-0.5 text-sm leading-relaxed text-cinza">{r.texto}</p>
@@ -34,7 +34,7 @@ export function Connect() {
         </ul>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <a href={waLink(connect.mensagem)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            <Icon name="chat" className="size-5" /> {connect.botao}
+            <Icon name="whats" className="size-5" /> {connect.botao}
             <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
           </a>
           <a href="/connect/" className="btn btn-ghost">

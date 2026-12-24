@@ -122,22 +122,21 @@
     text-transform: uppercase;
     color: var(--color-cinza);
   }
-  /* roxo claro nos títulos comuns; o neon com brilho fica só no topo */
+  /* títulos comuns todos brancos; o roxo fica só no topo, na palavra principal */
   .destaque {
-    color: var(--color-roxo-titulo);
+    color: inherit;
   }
   .glow-text {
-    color: var(--color-roxo);
-    text-shadow: 0 0 24px color-mix(in srgb, var(--color-roxo) 55%, transparent), 0 0 80px color-mix(in srgb, var(--color-roxo) 25%, transparent);
+    color: var(--color-roxo-titulo);
   }
   .glass {
-    background: linear-gradient(160deg, #18181c, #121215);
+    background: #131316;
     border: 1px solid var(--color-line);
   }
   /* abas e filtros */
   .abas {
     display: flex;
-    gap: 0.5rem;
+    gap: 1.6rem;
     overflow-x: auto;
     scrollbar-width: none;
     margin-inline: -1.25rem;
@@ -146,21 +145,20 @@
   .aba {
     flex-shrink: 0;
     min-height: 44px;
-    padding: 0.5rem 1.1rem;
-    border-radius: 999px;
-    border: 1px solid #4a4b52;
-    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    font-size: 1rem;
     font-weight: 700;
-    color: #fff;
-    transition: background-color 0.2s, border-color 0.2s;
+    color: var(--color-cinza);
+    transition: color 0.2s, border-color 0.2s;
   }
   .aba:hover {
-    border-color: var(--color-roxo);
+    color: #fff;
   }
   .aba[aria-selected='true'],
   .aba[aria-pressed='true'] {
-    background: var(--color-roxo-botao);
-    border-color: var(--color-roxo-botao);
+    color: #fff;
+    border-color: var(--color-roxo);
   }
   .btn {
     display: inline-flex;
@@ -169,19 +167,18 @@
     gap: 0.6rem;
     min-height: 52px;
     padding: 0.85rem 1.5rem;
-    border-radius: 999px;
+    border-radius: 12px;
     font-weight: 800;
     font-size: 1rem;
     line-height: 1.1;
     transition: background-color 0.25s, box-shadow 0.3s, border-color 0.25s, color 0.25s;
   }
   .btn-primary {
-    background: var(--color-roxo-botao);
-    color: #fff;
-    box-shadow: 0 10px 34px -14px color-mix(in srgb, var(--color-roxo) 90%, transparent);
+    background: var(--color-off);
+    color: var(--color-ink);
   }
   .btn-primary:hover {
-    background: var(--color-roxo-hover);
+    background: #fff;
   }
   .btn-ghost {
     color: #fff;
@@ -189,7 +186,7 @@
     background: rgba(255, 255, 255, 0.02);
   }
   .btn-ghost:hover {
-    border-color: var(--color-roxo);
+    border-color: rgba(255, 255, 255, 0.4);
   }
   .section {
     position: relative;

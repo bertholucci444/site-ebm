@@ -136,7 +136,7 @@ export function Hero() {
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8rem] font-semibold text-texto short:mt-4 low:hidden">
             {hero.garantias.map((g) => (
               <li key={g} className="flex items-center gap-1.5">
-                <Icon name="check" className="size-3.5 text-roxo-claro" /> {g}
+                <Icon name="check" className="size-3.5 text-cinza" /> {g}
               </li>
             ))}
           </ul>

@@ -100,41 +100,41 @@ export const servicos: GrupoServicos[] = [
     id: 'instagram',
     titulo: 'Instagram',
     itens: [
-      { nome: 'Story', descricao: '1 arte vertical pra aparecer pros seus seguidores', price: 15, icon: 'story' },
-      { nome: 'Post no feed', descricao: '1 imagem que fica fixa no seu perfil', price: 20, icon: 'post' },
-      { nome: 'Post de arrastar pro lado', descricao: 'Até 3 imagens no mesmo post', price: 30, icon: 'carousel' },
-      { nome: 'Reels informativo', descricao: 'Vídeo curto que explica, ensina ou mostra seu produto e serviço', price: null, icon: 'reel' },
-      { nome: 'Arte de promoção', descricao: 'Post ou story pra divulgar uma oferta', price: 15, icon: 'tag' },
-      { nome: 'Foto de produto melhorada', descricao: 'Fundo limpo, mais luz e cor (por foto)', price: 15, icon: 'camera' },
-      { nome: 'Perfil arrumado', descricao: 'Foto de perfil, bio e capinhas dos destaques', price: 50, icon: 'profile' },
+      { nome: 'Story', arte: 'story', descricao: '1 arte vertical pra aparecer pros seus seguidores', price: 15, icon: 'story' },
+      { nome: 'Post no feed', arte: 'post', descricao: '1 imagem que fica fixa no seu perfil', price: 20, icon: 'post' },
+      { nome: 'Post de arrastar pro lado', arte: 'carrossel', descricao: 'Até 3 imagens no mesmo post', price: 30, icon: 'carousel' },
+      { nome: 'Reels informativo', arte: 'reel', descricao: 'Vídeo curto que explica, ensina ou mostra seu produto e serviço', price: null, icon: 'reel' },
+      { nome: 'Arte de promoção', arte: 'promo', descricao: 'Post ou story pra divulgar uma oferta', price: 15, icon: 'tag' },
+      { nome: 'Foto de produto melhorada', arte: 'foto', descricao: 'Fundo limpo, mais luz e cor (por foto)', price: 15, icon: 'camera' },
+      { nome: 'Perfil arrumado', arte: 'perfil', descricao: 'Foto de perfil, bio e capinhas dos destaques', price: 50, icon: 'profile' },
     ],
   },
   {
     id: 'marca',
     titulo: 'Sua marca e sua loja',
     itens: [
-      { nome: 'Logo e cores da marca', descricao: 'Logo simples + as cores que vão te representar', price: 40, icon: 'pen' },
-      { nome: 'Banner pra site ou WhatsApp', descricao: '1 imagem de divulgação', price: 20, icon: 'banner' },
-      { nome: 'Panfleto', descricao: 'Pra imprimir ou mandar no WhatsApp', price: 30, icon: 'flyer' },
-      { nome: 'Cardápio', descricao: 'Até 2 páginas', price: 40, icon: 'menu' },
-      { nome: 'Foto pra Mercado Livre e Shopee', descricao: 'Fundo branco no padrão dos sites (por foto)', price: 8, icon: 'bag' },
-      { nome: 'Produto em cenário', descricao: 'Seu produto montado num ambiente bonito', price: 25, icon: 'cube' },
-      { nome: 'Site de uma página', descricao: 'Página com seus produtos, contatos e botão do WhatsApp', price: null, icon: 'site' },
-      { nome: 'Análise de mercado', descricao: 'Concorrentes, público e oportunidades pra sua loja crescer', price: null, icon: 'chart' },
-      { nome: 'Cartão de visita', descricao: 'Frente e verso, pronto pra gráfica', price: null, icon: 'card' },
-      { nome: 'Placa NFC', descricao: 'O cliente encosta o celular e cai no seu Instagram, WhatsApp ou avaliação do Google', price: null, icon: 'nfc' },
+      { nome: 'Logo e cores da marca', arte: 'logo', descricao: 'Logo simples + as cores que vão te representar', price: 40, icon: 'pen' },
+      { nome: 'Banner pra site ou WhatsApp', arte: 'faixa', descricao: '1 imagem de divulgação', price: 20, icon: 'banner' },
+      { nome: 'Panfleto', arte: 'panfleto', descricao: 'Pra imprimir ou mandar no WhatsApp', price: 30, icon: 'flyer' },
+      { nome: 'Cardápio', arte: 'cardapio', descricao: 'Até 2 páginas', price: 40, icon: 'menu' },
+      { nome: 'Foto pra Mercado Livre e Shopee', arte: 'marketplace', descricao: 'Fundo branco no padrão dos sites (por foto)', price: 8, icon: 'bag' },
+      { nome: 'Produto em cenário', arte: 'cenario', descricao: 'Seu produto montado num ambiente bonito', price: 25, icon: 'cube' },
+      { nome: 'Site de uma página', arte: 'site', descricao: 'Página com seus produtos, contatos e botão do WhatsApp', price: null, icon: 'site' },
+      { nome: 'Análise de mercado', arte: 'analise', descricao: 'Concorrentes, público e oportunidades pra sua loja crescer', price: null, icon: 'chart' },
+      { nome: 'Cartão de visita', arte: 'cartao', descricao: 'Frente e verso, pronto pra gráfica', price: null, icon: 'card' },
+      { nome: 'Placa NFC', arte: 'nfc', descricao: 'O cliente encosta o celular e cai no seu Instagram, WhatsApp ou avaliação do Google', price: null, icon: 'nfc' },
     ],
   },
   {
     id: 'outros',
     titulo: 'Convites e outros',
     itens: [
-      { nome: 'Convite de aniversário', descricao: 'Digital, pra mandar no WhatsApp', price: 15, icon: 'gift' },
-      { nome: 'Convite de chá ou casamento', descricao: 'Digital, com mais detalhes', price: 40, icon: 'heart' },
-      { nome: 'Capa de vídeo do YouTube', descricao: 'A imagem que aparece antes do play', price: 20, icon: 'play' },
-      { nome: 'Banner de canal', descricao: 'Topo do YouTube ou da Twitch', price: 30, icon: 'channel' },
-      { nome: 'Capa de LinkedIn', descricao: 'Personalizada', price: 15, icon: 'briefcase' },
-      { nome: 'Escudo de time', descricao: 'Logo pro seu time ou clã', price: 35, icon: 'shield' },
+      { nome: 'Convite de aniversário', arte: 'aniversario', descricao: 'Digital, pra mandar no WhatsApp', price: 15, icon: 'gift' },
+      { nome: 'Convite de chá ou casamento', arte: 'casamento', descricao: 'Digital, com mais detalhes', price: 40, icon: 'heart' },
+      { nome: 'Capa de vídeo do YouTube', arte: 'youtube', descricao: 'A imagem que aparece antes do play', price: 20, icon: 'play' },
+      { nome: 'Banner de canal', arte: 'canal', descricao: 'Topo do YouTube ou da Twitch', price: 30, icon: 'channel' },
+      { nome: 'Capa de LinkedIn', arte: 'linkedin', descricao: 'Personalizada', price: 15, icon: 'briefcase' },
+      { nome: 'Escudo de time', arte: 'escudo', descricao: 'Logo pro seu time ou clã', price: 35, icon: 'shield' },
     ],
   },
   {
@@ -186,30 +186,13 @@ export type Trabalho = { arquivo: string; titulo: string; filtro: FiltroPortfoli
 export const portfolioSecao = { titulo: 'EXEMPLOS DO QUE A EBM **ENTREGA**', rotulo: 'PORTFÓLIO', sub: 'Toque em uma arte pra ver de perto.' }
 
 /**
- * Seus trabalhos (aparecem na ordem desta lista).
+ * Trabalhos feitos pra CLIENTES (aparecem na ordem desta lista). Posts da própria EBM não entram aqui.
+ * Lista vazia = a seção inteira some do site.
  * Pra adicionar: coloque a imagem em assets/portfolio, rode `python3 scripts/optimize-images.py`
  * e adicione uma linha assim (largura e altura = tamanho original da imagem):
  * { arquivo: 'post-minha-loja', titulo: 'Post · Minha loja', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
  */
-export const portfolio: Trabalho[] = [
-  { arquivo: 'placa-nfc', titulo: 'Placa NFC de avaliação', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'invisivel', titulo: 'Seu negócio não é feio, é invisível', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'multidao', titulo: 'Quando a loja some na multidão', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'protesto', titulo: 'Não é falta de cliente', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'ciclo', titulo: 'Saia do ciclo', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'arvore', titulo: 'Divulgar ou não divulgar', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'placa-como-funciona', titulo: 'Placa NFC: como funciona', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'orbita', titulo: 'Quem divulga entra em órbita', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'nao-ve', titulo: 'Cliente não compra o que não vê', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'tres-sinais', titulo: '3 sinais que o perfil perde cliente', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'tres-coisas', titulo: '3 coisas pra fazer hoje', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'celular', titulo: 'O cliente decide no celular', filtro: 'Posts e carrosséis', w: 1080, h: 1350 },
-  { arquivo: 'logo-escura', titulo: 'Logo, versão escura', filtro: 'Marca e impressos', w: 1080, h: 1080 },
-  { arquivo: 'logo-clara', titulo: 'Logo, versão clara', filtro: 'Marca e impressos', w: 1080, h: 1080 },
-  { arquivo: 'banner', titulo: 'Banner pra site e redes', filtro: 'Marca e impressos', w: 1584, h: 396 },
-  { arquivo: 'foto-perfil', titulo: 'Foto de perfil', filtro: 'Propostas de perfil', w: 1080, h: 1080 },
-  { arquivo: 'destaques', titulo: 'Capas dos destaques', filtro: 'Propostas de perfil', w: 1080, h: 720 },
-]
+export const portfolio: Trabalho[] = []
 
 /* ==========================================================================
    APP DE FINANÇAS · EBM GASTOS
@@ -274,8 +257,8 @@ export const sobre = {
   rotulo: 'SOBRE',
   titulo: 'QUEM ESTÁ POR TRÁS DA **EBM**',
   texto:
-    'Eu sou o Eduardo, de São João da Boa Vista. Criei a EBM pra resolver um problema que vejo todo dia: loja boa que ninguém vê na internet. Agência é cara, e fazer sozinho no improviso não vende. Aqui você tem arte com qualidade de agência, preço justo e atendimento direto comigo, sem enrolação.',
-  palavras: ['Qualidade', 'Crescimento', 'Confiança'],
+    'Eu sou o Eduardo, de São João da Boa Vista. Criei a EBM porque via muita loja boa que ninguém achava na internet. Hoje faço mais do que arte: formato trabalho de escola e faculdade, monto sistema pra equipe conversar e se organizar, e criei um app pra cuidar do dinheiro. Você fala direto comigo, do pedido até a entrega.',
+  palavras: ['Loja e marca', 'Escola e faculdade', 'Sistema pra empresa', 'App de finanças'],
   /** Quando tiver a foto: coloque o arquivo em public/img/ (ex.: eduardo.webp) e escreva 'img/eduardo.webp' aqui. */
   foto: null as string | null,
 }

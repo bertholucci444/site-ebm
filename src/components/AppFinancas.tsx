@@ -30,7 +30,7 @@ export function AppFinancas() {
           <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {appFinancas.recursos.map((r) => (
               <li key={r.titulo} className="flex gap-3.5">
-                <Icon name={r.icon} className="mt-0.5 size-5 shrink-0 text-roxo-claro" />
+                <Icon name={r.icon} className="mt-0.5 size-5 shrink-0 text-white" />
                 <div>
                   <h3 className="font-extrabold text-white">{r.titulo}</h3>
                   <p className="mt-0.5 text-sm leading-relaxed text-cinza">{r.texto}</p>
@@ -39,7 +39,7 @@ export function AppFinancas() {
             ))}
           </ul>
 
-          <div className="mt-8 rounded-3xl border border-roxo/50 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-roxo)_22%,transparent),rgba(18,18,21,.9)_60%)] p-6 md:p-7" data-reveal>
+          <div className="mt-8 rounded-3xl glass p-6 md:p-7" data-reveal>
             <p className="display text-[clamp(2rem,6vw,2.8rem)] leading-[0.95]">
               {appFinancas.diasTeste} DIAS <span className="destaque">GRÁTIS</span>
             </p>
@@ -55,7 +55,7 @@ export function AppFinancas() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               {!bancoConfigurado ? (
                 <a href={waLink(`Oi, Eduardo! Quero testar o ${appFinancas.nome}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  <Icon name="chat" className="size-5" /> Quero testar o app
+                  <Icon name="whats" className="size-5" /> Quero testar o app
                 </a>
               ) : logado ? (
                 <>

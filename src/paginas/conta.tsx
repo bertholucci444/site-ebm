@@ -87,7 +87,7 @@ function Pagamento({ a, b, aoAvisar }: { a: Acesso; b: Backend; aoAvisar: () => 
     <Cartao className="mt-5">
       <p className="rotulo">GARANTA PRA SEMPRE</p>
       <h2 className="display mt-2 text-[2.2rem] leading-[0.95]">
-        {brl(appFinancas.preco)} <span className="text-roxo-claro">NO PIX</span>
+        {brl(appFinancas.preco)} <span className="text-white">NO PIX</span>
       </h2>
       <p className="mt-2 text-cinza">Uma vez só, sem mensalidade. O {appFinancas.nome} fica liberado na sua conta pra sempre.</p>
 
@@ -125,7 +125,7 @@ function Pagamento({ a, b, aoAvisar }: { a: Acesso; b: Backend; aoAvisar: () => 
         onClick={codigo ? avisar : undefined}
         className="btn btn-primary mt-5 w-full"
       >
-        <Icon name="chat" className="size-5" /> {codigo ? 'Já paguei: mandar comprovante' : 'Pedir a chave Pix no WhatsApp'}
+        <Icon name="whats" className="size-5" /> {codigo ? 'Já paguei: mandar comprovante' : 'Pedir a chave Pix no WhatsApp'}
       </a>
     </Cartao>
   )
@@ -209,7 +209,7 @@ function Conta() {
         ) : (
           a.plano === 'bloqueado' && (
             <a href={waLink(`Oi, Eduardo! Meu acesso ao ${appFinancas.nome} está pausado. Meu e-mail é ${a.email}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 w-full">
-              <Icon name="chat" className="size-5" /> Chamar no WhatsApp
+              <Icon name="whats" className="size-5" /> Chamar no WhatsApp
             </a>
           )
         )}

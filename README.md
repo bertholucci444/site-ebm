@@ -86,7 +86,7 @@ Há um bloco comentado pronto em `src/components/Portfolio.tsx`, logo abaixo da 
 | Artes dos perfis de exemplo | textos em `scripts/nichos/dados.cjs`, depois `node scripts/nichos/gerar.cjs` |
 | Provador da página inicial, vitrine do artigo e falas dos slides | `src/data/provador.ts` |
 | Slides, folder, mapa mental e páginas ABNT do artigo | textos em `scripts/artigo/`, depois `node scripts/artigo/gerar.cjs PASTA_DAS_FONTES` |
-| Artes de fundo dos cards de estudante | `scripts/artigo/cards.cjs`, depois `node scripts/artigo/cards.cjs` |
+| Artes de fundo dos cards | `scripts/artigo/cards.cjs` (estudante) e `cards-loja.cjs` (loja, convites e home), depois `node scripts/artigo/cards.cjs` |
 | Guia de cores e fontes (`/guia/`) | `src/data/guia.ts` |
 | Página de privacidade | `src/paginas/privacidade.tsx` |
 

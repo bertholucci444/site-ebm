@@ -42,7 +42,7 @@ function Choice<T extends { id: string; nome: string }>({ label, items, value, o
               aria-pressed={on}
               onClick={() => onChange(it)}
               className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-                on ? 'border-roxo bg-roxo-botao text-white shadow-[0_0_24px_-6px_color-mix(in_srgb,var(--color-roxo)_80%,transparent)]' : 'border-[#4a4b52] bg-card text-white hover:border-roxo'
+                on ? 'border-off bg-off text-ink' : 'border-[#4a4b52] bg-card text-white hover:border-white/40'
               }`}
             >
               {it.nome}
@@ -255,7 +255,7 @@ export function Guide() {
                 ))}
               </ul>
               <p className="mt-4 flex gap-2 text-sm leading-relaxed text-texto">
-                <Sparkle className="mt-1.5 size-2.5 shrink-0 text-roxo-claro" />
+                <Sparkle className="mt-1.5 size-2.5 shrink-0 text-white" />
                 {obj.dica}
               </p>
             </div>
@@ -265,7 +265,7 @@ export function Guide() {
                 <Icon name="cart" className="size-5" /> Adicionar ao carrinho
               </button>
               <a href={waLink(mensagem)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost flex-1">
-                <Icon name="chat" className="size-5" /> Mandar essa ideia
+                <Icon name="whats" className="size-5" /> Mandar essa ideia
                 <span className="sr-only"> no WhatsApp (abre em nova aba)</span>
               </a>
             </div>
@@ -275,7 +275,7 @@ export function Guide() {
         {/* Tabela de cores */}
         <div className="mt-20">
           <h3 className="display text-[clamp(1.8rem,5vw,2.8rem)]">
-            O QUE CADA COR <span className="glow-text">COMUNICA</span>
+            O QUE CADA COR COMUNICA
           </h3>
           <p className="mt-3 max-w-xl text-cinza">Use como ponto de partida: a cor certa depende do seu público e do que você quer que ele sinta.</p>
           <div className="mt-8 overflow-hidden rounded-3xl border border-line">

@@ -52,7 +52,7 @@ export function VideoDemo({ nome, w, h, rotulo, roteiro, className = '' }: Props
 
   return (
     <figure className={`relative isolate mx-auto w-full ${className}`} data-reveal>
-      <div className={`relative border border-[#3a3b42] bg-[#0d0d10] ${deitado ? 'rounded-2xl p-1.5' : 'rounded-[2.6rem] p-2'} shadow-[0_40px_100px_-30px_color-mix(in_srgb,var(--color-roxo)_60%,transparent)]`}>
+      <div className={`relative border border-[#3a3b42] bg-[#0d0d10] ${deitado ? 'rounded-2xl p-1.5' : 'rounded-[2.6rem] p-2'} shadow-[0_40px_100px_-30px_rgb(0_0_0/.9)]`}>
         <video
           ref={video}
           className={`block h-auto w-full bg-ink ${deitado ? 'rounded-xl' : 'rounded-[2.1rem]'}`}
@@ -79,7 +79,7 @@ export function VideoDemo({ nome, w, h, rotulo, roteiro, className = '' }: Props
         <button
           type="button"
           onClick={alternar}
-          className="absolute bottom-5 right-5 grid size-12 place-items-center rounded-full border border-white/20 bg-ink/80 text-white backdrop-blur transition-colors hover:border-roxo"
+          className="absolute bottom-5 right-5 grid size-12 place-items-center rounded-full border border-white/20 bg-ink/80 text-white backdrop-blur transition-colors hover:border-white/40"
           aria-label={tocando ? 'Pausar vídeo' : acabou ? 'Assistir de novo' : 'Assistir vídeo'}
         >
           <Icon name={tocando ? 'pause' : acabou ? 'replay' : 'tocar'} className="size-5" />
@@ -87,7 +87,7 @@ export function VideoDemo({ nome, w, h, rotulo, roteiro, className = '' }: Props
       </div>
       <figcaption id={id} className="sr-only">{roteiro}</figcaption>
       <p className="mt-3 text-center text-xs text-cinza" aria-hidden="true">Pessoas e valores fictícios</p>
-      <div className="pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-roxo)_30%,transparent),transparent_65%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/.05),transparent_65%)]" aria-hidden="true" />
     </figure>
   )
 }

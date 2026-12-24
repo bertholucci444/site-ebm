@@ -18,7 +18,7 @@ export function Niches() {
       <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-x-16 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[auto_1fr]">
         <div className="min-w-0">
           <SectionHead rotulo={nichosSecao.rotulo} titulo={nichosSecao.titulo} sub={nichosSecao.sub} id="nichos-title" className="mb-6 md:mb-8" />
-          <div className="abas lg:!m-0 lg:!flex-wrap lg:!p-0" role="group" aria-label="Escolha o tipo de negócio">
+          <div className="abas lg:!m-0 lg:!flex-wrap lg:!gap-y-1 lg:!p-0" role="group" aria-label="Escolha o tipo de negócio">
             {nichos.map((x, i) => (
               <button key={x.id} type="button" aria-pressed={i === sel} onClick={() => setSel(i)} className="aba">
                 {x.nome}
@@ -28,7 +28,7 @@ export function Niches() {
         </div>
 
         <div className="mx-auto mt-8 w-full max-w-[350px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0" aria-live="polite">
-          <div className="rounded-[2.6rem] border border-[#3a3b42] bg-[#0d0d10] p-2.5 shadow-[0_40px_100px_-40px_color-mix(in_srgb,var(--color-roxo)_70%,transparent)]">
+          <div className="rounded-[2.6rem] border border-[#3a3b42] bg-[#0d0d10] p-2.5 shadow-[0_40px_100px_-40px_rgb(0_0_0/.9)]">
             <div key={n.id} className="surgir overflow-hidden rounded-[2.1rem] bg-[#0c0c0e] text-white">
               <p className="px-4 pb-2 pt-4 text-center text-sm font-extrabold">{n.usuario}</p>
               <div className="flex items-center gap-4 px-4">
@@ -77,7 +77,7 @@ export function Niches() {
           <ul className="mb-6 hidden space-y-2.5 text-texto lg:block">
             {['Foto de perfil e bio que explicam o que você vende', 'Capas dos destaques na mesma identidade', 'Posts com as cores e a letra da sua marca'].map((t) => (
               <li key={t} className="flex gap-3">
-                <Icon name="check" className="mt-1 size-4 shrink-0 text-roxo-claro" /> {t}
+                <Icon name="check" className="mt-1 size-4 shrink-0 text-cinza" /> {t}
               </li>
             ))}
           </ul>
@@ -87,7 +87,7 @@ export function Niches() {
             rel="noopener noreferrer"
             className="btn btn-primary w-full sm:w-auto max-lg:mx-auto max-lg:flex max-lg:max-w-sm"
           >
-            <Icon name="chat" className="size-5" /> Quero assim {n.seu}
+            <Icon name="whats" className="size-5" /> Quero assim {n.seu}
             <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
           </a>
           <p className="mt-4 max-w-md text-sm text-cinza max-lg:mx-auto max-lg:text-center">{nichosSecao.aviso}</p>

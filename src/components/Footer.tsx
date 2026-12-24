@@ -15,39 +15,39 @@ export function Footer() {
           <ul className="grid grid-cols-2 gap-y-2.5 text-texto">
             {menu.map((m) => (
               <li key={m.href}>
-                <a href={m.href} className="hover:text-roxo-claro">
+                <a href={m.href} className="hover:text-white">
                   {m.label}
                 </a>
               </li>
             ))}
-            <li><a href="#pacotes" className="hover:text-roxo-claro">Pacotes</a></li>
-            <li><a href="#portfolio" className="hover:text-roxo-claro">Portfólio</a></li>
-            <li><a href="#app" className="hover:text-roxo-claro">App de finanças</a></li>
-            <li><a href="/connect/" className="hover:text-roxo-claro">EBM Connect</a></li>
-            <li><a href="/guia/" className="hover:text-roxo-claro">Monte sua arte</a></li>
-            <li><a href="#faq" className="hover:text-roxo-claro">Dúvidas</a></li>
+            <li><a href="#pacotes" className="hover:text-white">Pacotes</a></li>
+            <li><a href="#nichos" className="hover:text-white">Exemplos por ramo</a></li>
+            <li><a href="#app" className="hover:text-white">App de finanças</a></li>
+            <li><a href="/connect/" className="hover:text-white">EBM Connect</a></li>
+            <li><a href="/guia/" className="hover:text-white">Monte sua arte</a></li>
+            <li><a href="#faq" className="hover:text-white">Dúvidas</a></li>
           </ul>
         </nav>
         <div>
           <h2 className="rotulo mb-4">Contato</h2>
           <ul className="space-y-3 text-texto">
             <li>
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-roxo-claro">
-                <Icon name="chat" className="size-5 text-roxo-claro" /> WhatsApp {contato.whatsappVisivel}
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-white">
+                <Icon name="whats" className="size-5 text-cinza" /> WhatsApp {contato.whatsappVisivel}
               </a>
             </li>
             <li>
-              <a href={contato.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-roxo-claro">
-                <Icon name="insta" className="size-5 text-roxo-claro" /> Instagram {contato.instagram}
+              <a href={contato.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-white">
+                <Icon name="insta" className="size-5 text-cinza" /> Instagram {contato.instagram}
               </a>
             </li>
             <li>
-              <a href={`mailto:${contato.email}`} className="inline-flex items-center gap-3 break-all hover:text-roxo-claro">
-                <Icon name="mail" className="size-5 shrink-0 text-roxo-claro" /> {contato.email}
+              <a href={`mailto:${contato.email}`} className="inline-flex items-center gap-3 break-all hover:text-white">
+                <Icon name="mail" className="size-5 shrink-0 text-cinza" /> {contato.email}
               </a>
             </li>
             <li className="inline-flex items-center gap-3">
-              <Icon name="pin" className="size-5 text-roxo-claro" /> {contato.cidade}
+              <Icon name="pin" className="size-5 text-cinza" /> {contato.cidade}
             </li>
           </ul>
         </div>

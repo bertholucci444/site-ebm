@@ -25,7 +25,7 @@ montar(
     </dl>
     <p className="mt-8 text-texto">
       Responsável: Eduardo, EBM Marketing, {contato.cidade}.{' '}
-      <a href={`mailto:${contato.email}`} className="font-bold text-roxo-claro hover:underline">{contato.email}</a>
+      <a href={`mailto:${contato.email}`} className="font-bold text-white hover:underline">{contato.email}</a>
     </p>
     <p className="mt-2 text-sm text-cinza">Atualizado em dezembro de 2026.</p>
   </Casca>,

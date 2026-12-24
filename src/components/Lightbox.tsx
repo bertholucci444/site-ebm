@@ -66,10 +66,10 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
     >
       <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-8">
         <p className="min-w-0 truncate text-sm font-bold text-white">
-          <span className="text-roxo-claro mr-2">{String(index + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}</span>
+          <span className="text-white mr-2">{String(index + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}</span>
           {item.titulo}
         </p>
-        <button ref={closeBtn} type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-white hover:border-roxo" aria-label="Fechar">
+        <button ref={closeBtn} type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-white hover:border-white/40" aria-label="Fechar">
           <Icon name="close" className="size-5" />
         </button>
       </div>
@@ -80,14 +80,14 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
           width={item.w}
           height={item.h}
           alt={item.titulo}
-          className={`mx-auto rounded-xl shadow-[0_30px_120px_-30px_color-mix(in_srgb,var(--color-roxo)_50%,transparent)] ${item.h / item.w > 2 ? 'w-full max-w-xl' : 'max-h-[78svh] w-auto object-contain'}`}
+          className={`mx-auto rounded-xl shadow-[0_30px_120px_-30px_rgb(0_0_0/.9)] ${item.h / item.w > 2 ? 'w-full max-w-xl' : 'max-h-[78svh] w-auto object-contain'}`}
         />
       </div>
       <div className="pointer-events-none fixed inset-x-0 bottom-5 flex justify-center gap-3 md:inset-y-0 md:bottom-auto md:items-center md:justify-between md:px-6">
-        <button type="button" onClick={prev} className="pointer-events-auto grid size-12 place-items-center rounded-full border border-line bg-card/90 text-white hover:border-roxo" aria-label="Trabalho anterior">
+        <button type="button" onClick={prev} className="pointer-events-auto grid size-12 place-items-center rounded-full border border-line bg-card/90 text-white hover:border-white/40" aria-label="Trabalho anterior">
           <Icon name="left" className="size-5" />
         </button>
-        <button type="button" onClick={next} className="pointer-events-auto grid size-12 place-items-center rounded-full border border-line bg-card/90 text-white hover:border-roxo" aria-label="Próximo trabalho">
+        <button type="button" onClick={next} className="pointer-events-auto grid size-12 place-items-center rounded-full border border-line bg-card/90 text-white hover:border-white/40" aria-label="Próximo trabalho">
           <Icon name="right" className="size-5" />
         </button>
       </div>

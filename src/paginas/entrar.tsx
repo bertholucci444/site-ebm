@@ -111,7 +111,7 @@ function Entrar() {
               aria-selected={modo === m}
               type="button"
               onClick={() => trocar(m)}
-              className={`rounded-full py-2.5 text-sm font-bold transition-colors ${modo === m ? 'bg-roxo-botao text-white' : 'text-white hover:text-roxo-claro'}`}
+              className={`rounded-full py-2.5 text-sm font-bold transition-colors ${modo === m ? 'bg-off text-ink' : 'text-white hover:text-cinza'}`}
             >
               {m === 'entrar' ? 'Entrar' : 'Criar conta'}
             </button>
@@ -157,7 +157,7 @@ function Entrar() {
                   required
                   dica={modo === 'entrar' ? undefined : 'Pelo menos 8 caracteres. Misture letras e números.'}
                 />
-                <button type="button" onClick={() => setVerSenha((v) => !v)} className="mt-2 text-sm font-bold text-roxo-claro hover:underline" aria-pressed={verSenha}>
+                <button type="button" onClick={() => setVerSenha((v) => !v)} className="mt-2 text-sm font-bold text-white hover:underline" aria-pressed={verSenha}>
                   {verSenha ? 'Esconder senha' : 'Mostrar senha'}
                 </button>
               </div>
@@ -175,12 +175,12 @@ function Entrar() {
                       : 'Salvar senha nova'}
             </button>
             {modo === 'entrar' && (
-              <button type="button" onClick={() => trocar('esqueci')} className="block w-full text-center text-sm font-bold text-roxo-claro hover:underline">
+              <button type="button" onClick={() => trocar('esqueci')} className="block w-full text-center text-sm font-bold text-white hover:underline">
                 Esqueci a senha
               </button>
             )}
             {modo === 'esqueci' && (
-              <button type="button" onClick={() => trocar('entrar')} className="block w-full text-center text-sm font-bold text-roxo-claro hover:underline">
+              <button type="button" onClick={() => trocar('entrar')} className="block w-full text-center text-sm font-bold text-white hover:underline">
                 Lembrei, quero entrar
               </button>
             )}

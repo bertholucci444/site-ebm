@@ -62,7 +62,7 @@ export function CartDrawer() {
             {carrinho.titulo}
             {count > 0 && <span className="ml-2 align-middle font-sans text-sm normal-case not-italic tracking-normal text-cinza">({count} {count === 1 ? 'item' : 'itens'})</span>}
           </h2>
-          <button ref={closeBtn} type="button" onClick={() => setOpen(false)} className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-white hover:border-roxo" aria-label="Fechar carrinho">
+          <button ref={closeBtn} type="button" onClick={() => setOpen(false)} className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-white hover:border-white/40" aria-label="Fechar carrinho">
             <Icon name="close" className="size-5" />
           </button>
         </header>
@@ -71,7 +71,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="grid h-full place-items-center text-center">
               <div>
-                <span className="mx-auto grid size-16 place-items-center rounded-full border border-line text-roxo-claro">
+                <span className="mx-auto grid size-16 place-items-center rounded-full border border-line text-white">
                   <Icon name="cart" className="size-7" />
                 </span>
                 <p className="mx-auto mt-5 max-w-xs text-cinza">{carrinho.vazio}</p>
@@ -87,7 +87,7 @@ export function CartDrawer() {
                   <li key={i.id} className="rounded-2xl border border-line bg-ink/50 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-roxo-claro">{i.tipo}</p>
+                        <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-white">{i.tipo}</p>
                         <p className="mt-0.5 font-bold leading-snug text-white">{i.nome}</p>
                         {mostrarPrecos && <p className="mt-1 text-sm text-cinza">{brl(i.price)}{i.price !== null && ' cada'}</p>}
                       </div>
@@ -113,13 +113,13 @@ export function CartDrawer() {
                   <label htmlFor="cart-nome" className="mb-1.5 block text-sm font-bold text-white">
                     Seu nome <span className="font-normal text-cinza">(opcional)</span>
                   </label>
-                  <input id="cart-nome" value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="name" maxLength={80} className="w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-white placeholder:text-cinza/70 focus:border-roxo focus:outline-none" placeholder="Como posso te chamar?" />
+                  <input id="cart-nome" value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="name" maxLength={80} className="w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-white placeholder:text-cinza/70 focus:border-white focus:outline-none" placeholder="Como posso te chamar?" />
                 </div>
                 <div>
                   <label htmlFor="cart-obs" className="mb-1.5 block text-sm font-bold text-white">
                     Sua loja e a ideia <span className="font-normal text-cinza">(opcional)</span>
                   </label>
-                  <textarea id="cart-obs" value={obs} onChange={(e) => setObs(e.target.value)} rows={3} maxLength={500} className="w-full resize-none rounded-xl border border-line bg-ink px-4 py-3 text-base text-white placeholder:text-cinza/70 focus:border-roxo focus:outline-none" placeholder="Ex.: hamburgueria, quero divulgar a promoção de sexta" />
+                  <textarea id="cart-obs" value={obs} onChange={(e) => setObs(e.target.value)} rows={3} maxLength={500} className="w-full resize-none rounded-xl border border-line bg-ink px-4 py-3 text-base text-white placeholder:text-cinza/70 focus:border-white focus:outline-none" placeholder="Ex.: hamburgueria, quero divulgar a promoção de sexta" />
                 </div>
               </div>
             </>
@@ -137,12 +137,12 @@ export function CartDrawer() {
                 </span>
               </p>
             )}
-            <p className="mb-4 flex gap-2.5 rounded-xl border border-roxo/40 bg-roxo/10 p-3 text-sm leading-snug text-texto">
-              <Sparkle className="mt-1 size-3 shrink-0 text-roxo-claro" />
+            <p className="mb-4 flex gap-2.5 rounded-xl border border-line bg-white/5 p-3 text-sm leading-snug text-texto">
+              <Sparkle className="mt-1 size-3 shrink-0 text-white" />
               {regraPagamento}
             </p>
             <a href={cartLink(items, nome, obs)} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)} className="btn btn-primary w-full !min-h-14 text-base">
-              <Icon name="chat" className="size-5" /> {carrinho.botaoFinalizar}
+              <Icon name="whats" className="size-5" /> {carrinho.botaoFinalizar}
               <span className="sr-only"> (abre em nova aba com a mensagem pronta)</span>
             </a>
             <p className="mt-3 text-center text-xs text-cinza" aria-live="polite">
@@ -180,8 +180,8 @@ export function CartFloat() {
     <>
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+5.5rem)] z-50 flex justify-center px-5">
         {toast && (
-          <p className="rounded-full border border-roxo/60 bg-card/95 px-4 py-2.5 text-sm font-bold text-white shadow-[0_0_30px_-6px_color-mix(in_srgb,var(--color-roxo)_80%,transparent)] backdrop-blur">
-            <Icon name="check" className="mr-1.5 inline size-4 text-roxo-claro" />
+          <p className="rounded-full border border-line bg-card/95 px-4 py-2.5 text-sm font-bold text-white backdrop-blur">
+            <Icon name="check" className="mr-1.5 inline size-4 text-cinza" />
             {toast} no carrinho
           </p>
         )}
@@ -192,7 +192,7 @@ export function CartFloat() {
         tabIndex={show ? 0 : -1}
         aria-hidden={!show}
         aria-label={`Abrir carrinho, ${count} ${count === 1 ? 'item' : 'itens'}`}
-        className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-50 inline-flex h-16 items-center gap-3 rounded-full border border-roxo-claro/50 bg-card/95 pl-5 pr-6 font-extrabold text-white shadow-[0_0_24px_color-mix(in_srgb,var(--color-roxo)_45%,transparent)] backdrop-blur transition-all duration-500 ease-out hover:border-roxo-claro ${
+        className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-50 inline-flex h-16 items-center gap-3 rounded-full border border-line bg-card/95 pl-5 pr-6 font-extrabold text-white shadow-xl shadow-black/60 backdrop-blur transition-all duration-500 ease-out hover:border-white/40-claro ${
           show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
         } ${bump ? 'scale-110' : 'scale-100'}`}
       >

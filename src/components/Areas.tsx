@@ -19,18 +19,21 @@ export function Areas() {
                   e.preventDefault()
                   scrollToHash(a.href)
                 }}
-                className="glass group flex h-full items-center gap-4 rounded-2xl p-4 transition-colors hover:border-roxo lg:flex-col lg:items-start lg:p-6"
+                className="glass group relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-2xl p-5 transition-colors hover:border-white/40 lg:min-h-96"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-roxo-botao text-white">
-                  <Icon name={a.icon} className="size-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-lg font-extrabold leading-tight text-white">{a.titulo}</span>
-                  <span className="mt-1 block text-sm leading-snug text-cinza lg:mt-2 lg:text-[0.95rem]">{a.texto}</span>
-                </span>
-                <span className="flex items-center gap-2 text-sm font-bold text-roxo-claro">
-                  <span className="max-lg:sr-only">{a.acao}</span>
-                  <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-1" />
+                <img
+                  src={`/img/cards/${a.arte}.webp`}
+                  width={800}
+                  height={460}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-x-0 top-0 -z-10 h-44 w-full object-cover transition-transform duration-500 [mask-image:linear-gradient(#000_60%,transparent)] group-hover:scale-105 lg:h-56"
+                />
+                <span className="block text-lg font-extrabold leading-tight text-white">{a.titulo}</span>
+                <span className="mt-1 block text-[0.95rem] leading-snug text-cinza">{a.texto}</span>
+                <span className="mt-4 flex items-center gap-2 text-sm font-bold text-white">
+                  {a.acao} <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-1" />
                 </span>
               </a>
             </li>

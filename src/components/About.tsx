@@ -1,5 +1,4 @@
 import { sobre } from '../data/site'
-import { Icon } from './Icon'
 import { SectionHead } from './SectionHead'
 
 export function About() {
@@ -11,10 +10,10 @@ export function About() {
           {/* a foto só aparece quando sobre.foto estiver preenchido no site.ts */}
           {sobre.foto && <img src={sobre.foto} width={240} height={240} alt="Eduardo, criador da EBM Marketing" loading="lazy" className="mb-6 size-32 rounded-full border-2 border-roxo object-cover" />}
           <p className="text-lg leading-relaxed text-texto md:text-xl">{sobre.texto}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:gap-x-8">
             {sobre.palavras.map((p) => (
-              <li key={p} className="flex items-center gap-2 font-bold text-white">
-                <Icon name="check" className="size-4 text-roxo-claro" /> {p}
+              <li key={p} className="border-t border-line py-3 font-bold text-white sm:border-0 sm:py-0">
+                {p}
               </li>
             ))}
           </ul>

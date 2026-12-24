@@ -39,7 +39,7 @@ export function Portfolio() {
                   alt={p.titulo}
                   loading="lazy"
                   decoding="async"
-                  className={`aspect-[4/5] w-full rounded-2xl border border-line bg-[#0b0b0d] transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-roxo ${p.w / p.h > 1.2 ? 'object-contain' : 'object-cover'}`}
+                  className={`aspect-[4/5] w-full rounded-2xl border border-line bg-[#0b0b0d] transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-white/40 ${p.w / p.h > 1.2 ? 'object-contain' : 'object-cover'}`}
                 />
               </button>
             </li>

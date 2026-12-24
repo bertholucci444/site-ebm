@@ -88,7 +88,7 @@ export function Provador() {
   const v = visual(proposta, cor)
   const nomeCor = cores.find((c) => c.hex === cor)?.nome.toLowerCase() ?? cor
   const mensagem = `Oi, Eduardo! Testei minha marca no site.\n\nMarca: ${nome.trim()}\nO que eu vendo: ${vende.trim()}\nCor: ${nomeCor}\nLetra: ${letra.nome}\nProposta: ${propostas.find((x) => x.id === proposta)!.nome}\n\nQuero ver como fica de verdade.`
-  const campo = 'h-13 w-full rounded-2xl border border-[#4a4b52] bg-card px-4 text-base font-bold text-white placeholder:font-medium placeholder:text-cinza focus:border-roxo'
+  const campo = 'h-13 w-full rounded-2xl border border-[#4a4b52] bg-card px-4 text-base font-bold text-white placeholder:font-medium placeholder:text-cinza focus:border-white'
   const legenda = 'mb-2 block text-sm font-extrabold text-white'
 
   return (
@@ -119,7 +119,7 @@ export function Provador() {
             </div>
             <div>
               <span className={legenda}>Letra</span>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Letra">
+              <div className="flex flex-wrap gap-x-6 gap-y-1" role="group" aria-label="Letra">
                 {letras.map((l) => (
                   <button key={l.id} type="button" aria-pressed={l.id === letra.id} onClick={() => setLetra(l)} className="aba" style={{ ...escrita(l), fontSize: '1rem', lineHeight: 1.2, letterSpacing: 0 }}>{l.nome}</button>
                 ))}
@@ -127,7 +127,7 @@ export function Provador() {
             </div>
             <div>
               <span className={legenda}>Proposta</span>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Proposta">
+              <div className="flex flex-wrap gap-x-6 gap-y-1" role="group" aria-label="Proposta">
                 {propostas.map((x) => (
                   <button key={x.id} type="button" aria-pressed={x.id === proposta} onClick={() => setProposta(x.id)} className="aba">{x.nome}</button>
                 ))}
@@ -148,7 +148,7 @@ export function Provador() {
             </div>
           </div>
           <a href={waLink(mensagem)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 w-full">
-            <Icon name="chat" className="size-5" /> Quero minha marca assim
+            <Icon name="whats" className="size-5" /> Quero minha marca assim
             <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
           </a>
           <p className="mt-4 text-sm text-cinza">{p.aviso}</p>

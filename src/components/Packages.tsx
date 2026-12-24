@@ -9,12 +9,12 @@ function Card({ p }: { p: Pacote }) {
   const hl = !!p.destaque
   const economia = p.price !== null && p.avulso !== null ? p.avulso - p.price : 0
   return (
-    <article className={`flex h-full flex-col rounded-3xl p-6 md:p-7 ${hl ? 'bg-[linear-gradient(160deg,var(--color-roxo-topo),var(--color-roxo-meio))] text-white shadow-[0_24px_70px_-30px_color-mix(in_srgb,var(--color-roxo)_90%,transparent)]' : 'glass'}`}>
-      <p className={`text-xs font-extrabold uppercase tracking-[0.14em] ${hl ? 'text-white' : 'text-roxo-claro'}`}>
+    <article className={`flex h-full flex-col rounded-3xl p-6 md:p-7 ${hl ? 'bg-off text-ink' : 'glass'}`}>
+      <p className={`text-xs font-extrabold uppercase tracking-[0.14em] ${hl ? 'text-ink/70' : 'text-cinza'}`}>
         {p.categoria}
-        {hl && <span className="ml-2 rounded-full bg-white px-2.5 py-1 text-[0.65rem] text-roxo-fundo">MAIS ESCOLHIDO</span>}
+        {hl && <span className="ml-2 rounded-full bg-ink px-2.5 py-1 text-[0.65rem] text-white">MAIS ESCOLHIDO</span>}
       </p>
-      <h3 className="mt-3 text-2xl font-extrabold leading-tight text-white">{p.nome}</h3>
+      <h3 className={`mt-3 text-2xl font-extrabold leading-tight ${hl ? 'text-ink' : 'text-white'}`}>{p.nome}</h3>
       {mostrarPrecos && (
         <p className="mt-3">
           <span className="display text-4xl">{brl(p.price)}</span>
@@ -27,8 +27,8 @@ function Card({ p }: { p: Pacote }) {
       )}
       <ul className="mt-4 flex-1 space-y-2">
         {p.inclui.split(' + ').map((x) => (
-          <li key={x} className={`flex gap-2.5 text-[0.95rem] leading-snug ${hl ? 'text-white' : 'text-texto'}`}>
-            <Icon name="check" className={`mt-0.5 size-4 shrink-0 ${hl ? 'text-white' : 'text-roxo-claro'}`} />
+          <li key={x} className={`flex gap-2.5 text-[0.95rem] leading-snug ${hl ? 'text-ink' : 'text-texto'}`}>
+            <Icon name="check" className={`mt-0.5 size-4 shrink-0 ${hl ? 'text-ink' : 'text-cinza'}`} />
             <span className="first-letter:uppercase">{x}</span>
           </li>
         ))}
@@ -39,9 +39,9 @@ function Card({ p }: { p: Pacote }) {
           href={waLink(mensagens.servico(p.nome))}
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-1 flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:underline ${hl ? 'text-white' : 'text-texto'}`}
+          className={`mt-1 flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:underline ${hl ? 'text-ink' : 'text-texto'}`}
         >
-          <Icon name="chat" className="size-4" /> Pedir no WhatsApp
+          <Icon name="whats" className="size-4" /> Pedir no WhatsApp
           <span className="sr-only">: {p.nome} (abre em nova aba)</span>
         </a>
       </div>

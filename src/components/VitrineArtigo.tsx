@@ -58,7 +58,7 @@ export function VitrineArtigo() {
             </button>
             <div className="flex flex-col gap-4 lg:justify-between">
             <div className="order-2 min-h-32 lg:order-1" aria-live="polite">
-              <p className="text-sm font-extrabold text-roxo-claro">O que você fala neste slide</p>
+              <p className="text-sm font-extrabold text-white">O que você fala neste slide</p>
               <p className="mt-1.5 leading-relaxed text-texto">“{slidesTexto.falas[slide]}”</p>
             </div>
             <ul className="order-1 grid grid-cols-4 gap-2 lg:order-2 lg:grid-cols-2">
@@ -105,7 +105,7 @@ export function VitrineArtigo() {
           rel="noopener noreferrer"
           className="btn btn-primary w-full shrink-0 md:w-auto"
         >
-          <Icon name="chat" className="size-5" /> Quero o meu assim
+          <Icon name="whats" className="size-5" /> Quero o meu assim
           <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
         </a>
         <p className="max-w-xl text-sm text-cinza">{vitrine.aviso}</p>
@@ -170,7 +170,7 @@ export function CapasAoVivo() {
       <div className="mb-7 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
         <label>
           <span className="mb-2 block text-sm font-extrabold text-white">Tema do trabalho</span>
-          <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={90} placeholder={capas.exemplo} autoComplete="off" className="h-13 w-full rounded-2xl border border-[#4a4b52] bg-card px-4 text-base font-bold text-white placeholder:font-medium placeholder:text-cinza focus:border-roxo" />
+          <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={90} placeholder={capas.exemplo} autoComplete="off" className="h-13 w-full rounded-2xl border border-[#4a4b52] bg-card px-4 text-base font-bold text-white placeholder:font-medium placeholder:text-cinza focus:border-white" />
         </label>
         <Cores cor={cor} onCor={setCor} />
       </div>
@@ -182,7 +182,7 @@ export function CapasAoVivo() {
               href={waLink(`Oi, Eduardo! Quero meus slides no estilo ${x.nome}.\n\nTema: ${texto.trim()}\nCor: ${cores.find((c) => c.hex === cor)?.nome.toLowerCase() ?? cor}\nData da entrega: `)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-11 items-center gap-2 font-extrabold text-white hover:text-roxo-claro"
+              className="mt-2 inline-flex min-h-11 items-center gap-2 font-extrabold text-white hover:text-cinza"
             >
               Quero no {x.nome} <Icon name="arrow" className="size-4" />
               <span className="sr-only"> (abre o WhatsApp em nova aba)</span>

@@ -14,7 +14,7 @@ export function Casca({ children, largura = 'max-w-md' }: { children: ReactNode;
           <a href="/" className="flex items-center" aria-label="EBM Marketing, voltar ao site">
             <img src="/img/ebm-assinatura-220.webp" srcSet="/img/ebm-assinatura-220.webp 1x, /img/ebm-assinatura-440.webp 2x" width={150} height={46} alt="EBM Marketing" className="h-9 w-auto" />
           </a>
-          <a href="/" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-roxo">
+          <a href="/" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-white/40">
             <Icon name="left" className="size-4" /> Voltar ao site
           </a>
         </div>
@@ -24,7 +24,7 @@ export function Casca({ children, largura = 'max-w-md' }: { children: ReactNode;
       </main>
       <footer className="border-t border-line px-5 py-8 text-center text-sm text-cinza">
         Dúvida?{' '}
-        <a href={waLink('Oi, Eduardo! Preciso de ajuda com a minha conta do site.')} target="_blank" rel="noopener noreferrer" className="font-bold text-roxo-claro hover:underline">
+        <a href={waLink('Oi, Eduardo! Preciso de ajuda com a minha conta do site.')} target="_blank" rel="noopener noreferrer" className="font-bold text-white hover:underline">
           Chama no WhatsApp {contato.whatsappVisivel}
         </a>
         <a href="/privacidade/" className="mt-3 block hover:text-white">Privacidade</a>
@@ -56,7 +56,7 @@ export function Campo({
       <input
         id={id}
         {...props}
-        className="w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-white placeholder:text-cinza/70 focus:border-roxo focus:outline-none"
+        className="w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-white placeholder:text-cinza/70 focus:border-white focus:outline-none"
       />
       {dica && <p className="mt-1.5 text-xs text-cinza">{dica}</p>}
     </div>
