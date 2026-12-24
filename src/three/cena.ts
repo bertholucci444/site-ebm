@@ -300,7 +300,7 @@ export function criarCena(palco: HTMLElement, op: Opcoes): Cena {
     const x = wide ? vw * 0.222 : 0
     const y = wide ? 0.05 : (0.5 - (freeTop + freeBottom) / 2) * vh
     raiz.position.set(x, y, 0)
-    raiz.scale.setScalar(wide ? Math.min(1.1, (vw * 0.5) / 6.9, vh / 5) : Math.min(1, (vw * 1.02) / 6.9, ((freeBottom - freeTop) * vh) / 4.7))
+    raiz.scale.setScalar(wide ? Math.min(1.1, (vw * 0.5) / 7.4, vh / 5) : Math.min(1, (vw * 1.02) / 6.9, ((freeBottom - freeTop) * vh) / 4.7))
 
     const k = op.parada ? 1 : 1 - Math.pow(0.001, dt) // suavização que não depende do FPS
     suave.x += (input.x - suave.x) * k * 0.6
