@@ -160,8 +160,9 @@ Vite, React, TypeScript e Tailwind. O 3D do topo é Three.js puro (`src/three/ce
 
 1. Abra o sistema ou o app num endereço local, sem a trava, com dados fictícios.
 2. `SISTEMA=http://localhost:4303/ ESTADO=dados.json node scripts/video/gravar.cjs gastos PASTA` (ou `connect`; com `LARGO=1` grava a versão de computador).
-3. `python3 scripts/video/montar.py PASTA saida.mp4 capa.webp 4` (4 = segundo usado como capa).
-4. Copie pra `public/video/` e aumente o `?v=` em `src/components/VideoDemo.tsx`.
+3. `node scripts/video/explica.cjs gastos PASTA` cria as telas que explicam o produto antes de mostrar (textos em `explica`, no roteiro).
+4. `python3 scripts/video/montar.py PASTA saida.mp4 capa.webp 4` (4 = segundo usado como capa; a música entra sozinha, feita por `musica.py`).
+5. Copie pra `public/video/` e aumente o `?v=` em `src/components/VideoDemo.tsx`.
 
 O passo a passo de cada filme fica em `scripts/video/roteiro-*.cjs`.
 

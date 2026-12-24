@@ -1,6 +1,7 @@
 """Monta o vídeo a partir da gravação (gravar.cjs): câmera, cursor, legendas, abertura e fecho, a 30 quadros por segundo.
-Uso: python3 scripts/video/montar.py PASTA SAIDA.mp4 [capa.webp SEGUNDO]"""
-import json, subprocess, sys
+Se a pasta tiver as telas de explica.cjs, elas abrem o vídeo. A música sai de musica.py.
+Uso: python3 scripts/video/montar.py PASTA SAIDA.mp4 [capa.webp SEGUNDO]  (SEGUNDO conta a partir da hora que o sistema aparece)"""
+import json, os, subprocess, sys, tempfile
 from bisect import bisect_right
 from functools import lru_cache
 from multiprocessing import Pool
@@ -13,7 +14,8 @@ W, H = (1600, 900) if L else (720, 1578)
 X, Y, TW = (40, 36, 1520) if L else (42, 234, 636)
 TH, ES = round(TW * vh / vw), TW / vw
 FUNDO, RAIO = (11, 11, 13), 20 if L else 46
-ABRE, FECHA, FUSAO = 1.6, 2.6, .35
+EXP = json.load(open(P + '/explica.json')) if os.path.exists(P + '/explica.json') else []
+ABRE, FECHA, FUSAO = sum(EXP) or 1.6, 2.6, .35
 
 # tempo da gravação sem os trechos cortados
 ev = D['ev']; cortes = []; ini = None
@@ -79,8 +81,14 @@ def cena(f):
     if L: cola(b, fixo('logo.png'), 1420, 776)
     return b
 A, Z_ = int(ABRE * FPS), int(FECHA * FPS); X_ = int(FUSAO * FPS)
+def abertura(s):
+    if not EXP: return png('abre.png').convert('RGB')
+    n = 0
+    while n < len(EXP) - 1 and s >= EXP[n]: s -= EXP[n]; n += 1
+    en = suave(s / .4) if n else 1; sa = suave((EXP[n] - s) / .2) if n < len(EXP) - 1 else 1
+    b = Image.new('RGB', (W, H), FUNDO); cola(b, fixo(f'ex{n}.png'), 0, 26 * (1 - en), en * sa); return b
 def total(i):
-    if i < A: b = png('abre.png').convert('RGB')
+    if i < A: b = abertura(i / FPS)
     elif i < A + N: b = cena(i - A)
     else: b = png('fecha.png').convert('RGB')
     if A - X_ < i < A: b = Image.blend(b, cena(0), suave((i - A + X_) / X_))
@@ -90,8 +98,9 @@ def bytes_(i): return total(i).tobytes()
 
 if __name__ == '__main__':
     T = A + N + Z_
-    if len(sys.argv) > 4: total(int(float(sys.argv[4]) * FPS)).save(sys.argv[3], quality=82, method=6)
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+    if len(sys.argv) > 4: total(A + int(float(sys.argv[4]) * FPS)).save(sys.argv[3], quality=82, method=6)
+    som = tempfile.mktemp('.wav'); subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/musica.py', str(T / FPS), som], check=True)
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', som, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '112k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for d in pool.imap(bytes_, range(T), 8): ff.stdin.write(d)
-    ff.stdin.close(); ff.wait(); print(OUT, f'{T / FPS:.1f} s')
+    ff.stdin.close(); ff.wait(); os.remove(som); print(OUT, f'{T / FPS:.1f} s')

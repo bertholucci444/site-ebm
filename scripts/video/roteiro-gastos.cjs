@@ -2,6 +2,11 @@
 module.exports = {
   largo: false, url: process.env.SISTEMA, estado: process.env.ESTADO,
   abre: ['EBM Gastos', 'Saiba quanto dá pra gastar hoje.'],
+  explica: [
+    { titulo: 'Cadê meu dinheiro?', texto: 'O salário cai e, quando você vê, já foi.', seg: 2.6 },
+    { logo: true, titulo: 'EBM Gastos', texto: 'É um app de celular pra anotar o que você ganha e o que você gasta.', seg: 3.4 },
+    { titulo: 'Ele faz a conta', numero: 'R$ 89,58', texto: 'É quanto ainda dá pra gastar hoje, já tirando as contas do mês.', seg: 3.6 },
+  ],
   fecha: ['Teste 14 dias grátis', 'Chama no WhatsApp.'],
   async filme({ p, w, leg, zoom, toca, corte, passo }) {
     const B = (x, o) => p.getByRole('button', { name: x, ...o }).first(), nav = (t) => p.locator('nav').getByText(t, { exact: true })

@@ -3,6 +3,11 @@ const largo = process.env.LARGO === '1'
 module.exports = {
   largo, url: process.env.SISTEMA, estado: process.env.ESTADO,
   abre: ['EBM Connect', 'A empresa inteira num lugar só.'],
+  explica: [
+    { titulo: 'Trabalho misturado no WhatsApp?', texto: 'O pedido se perde e o aviso ninguém lê.', seg: 2.8 },
+    { logo: true, titulo: 'EBM Connect', texto: 'É um sistema só da sua empresa, no computador e no celular.', seg: 3.3 },
+    { titulo: 'Tudo num lugar só', lista: ['Conversa', 'Tarefas', 'Avisos do RH', 'Salas de reunião'], seg: 3.2 },
+  ],
   fecha: ['Com a cara da sua empresa', 'Peça uma demonstração no WhatsApp.'],
   async filme({ p, w, E, leg, zoom, toca, ir, escreve, corte, passo, MESA }) {
     const $ = (s, o) => p.locator(s, o), js = (f, a) => p.evaluate(f, a)

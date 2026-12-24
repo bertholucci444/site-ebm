@@ -12,7 +12,7 @@ const video = {
   h: 1578,
   rotulo: 'Vídeo mostrando o EBM Gastos em uso',
   roteiro:
-    'O vídeo mostra: quanto dá pra gastar hoje e a conta por trás desse número, um gasto anotado digitando o valor e tocando na categoria, um gasto repetido com um toque, uma compra de R$ 300 dividida em 3 parcelas, o botão Paguei da conta que vence hoje, R$ 100 guardados numa meta, o resumo do mês e as dicas de economia. Valores ilustrativos.',
+    'O vídeo explica que o EBM Gastos é um app de celular pra anotar o que você ganha e gasta. Depois mostra: quanto dá pra gastar hoje e a conta por trás desse número, um gasto anotado digitando o valor e tocando na categoria, um gasto repetido com um toque, uma compra de R$ 300 dividida em 3 parcelas, o botão Paguei da conta que vence hoje, R$ 100 guardados numa meta, o resumo do mês e as dicas de economia. Valores ilustrativos.',
 }
 
 export function AppFinancas() {
